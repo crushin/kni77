@@ -74,6 +74,8 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 }
 .item-text { display: flex; flex-direction: column; gap: 8px; }
 .item-title { font-size: 36px; font-weight: 500; letter-spacing: -0.02em; }
+.item-title.mark { font-weight: 300; }
+.item-title.mark b { font-weight: 700; }
 .item-title.soon { font-weight: 300; color: var(--label); }
 .item-desc { font-size: 16px; color: var(--text-2); }
 .item-visit { font-size: 14px; letter-spacing: 0.08em; }
@@ -89,6 +91,7 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 /* 03 Maker */
 .maker { display: flex; flex-direction: column; gap: 24px; }
 .maker p { margin: 0; font-size: 30px; font-weight: 300; line-height: 1.35; letter-spacing: -0.015em; max-width: 720px; }
+.links { display: flex; flex-wrap: wrap; gap: 16px 40px; }
 .hello {
   font-size: 16px; font-weight: 500; letter-spacing: 0.08em;
   border-bottom: 1px solid var(--ink); align-self: flex-start; padding-bottom: 4px;
