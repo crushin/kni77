@@ -39,4 +39,4 @@ Artboards: Website.dc.html (Website-Mockup), Kni77.dc.html (25 Wortmarken, Favor
 - 01 Built: Ovenlight, No More Clubs, „Nº 03 – In the making“
 - 02 Principles: Every detail. · Nothing extra. · Built to last.
 - 03 Maker: Kurzvorstellung Daniel Knitt, „Say hello →“
-- Footer: kni77 · „Daniel Knitt · 7 × 7 = 49“ · Impressum · Datenschutz
+- Footer: kni77 · Impressum · Datenschutz (Zeile „Daniel Knitt · 7 × 7 = 49“ am 06.12.2026 auf Daniels Wunsch entfernt)
