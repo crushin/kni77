@@ -13,4 +13,3 @@ Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8
 ## Offen vor dem Livegang
 
 - Produkt-URLs für Ovenlight und No More Clubs eintragen (`index.html`, TODO)
-- LinkedIn-URL eintragen (`index.html`, TODO)
