@@ -9,6 +9,3 @@ Website von kni77 (Daniel Knitt). Statische Seite, reines HTML und CSS, kein Bui
 - `DESIGN.md` – verbindliche Designfestlegung
 
 Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8000 öffnen.
-
-## Offen vor dem Livegang
-
