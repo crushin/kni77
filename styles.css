@@ -113,6 +113,8 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .legal-page h1 { margin: 0 0 48px; font-size: clamp(36px, 5vw, 56px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; }
 .legal-page h2 { margin: 40px 0 12px; font-size: 22px; font-weight: 500; }
 .legal-page p { margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+.legal-page a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.legal-page a:hover { color: var(--accent); }
 
 /* Kleine Bildschirme: gleiche Formsprache, nur engere Abstände */
 @media (max-width: 640px) {
