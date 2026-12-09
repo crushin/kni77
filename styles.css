@@ -69,16 +69,16 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 /* 01 Built */
 .built { display: flex; flex-direction: column; }
 .item {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  display: flex; justify-content: space-between; align-items: baseline;
   gap: 16px; padding: 32px 0; border-bottom: 1px solid var(--line);
 }
-.item-text { display: flex; flex-direction: column; gap: 8px; }
+.item-text { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-width: 0; }
 .item-title { font-size: 36px; font-weight: 500; letter-spacing: -0.02em; }
 .item-title.mark { font-weight: 300; }
 .item-title.mark b { font-weight: 700; }
 .item-title.soon { font-weight: 300; color: var(--label); }
 .item-desc { font-size: 16px; color: var(--text-2); }
-.item-visit { font-size: 14px; letter-spacing: 0.08em; }
+.item-visit { font-size: 14px; letter-spacing: 0.08em; flex: none; white-space: nowrap; }
 
 /* 02 Principles */
 .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 48px; }
