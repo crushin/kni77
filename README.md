@@ -1,6 +1,6 @@
-# kni77
+# KNI77
 
-Website von kni77 (Daniel Knitt). Statische Seite, reines HTML und CSS, kein Build-Schritt.
+Website von KNI77 (Daniel Knitt). Statische Seite, reines HTML und CSS, kein Build-Schritt.
 
 - `index.html` – Startseite, 1:1 nach dem freigegebenen Mockup
 - `impressum.html`, `datenschutz.html` – Rechtstexte

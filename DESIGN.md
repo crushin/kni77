@@ -1,11 +1,11 @@
-# kni77 – Designfestlegung (Stand 06.12.2026, von Daniel freigegeben: „genau so und nicht anders“)
+# KNI77 – Designfestlegung (Stand 06.12.2026, von Daniel freigegeben: „genau so und nicht anders“)
 
 Quelle: Design-Canvas „Wortmarken-Vergleich“ → https://claude.ai/artifact/GDr4U1qhYX2VHBsCacEBms
 Freigegebene Artefakt-Version: 1796592510-d9dc (06.12.2026, 22:28). Die .dc.html-Dateien in diesem Ordner sind eine eingefrorene Kopie genau dieses Stands.
 Artboards: Website.dc.html (Website-Mockup), Kni77.dc.html (25 Wortmarken, Favorit Nr. 17), Main.dc.html (erste Übersicht)
 
 ## Wortmarke (Variante 17)
-- Text: `kni77` – immer klein geschrieben
+- Text: `KNI77` – immer in Großbuchstaben (am 10.12.2026 auf Daniels Wunsch von Kleinschreibung umgestellt)
 - Schrift: Manrope, Gewicht 700
 - Laufweite: letter-spacing 0.32em
 - Farbe: #141414 auf hellem Grund
@@ -39,4 +39,4 @@ Artboards: Website.dc.html (Website-Mockup), Kni77.dc.html (25 Wortmarken, Favor
 - 01 Built: Ovenlight, No More Clubs, „Nº 03 – In the making“
 - 02 Principles: Every detail. · Nothing extra. · Built to last.
 - 03 Maker: Kurzvorstellung Daniel Knitt, „Say hello →“
-- Footer: kni77 · Impressum · Datenschutz (Zeile „Daniel Knitt · 7 × 7 = 49“ am 06.12.2026 auf Daniels Wunsch entfernt)
+- Footer: KNI77 · Impressum · Datenschutz (Zeile „Daniel Knitt · 7 × 7 = 49“ am 06.12.2026 auf Daniels Wunsch entfernt)
