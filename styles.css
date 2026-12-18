@@ -233,3 +233,5 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .shot .frame.contain img { object-fit: contain; padding: 20px 0; }
 .shot.wide { grid-column: 1 / -1; }
 .shot.wide .frame { aspect-ratio: 2 / 1; }
+.shot .frame img { object-position: top; }
+.shot .frame.contain img { object-position: center; }
