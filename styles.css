@@ -310,3 +310,12 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
   .shots { gap: 20px; }
   .legal-page { padding: 56px 0 80px; }
 }
+
+/* Mobil: keine Zwischenüberschriften in „Arbeiten“; das Kundenprojekt trägt den Hinweis selbst */
+.only-mobile { display: none; }
+@media (max-width: 640px) {
+  .only-mobile { display: inline; }
+  .group-label { display: none; }
+  .group + .group { margin-top: 0; }
+  .group:first-child .group-label + .item { padding-top: 0; }
+}
