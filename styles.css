@@ -249,3 +249,64 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
   .hero:has(.hero-art) .square { display: none; }
 }
 @media (min-width: 901px) and (max-width: 1100px) { .hero-art { width: 220px; height: 220px; right: 20px; } }
+
+/* ---------- Mobil: reduziert ----------
+   Eine Linie je Hauptabschnitt, sonst nur Weißraum. Keine Trennstriche in Listen,
+   keine Zusatzzeilen, Navigation in einer Zeile. */
+@media (max-width: 640px) {
+  .header { border-bottom: 0; padding: 24px 0 0; gap: 20px; }
+  .nav { width: 100%; justify-content: space-between; gap: 0; flex-wrap: nowrap; font-size: 13px; letter-spacing: 0.04em; }
+  .nav .num { display: none; }
+
+  .hero { padding: 72px 0 72px; gap: 28px; }
+  .hero p { font-size: 17px; }
+
+  .section { padding: 48px 0 56px; gap: 28px; }
+
+  /* Arbeiten */
+  .group + .group { margin-top: 40px; }
+  .group-label { margin-bottom: 4px; }
+  .group-label + .item { margin-top: 0; border-top: 0; }
+  .item { border-bottom: 0; padding: 18px 0; flex-wrap: wrap; gap: 6px 16px; }
+  .item-text { flex-basis: 100%; gap: 6px; }
+  .item-title { font-size: 26px; }
+  .item-meta { display: none; }
+  .item-visit, .item-status { font-size: 13px; }
+
+  /* Leistungen */
+  .service { display: block; padding: 18px 0; border: 0; }
+  .service:first-child { border-top: 0; padding-top: 0; }
+  .service .num { display: none; }
+  .service h2 { font-size: 24px; display: inline; margin-right: 10px; }
+  .service .tag { font-size: 12px; }
+  .service p { margin-top: 8px; }
+
+  /* Handschrift (Startseite): Symbol neben dem Text */
+  .principles { grid-template-columns: 1fr; gap: 28px; }
+  .principle { display: grid; grid-template-columns: 28px 1fr; column-gap: 18px; row-gap: 6px; align-items: start; }
+  .principle > :first-child { grid-row: 1 / span 2; margin-top: 2px; }
+  .principle h2 { font-size: 19px; }
+  .more { margin-top: 36px; }
+
+  .maker p { font-size: 21px; }
+  .footer { padding: 28px 0 40px; }
+
+  /* Unterseiten */
+  .page-hero { padding: 56px 0 56px; gap: 24px; }
+  .trait { border: 0; padding: 0 0 44px; gap: 20px; }
+  .trait:first-child { border-top: 0; }
+  .trait:last-child { padding-bottom: 0; }
+  .trait h2 { font-size: 26px; margin: 8px 0 8px; }
+  .fig { height: 120px; max-width: none; }
+  .fig-system i:nth-child(1) { width: 80px; height: 56px; }
+  .fig-system i:nth-child(2) { width: 34px; height: 84px; }
+  .fig-system i:nth-child(3) { width: 44px; height: 28px; }
+  .fig-system { padding: 18px; }
+  .fig-own { gap: 8px; }
+  .fig-own div { height: 20px; }
+  .fig-grid i:nth-child(1) { top: 30px; } .fig-grid i:nth-child(2) { top: 60px; } .fig-grid i:nth-child(3) { top: 90px; }
+  .fig-reduce::after { left: 20px; bottom: 20px; }
+  .facts { gap: 20px; grid-template-columns: 1fr; }
+  .shots { gap: 20px; }
+  .legal-page { padding: 56px 0 80px; }
+}
