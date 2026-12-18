@@ -236,11 +236,16 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .shot .frame img { object-position: top; }
 .shot .frame.contain img { object-position: center; }
 
-/* Hero-Figur (Desktop): Quadrat mit orangem Quadrat; mobil bleibt das kleine Quadrat über der Headline */
+/* Hero-Figur (Desktop): Linienquadrat, oranges Quadrat innen bündig in der Ecke.
+   Als HTML/CSS statt SVG gebaut, damit Rahmen und Quadrat auf ganzen Pixeln sitzen. */
 .hero { position: relative; }
-.hero-art { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: min(34vw, 420px); height: auto; }
-.hero:has(.hero-art) .square { display: none; }
-@media (max-width: 900px) {
-  .hero-art { display: none; }
-  .hero:has(.hero-art) .square { display: block; }
+.hero-art {
+  display: none; position: absolute; right: 60px; top: 150px;
+  width: 300px; height: 300px; border: 2px solid var(--ink);
 }
+.hero-art span { position: absolute; top: 0; left: 0; width: 16px; height: 16px; background: var(--accent); }
+@media (min-width: 901px) {
+  .hero-art { display: block; }
+  .hero:has(.hero-art) .square { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1100px) { .hero-art { width: 220px; height: 220px; right: 20px; } }
