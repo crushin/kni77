@@ -235,3 +235,12 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .shot.wide .frame { aspect-ratio: 2 / 1; }
 .shot .frame img { object-position: top; }
 .shot .frame.contain img { object-position: center; }
+
+/* Hero-Figur (Desktop): Quadrat mit orangem Quadrat; mobil bleibt das kleine Quadrat über der Headline */
+.hero { position: relative; }
+.hero-art { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: min(34vw, 420px); height: auto; }
+.hero:has(.hero-art) .square { display: none; }
+@media (max-width: 900px) {
+  .hero-art { display: none; }
+  .hero:has(.hero-art) .square { display: block; }
+}
