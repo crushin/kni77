@@ -129,3 +129,109 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Ausbau Leistungsangebot (Dez. 2026) ---------- */
+
+/* Gruppen in „Arbeiten“ */
+.group + .group { margin-top: 72px; }
+.group-label { margin: 0 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; color: var(--label); text-transform: uppercase; }
+.item-meta { font-size: 13px; letter-spacing: 0.06em; color: var(--label); }
+.item-status { font-size: 14px; letter-spacing: 0.08em; flex: none; white-space: nowrap; color: var(--label); }
+.group-label + .item { margin-top: 16px; border-top: 1px solid var(--line); }
+
+/* Leistungen */
+.services { display: flex; flex-direction: column; }
+.service { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px 24px; padding: 36px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.service:first-child { border-top: 1px solid var(--line); }
+.service .num { font-size: 13px; letter-spacing: 0.16em; color: var(--label); }
+.service h2 { margin: 0; font-size: 30px; font-weight: 500; letter-spacing: -0.02em; }
+.service .tag { font-size: 13px; letter-spacing: 0.08em; color: var(--label); white-space: nowrap; }
+.service p { grid-column: 2 / -1; margin: 4px 0 0; font-size: 16px; line-height: 1.6; color: var(--text-2); max-width: 600px; }
+.service p.fine { font-size: 14px; color: var(--label); }
+
+.more { margin-top: 48px; display: inline-block; }
+
+/* Unterseiten */
+.page-hero { padding: 120px 0 96px; display: flex; flex-direction: column; gap: 32px; }
+.page-hero .back { font-size: 14px; letter-spacing: 0.08em; color: var(--label); }
+.page-hero .back:hover { color: var(--accent); }
+.page-hero h1 { margin: 0; font-size: clamp(40px, 6vw, 80px); font-weight: 300; line-height: 1.04; letter-spacing: -0.035em; max-width: 900px; }
+.page-hero h1.mark b { font-weight: 700; }
+.page-hero p { margin: 0; font-size: 19px; line-height: 1.6; color: var(--text-2); max-width: 560px; }
+
+.prose p { margin: 0 0 20px; font-size: 17px; line-height: 1.65; color: var(--text-2); max-width: 620px; }
+.prose p.lead { font-size: 26px; font-weight: 300; line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); max-width: 720px; }
+
+/* Fakten-Liste */
+.facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px 48px; }
+.facts dt { font-size: 13px; letter-spacing: 0.16em; color: var(--label); text-transform: uppercase; margin-bottom: 8px; }
+.facts dd { margin: 0; font-size: 17px; line-height: 1.5; }
+
+/* Bildrahmen (bis echte Screenshots da sind: Platzhalter) */
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.shot { margin: 0; }
+.shot .frame { aspect-ratio: 16 / 10; border: 1px solid var(--line); background: #FBFAF8; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.shot .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shot .frame span { font-size: 13px; letter-spacing: 0.16em; color: var(--label); text-transform: uppercase; }
+.shot figcaption { margin-top: 12px; font-size: 14px; color: var(--text-2); }
+
+/* Handschrift: Merkmale mit kleiner Zeichnung */
+.traits { display: flex; flex-direction: column; }
+.trait { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; padding: 56px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.trait:first-child { border-top: 1px solid var(--line); }
+.trait .num { font-size: 13px; letter-spacing: 0.16em; color: var(--label); }
+.trait h2 { margin: 12px 0 12px; font-size: 36px; font-weight: 300; letter-spacing: -0.025em; }
+.trait p { margin: 0 0 12px; font-size: 16px; line-height: 1.6; color: var(--text-2); max-width: 520px; }
+.trait p.eg { font-size: 14px; color: var(--label); margin-bottom: 0; }
+.fig { height: 180px; border: 1px solid var(--line); position: relative; background: #FBFAF8; }
+
+/* 01 Reduziert: ein Element, viel Raum */
+.fig-reduce::after { content: ""; position: absolute; left: 32px; bottom: 32px; width: 12px; height: 12px; background: var(--accent); }
+/* 02 Präzise: alles sitzt auf demselben Raster */
+.fig-grid { background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: 40px 100%; background-color: #FBFAF8; }
+.fig-grid i { position: absolute; left: 40px; height: 1.5px; background: var(--ink); }
+.fig-grid i:nth-child(1) { top: 48px; width: 160px; }
+.fig-grid i:nth-child(2) { top: 88px; width: 80px; }
+.fig-grid i:nth-child(3) { top: 128px; width: 120px; }
+/* 03 Aus einem Guss: dieselbe Marke auf jedem Format */
+.fig-system { display: flex; align-items: flex-end; gap: 20px; padding: 28px; }
+.fig-system i { border: 1.5px solid var(--ink); position: relative; display: block; }
+.fig-system i::after { content: ""; position: absolute; left: 8px; top: 8px; width: 7px; height: 7px; background: var(--accent); }
+.fig-system i:nth-child(1) { width: 110px; height: 76px; }
+.fig-system i:nth-child(2) { width: 46px; height: 122px; }
+.fig-system i:nth-child(3) { width: 58px; height: 36px; }
+/* 04 Eigenständig: jede Marke ihre eigene Palette */
+.fig-own { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0 28px; }
+.fig-own div { display: flex; height: 28px; }
+.fig-own div span { flex: 1; }
+.fig-own div span:first-child { flex: 3; }
+
+/* „So bauen wir“ */
+.build { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; }
+.build p { max-width: 340px; }
+.build h2 { margin: 0 0 8px; font-size: 19px; font-weight: 500; }
+.build p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+
+@media (max-width: 760px) {
+  .trait { grid-template-columns: 1fr; gap: 28px; padding: 44px 0; }
+  .fig { max-width: 320px; }
+}
+@media (max-width: 640px) {
+  .nav { gap: 12px 20px; font-size: 13px; }
+  .service { grid-template-columns: 36px minmax(0, 1fr); }
+  .service .tag { grid-column: 2; }
+  .service h2 { font-size: 26px; }
+  .page-hero { padding: 72px 0 64px; }
+  .shots { grid-template-columns: 1fr; }
+  .trait h2 { font-size: 30px; }
+  .prose p.lead { font-size: 22px; }
+  .build { grid-template-columns: 1fr; gap: 32px; }
+}
+.service p.fine a { color: inherit; }
+.service p.fine a:hover { color: var(--accent); }
+.shot .frame.contain { background: #F5F0EA; }
+.shot .frame.contain img { object-fit: contain; padding: 20px 0; }
+.shot.wide { grid-column: 1 / -1; }
+.shot.wide .frame { aspect-ratio: 2 / 1; }
+.shot .frame img { object-position: top; }
+.shot .frame.contain img { object-position: center; }
