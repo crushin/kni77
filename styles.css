@@ -330,3 +330,18 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 
 /* Hero: auf breiten Bildschirmen ein Satz je Zeile */
 @media (max-width: 760px) { br.wide { display: none; } }
+
+/* ---------- Zwei Bereiche: Produkte und Manufaktur (Dez. 2026) ---------- */
+.section-intro { margin: 0 0 40px; font-size: var(--fs-3); line-height: 1.5; }
+.section-intro + .built { border-top: 1px solid var(--line); }
+.built .item:last-child { border-bottom: 0; padding-bottom: 0; }
+@media (min-width: 641px) {
+  .group .services { margin-top: 16px; border-top: 1px solid var(--line); }
+  .group .service:first-child { padding-top: 36px; }
+}
+@media (max-width: 640px) {
+  .section-intro { margin-bottom: 28px; }
+  #manufaktur .group + .group { margin-top: 16px; }
+  .section-intro + .built { border-top: 0; }
+  .section-intro + .built .item:first-child { padding-top: 0; }
+}
