@@ -60,12 +60,45 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 }
 .logo { font-size: 22px; font-weight: 700; letter-spacing: 0.32em; }
 .nav { display: flex; flex-wrap: wrap; gap: 40px; font-size: var(--fs-1); font-weight: 500; letter-spacing: 0.08em; }
+.nav .num { color: var(--label); }
+
+/* Hero */
+.hero { padding: 160px 0 140px; display: flex; flex-direction: column; gap: 40px; }
+.square { width: 12px; height: 12px; background: var(--accent); }
+.hero h1 {
+  margin: 0; font-size: clamp(44px, 7vw, 96px); font-weight: 300;
+  line-height: 1.02; letter-spacing: -0.035em; max-width: 900px;
+}
+.hero p { margin: 0; font-size: var(--fs-3); line-height: 1.6; color: var(--text-2); max-width: 600px; }
 
 /* Sektionen */
 .section { padding: 96px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 48px; }
 .section-label { flex: 1 1 240px; }
 .section-label p { margin: 0; font-size: var(--fs-1); font-weight: 500; letter-spacing: 0.16em; color: var(--label); }
 .section-body { flex: 999 1 560px; min-width: 0; }
+
+/* 01 Built */
+.built { display: flex; flex-direction: column; }
+.item {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 16px; padding: 32px 0; border-bottom: 1px solid var(--line);
+}
+.group:last-child .item:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-text { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-width: 0; }
+.item-title { font-size: var(--fs-5); font-weight: 500; letter-spacing: -0.02em; }
+.item-title.mark { font-weight: 300; }
+.item-title.mark b { font-weight: 700; }
+.item-title.soon { font-weight: 300; color: var(--label); }
+.item-desc { font-size: var(--fs-2); color: var(--text-2); }
+.item-visit { font-size: var(--fs-1); letter-spacing: 0.08em; flex: none; white-space: nowrap; }
+
+/* 02 Principles */
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 48px; }
+.principle { display: flex; flex-direction: column; gap: 12px; }
+.principle h2 { margin: 0; font-size: var(--fs-3); font-weight: 500; }
+.principle p { margin: 0; font-size: var(--fs-2); line-height: 1.6; color: var(--text-2); }
+.shape { width: 28px; height: 28px; border: 1.5px solid var(--ink); }
+.shape.circle { border-radius: 50%; }
 
 /* 03 Maker */
 .maker { display: flex; flex-direction: column; gap: 24px; }
@@ -100,12 +133,33 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
   .wrap { padding: 0 24px; }
   .header { padding: 28px 0; }
   .nav { gap: 24px; }
+  .hero { padding: 96px 0 88px; }
   .section { padding: 64px 0; gap: 32px; }
   .section-label { flex-basis: 100%; }
 }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Ausbau Leistungsangebot (Dez. 2026) ---------- */
+
+/* Gruppen in „Arbeiten“ */
+.group + .group { margin-top: 72px; }
+.group-label { margin: 0 0 8px; font-size: var(--fs-1); font-weight: 500; letter-spacing: 0.16em; color: var(--label); text-transform: uppercase; }
+.item-meta { font-size: var(--fs-1); letter-spacing: 0.06em; color: var(--label); }
+.item-status { font-size: var(--fs-1); letter-spacing: 0.08em; flex: none; white-space: nowrap; color: var(--label); }
+.group-label + .item { margin-top: 16px; border-top: 1px solid var(--line); }
+
+/* Leistungen */
+.services { display: flex; flex-direction: column; }
+.service { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; padding: 36px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.service:first-child { padding-top: 0; }
+.service:last-child { border-bottom: 0; padding-bottom: 0; }
+.service h2 { margin: 0; font-size: var(--fs-4); font-weight: 500; letter-spacing: -0.02em; }
+.service .tag { font-size: var(--fs-1); letter-spacing: 0.08em; color: var(--label); white-space: nowrap; }
+.service p { grid-column: 1 / -1; margin: 4px 0 0; font-size: var(--fs-2); line-height: 1.6; color: var(--text-2); max-width: 600px; }
+.service p.fine { font-size: var(--fs-1); color: var(--label); }
+
+.more { margin-top: 48px; display: inline-block; }
 
 /* Unterseiten */
 .page-hero { padding: 120px 0 96px; display: flex; flex-direction: column; gap: 32px; }
@@ -178,6 +232,8 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
   .shots { grid-template-columns: 1fr; }
   .build { grid-template-columns: 1fr; gap: 32px; }
 }
+.service p.fine a { color: inherit; }
+.service p.fine a:hover { color: var(--accent); }
 .shot .frame.contain { background: #F5F0EA; }
 .shot .frame.contain img { object-fit: contain; padding: 20px 0; }
 .shot.wide { grid-column: 1 / -1; }
@@ -185,14 +241,47 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .shot .frame img { object-position: top; }
 .shot .frame.contain img { object-position: center; }
 
+/* Hero-Figur (Desktop): die 77 als feine Linie, das orange Quadrat ist ihr letztes Teil.
+   Oberkante auf Versalhöhe der Überschrift, Unterkante auf der Grundlinie des Absatzes, rechts bündig mit dem Raster. */
+.hero { position: relative; }
+.hero-art { display: none; position: absolute; right: 0; top: 175px; }
+@media (min-width: 901px) {
+  .hero-art { display: block; }
+  .hero:has(.hero-art) .square { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1100px) { .hero-art { width: 249px; height: 220px; } }
+
 /* ---------- Mobil: reduziert ----------
    Eine Linie je Hauptabschnitt, sonst nur Weißraum. Keine Trennstriche in Listen,
    keine Zusatzzeilen, Navigation in einer Zeile. */
 @media (max-width: 640px) {
   .header { border-bottom: 0; padding: 24px 0 0; gap: 20px; }
   .nav { width: 100%; justify-content: space-between; gap: 0; flex-wrap: nowrap; letter-spacing: 0.04em; }
+  .nav .num { display: none; }
+
+  .hero { padding: 72px 0 72px; gap: 28px; }
 
   .section { padding: 48px 0 56px; gap: 28px; }
+
+  /* Arbeiten */
+  .group + .group { margin-top: 40px; }
+  .group-label { margin-bottom: 4px; }
+  .group-label + .item { margin-top: 0; border-top: 0; }
+  .item { border-bottom: 0; padding: 18px 0; flex-wrap: wrap; gap: 6px 16px; }
+  .item-text { flex-basis: 100%; gap: 6px; }
+  .item-meta { display: none; }
+
+  /* Leistungen */
+  .service { display: block; padding: 18px 0; border: 0; }
+  .service:first-child { padding-top: 0; }
+  .service h2 { display: inline; margin-right: 10px; }
+  .service p { margin-top: 8px; }
+
+  /* Handschrift (Startseite): Symbol neben dem Text */
+  .principles { grid-template-columns: 1fr; gap: 28px; }
+  .principle { display: grid; grid-template-columns: 28px 1fr; column-gap: 18px; row-gap: 6px; align-items: start; }
+  .principle > :first-child { grid-row: 1 / span 2; margin-top: 2px; }
+  .more { margin-top: 36px; }
 
   .footer { padding: 28px 0 40px; }
 
@@ -215,6 +304,15 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
   .legal-page { padding: 56px 0 80px; }
 }
 
+/* Mobil: keine Zwischenüberschriften in „Arbeiten“; das Kundenprojekt trägt den Hinweis selbst */
+.only-mobile { display: none; }
+@media (max-width: 640px) {
+  .only-mobile { display: inline; }
+  .group-label { display: none; }
+  .group + .group { margin-top: 0; }
+  .group:first-child .group-label + .item { padding-top: 0; }
+}
+
 /* Mobil: Überblick der Detailseiten als kompakte Zeilen (Begriff links, Wert rechts), ohne eigene Überschrift */
 @media (max-width: 640px) {
   .section-facts { padding: 32px 0 36px; }
@@ -226,112 +324,19 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .trait h2:first-child { margin-top: 0; }
 
 /* Hero: auf breiten Bildschirmen ein Satz je Zeile */
-@media (max-width: 760px) { br.wide { display: none; }
-}
+@media (max-width: 760px) { br.wide { display: none; } }
 
-/* ---------- Startseite: die 77 und das letzte Detail (Dez. 2026) ----------
-   Das orange Quadrat führt durch die Seite: letztes Teil der 77, Marker an den
-   Produkten, Punkt im Kreis, am Ende die ganze Fläche. Sonst kein Orange. */
-.home .header { border-bottom: 0; }
-.home h2, .home h3, .home p { margin: 0; }
-
-.hero {
-  display: grid; grid-template-columns: auto minmax(0, 640px); gap: 48px;
-  justify-content: space-between; align-items: end; padding: 56px 0 160px;
-}
-.hero-text { grid-row: 1; padding-bottom: 0; }
-.hero h1 { margin: 0 0 32px; font-size: clamp(48px, 7vw, 100px); font-weight: 300; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
-.hero p { font-size: var(--fs-3); line-height: 1.55; color: var(--text-2); max-width: 340px; margin-bottom: -0.4em; }
-.hero-77 { display: block; width: 100%; height: auto; overflow: visible; fill: var(--ink); }
-.hero-77 .last-detail { fill: var(--accent); animation: einsetzen 0.9s 0.5s cubic-bezier(0.7, 0, 0.15, 1) backwards; }
-@keyframes einsetzen { from { transform: translate(-178px, 464px); } }
-
-.block { padding: 0 0 176px; scroll-margin-top: 48px; }
-.block-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; align-items: baseline; padding-bottom: 56px; }
-.block-head h2, .finale h2 { font-size: var(--fs-3); font-weight: 600; letter-spacing: -0.01em; }
-.block-head p { grid-column: span 2; }
-.block-head p { font-size: var(--fs-3); line-height: 1.5; color: var(--text-2); }
-
-/* Produkte: große Namen, beim Zeigen setzt sich das Quadrat davor */
-.product {
-  position: relative; display: grid; grid-template-columns: calc((100% - 96px) * 2 / 3 + 24px) minmax(0, 1fr) auto; gap: 24px;
-  align-items: baseline; padding: 28px 0 36px; border-top: 1px solid var(--ink);
-}
-.product:last-child { border-bottom: 1px solid var(--ink); }
-.product h3 { font-size: clamp(44px, 7.2vw, 104px); font-weight: 300; line-height: 1.05; letter-spacing: -0.045em; transition: transform 0.35s cubic-bezier(0.7, 0, 0.15, 1); }
-.product p { font-size: var(--fs-2); line-height: 1.55; color: var(--text-2); }
-.product .state { font-size: var(--fs-2); font-weight: 500; text-align: right; }
-.product.soon h3, .product.soon .state { color: var(--label); font-weight: 300; }
-a.product::before {
-  content: ""; position: absolute; left: 0; top: calc(28px + clamp(44px, 7.2vw, 104px) * 0.44);
-  width: 0.26em; height: 0.26em; font-size: clamp(44px, 7.2vw, 104px); background: var(--accent);
-  transform: scale(0); transition: transform 0.35s cubic-bezier(0.7, 0, 0.15, 1);
-}
-a.product:hover { color: var(--ink); }
-@media (hover: hover) {
-  a.product:hover::before { transform: none; }
-  a.product:hover h3 { transform: translateX(0.48em); }
-}
-a.product:focus-visible::before { transform: none; }
-a.product:focus-visible h3 { transform: translateX(0.48em); }
-
-/* Manufaktur */
-.services, .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
-.services h3 { font-size: var(--fs-5); font-weight: 400; letter-spacing: -0.03em; margin-bottom: 16px; }
-.services p, .principles p { font-size: var(--fs-2); line-height: 1.6; color: var(--text-2); max-width: 320px; }
-.services .note { margin-top: 16px; font-size: var(--fs-1); color: var(--label); }
-.services .note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.services .note a:hover { color: var(--accent); }
-.current { font-size: var(--fs-3); padding-top: 72px; display: grid; grid-template-columns: calc((100% - 96px) / 3) 1fr; gap: 8px 48px; }
-.current span { color: var(--label); }
-
-/* Handschrift */
-.principles svg { display: block; height: 200px; width: auto; margin-bottom: 36px; fill: none; stroke: var(--ink); stroke-width: 2; }
-.principles .dot { fill: var(--accent); stroke: none; }
-.principles h3 { font-size: var(--fs-3); font-weight: 600; margin-bottom: 8px; }
-.block-head .hello { color: var(--ink); }
-
-/* Schluss: das Detail wird zur Fläche */
-.finale { background: var(--accent); }
-.finale section { display: grid; grid-template-columns: 1fr; gap: 56px; padding: 96px 0 160px; }
-.finale .maker-text { font-size: clamp(26px, 3.9vw, 54px); font-weight: 300; line-height: 1.18; letter-spacing: -0.035em; text-wrap: pretty; }
-.finale .links { align-items: baseline; gap: 24px 56px; }
-.finale .mail { font-size: var(--fs-4); font-weight: 500; letter-spacing: -0.02em; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
-.finale .mail span { margin-right: 0.35em; font-weight: 300; }
-.finale .hello { letter-spacing: 0; align-self: baseline; }
-.finale a:hover { color: var(--bg); border-color: var(--bg); }
-.finale a:focus-visible { outline-color: var(--ink); }
-.finale .footer { border-top: 1px solid var(--ink); }
-.finale .footer, .finale .footer .legal a { color: var(--ink); }
-.finale .footer .legal a:hover { color: var(--bg); }
-
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 48px; padding: 40px 0 112px; }
-  .hero-text { grid-row: auto; }
-  .hero-77 { max-width: 480px; }
-  .product { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; }
-  .product h3 { grid-column: 1 / -1; }
-  .services, .principles { grid-template-columns: 1fr; gap: 40px; }
-  .services p, .principles p { max-width: 520px; }
-  .block { padding-bottom: 112px; }
-  .principles > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 24px; }
-  .principles svg { grid-row: 1 / span 2; width: 72px; height: 72px; margin: 4px 0 0; stroke-width: 5; overflow: visible; }
-  .principles .dot { transform: scale(1.8); transform-origin: 100px 100px; }
+/* ---------- Zwei Bereiche: Produkte und Manufaktur (Dez. 2026) ---------- */
+.section-intro { margin: 0 0 40px; font-size: var(--fs-3); line-height: 1.5; }
+.section-intro + .built { border-top: 1px solid var(--line); }
+.built .item:last-child { border-bottom: 0; padding-bottom: 0; }
+@media (min-width: 641px) {
+  .group .services { margin-top: 16px; border-top: 1px solid var(--line); }
+  .group .service:first-child { padding-top: 36px; }
 }
 @media (max-width: 640px) {
-  .hero { padding-top: 56px; }
-  .hero h1 { margin-bottom: 24px; }
-  .hero p { max-width: none; }
-  .block { padding-bottom: 96px; }
-  .block-head, .current { grid-template-columns: 1fr; gap: 8px; }
-  .block-head { padding-bottom: 32px; }
-  .block-head p { grid-column: auto; }
-  .product, .product:last-child { padding: 0 0 32px; border: 0; }
-  a.product::before { top: calc(44px * 0.44); }
-  .current { padding-top: 48px; }
-  .finale section { gap: 36px; padding: 64px 0 88px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-77 .last-detail { animation: none; }
-  .product h3, a.product::before { transition: none; }
+  .section-intro { margin-bottom: 28px; }
+  #manufaktur .group + .group { margin-top: 16px; }
+  .section-intro + .built { border-top: 0; }
+  .section-intro + .built .item:first-child { padding-top: 0; }
 }
