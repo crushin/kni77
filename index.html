@@ -8,138 +8,123 @@
 <meta name="theme-color" content="#F7F6F3">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261220a">
+<link rel="stylesheet" href="styles.css?v=20261221a">
 </head>
-<body>
+<body class="home">
 <div class="wrap">
   <header class="header">
     <a href="#top" class="logo" aria-label="KNI77">KNI77</a>
     <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#produkte"><span class="num">01&#8194;</span>Produkte</a>
-      <a href="#manufaktur"><span class="num">02&#8194;</span>Manufaktur</a>
-      <a href="#handschrift"><span class="num">03&#8194;</span>Handschrift</a>
-      <a href="#kontakt"><span class="num">04&#8194;</span>Kontakt</a>
+      <a href="#produkte">Produkte</a>
+      <a href="#manufaktur">Manufaktur</a>
+      <a href="#handschrift">Handschrift</a>
+      <a href="#kontakt">Kontakt</a>
     </nav>
   </header>
 
   <main>
     <section id="top" class="hero">
-      <div class="hero-art" aria-hidden="true"><span></span></div>
-      <div class="square" aria-hidden="true"></div>
-      <h1>Built to the<br>last detail.</h1>
-      <p>Manufaktur für digitale Produkte, Websites und Print.<br class="wide"> Reduziert auf das Wesentliche, ausgearbeitet bis ins Detail.</p>
+      <!-- 77 aus Grundformen. Das orange Quadrat ist das letzte Teil und setzt sich beim Laden ein. -->
+      <svg class="hero-77" width="700" height="560" viewBox="0 0 700 560" aria-hidden="true">
+        <path d="M0 0H330V96L152 560H46L224 96H0Z"/>
+        <path d="M466 0H700V96L522 560H416L594 96H466Z"/>
+        <rect class="last-detail" x="370" width="96" height="96"/>
+      </svg>
+      <div class="hero-text">
+        <h1>Built to the<br>last detail.</h1>
+        <p>Manufaktur für digitale Produkte, Websites und Print.<br class="wide"> Reduziert auf das Wesentliche, ausgearbeitet bis ins Detail.</p>
+      </div>
     </section>
 
-    <section id="produkte" class="section">
-      <div class="section-label"><p>01 — PRODUKTE</p></div>
-      <div class="section-body">
-        <p class="section-intro">Plattformen, die KNI77 selbst entwickelt und betreibt.</p>
-        <div class="built">
-          <a class="item" href="/ovenlight">
-            <span class="item-text">
-              <span class="item-title">Ovenlight</span>
-              <span class="item-desc">Websites für Restaurants. Individuelle Designs, einfache Pflege.</span>
-              <span class="item-meta">Plattform · Design · Print</span>
-            </span>
-            <span class="item-visit">Einblick &#8594;</span>
-          </a>
-          <a class="item" href="/nomoreclubs">
-            <span class="item-text">
-              <span class="item-title">nomoreclubs</span>
-              <span class="item-desc">Der Marktplatz für Golf.</span>
-              <span class="item-meta">Marktplatz · Marke · Private Beta</span>
-            </span>
-            <span class="item-visit">Einblick &#8594;</span>
-          </a>
-          <div class="item">
-            <span class="item-text">
-              <span class="item-title soon">Fachformat</span>
-              <span class="item-desc">Websites für das Handwerk.</span>
-            </span>
-            <span class="item-status">In Arbeit</span>
-          </div>
+    <section id="produkte" class="block">
+      <div class="block-head">
+        <h2>Produkte</h2>
+        <p>Plattformen, die KNI77 selbst entwickelt und betreibt.</p>
+      </div>
+      <div class="products">
+        <a class="product" href="/ovenlight">
+          <h3>Ovenlight</h3>
+          <p>Websites für Restaurants. Individuelle Designs, einfache Pflege.</p>
+          <span class="state">Einblick</span>
+        </a>
+        <a class="product" href="/nomoreclubs">
+          <h3>nomoreclubs</h3>
+          <p>Der Marktplatz für Golf.</p>
+          <span class="state">Einblick</span>
+        </a>
+        <div class="product soon">
+          <h3>Fachformat</h3>
+          <p>Websites für das Handwerk.</p>
+          <span class="state">In Arbeit</span>
         </div>
       </div>
     </section>
 
-    <section id="manufaktur" class="section">
-      <div class="section-label"><p>02 — MANUFAKTUR</p></div>
-      <div class="section-body">
-        <p class="section-intro">Auftragsarbeit für Unternehmen: Websites, Corporate Design und Print.</p>
-        <div class="group">
-          <p class="group-label">Leistungen</p>
-          <div class="services">
-            <div class="service">
-              <h2>Websites</h2>
-              <p>Individuell entworfen und entwickelt, kein Baukasten. Inhalte pflegen Sie selbst.</p>
-            </div>
-            <div class="service">
-              <h2>Corporate Design</h2>
-              <span class="tag">Auf Anfrage</span>
-              <p>Logo, Farben, Schrift und Gestaltungsregeln. Für Bildschirm und Papier.</p>
-            </div>
-            <div class="service">
-              <h2>Print</h2>
-              <span class="tag">Auf Anfrage</span>
-              <p>Alles, was eine Marke gedruckt braucht. Gestaltung und Produktion aus einer Hand.</p>
-              <p class="fine"><a href="/ovenlight">Erprobt bei Ovenlight &#8594;</a></p>
-            </div>
-          </div>
+    <section id="manufaktur" class="block">
+      <div class="block-head">
+        <h2>Manufaktur</h2>
+        <p>Auftragsarbeit für Unternehmen: Websites, Corporate Design und Print.</p>
+      </div>
+      <div class="services">
+        <div>
+          <h3>Websites</h3>
+          <p>Individuell entworfen und entwickelt, kein Baukasten. Inhalte pflegen Sie selbst.</p>
         </div>
-
-        <div class="group">
-          <p class="group-label">Projekte</p>
-          <div class="item">
-            <span class="item-text">
-              <span class="item-title soon">Nº 01</span>
-              <span class="item-desc">Ein Online-Showroom für eine Schmuckmanufaktur.</span>
-            </span>
-            <span class="item-status"><span class="only-mobile">Kundenprojekt · </span>In Arbeit</span>
-          </div>
+        <div>
+          <h3>Corporate Design</h3>
+          <p>Logo, Farben, Schrift und Gestaltungsregeln. Für Bildschirm und Papier.</p>
+          <p class="note">Auf Anfrage</p>
+        </div>
+        <div>
+          <h3>Print</h3>
+          <p>Alles, was eine Marke gedruckt braucht. Gestaltung und Produktion aus einer Hand.</p>
+          <p class="note">Auf Anfrage. <a href="/ovenlight">Erprobt bei Ovenlight</a></p>
         </div>
       </div>
+      <p class="current"><span>Gerade in Arbeit</span> Ein Online-Showroom für eine Schmuckmanufaktur.</p>
     </section>
 
-    <section id="handschrift" class="section">
-      <div class="section-label"><p>03 — HANDSCHRIFT</p></div>
-      <div class="section-body">
-        <div class="principles">
-          <div class="principle">
-            <div class="shape circle" aria-hidden="true"></div>
-            <h2>Every detail.</h2>
-            <p>Die letzten zehn Prozent machen den Unterschied. Dort steckt die Arbeit.</p>
-          </div>
-          <div class="principle">
-            <div class="shape" aria-hidden="true"></div>
-            <h2>Nothing extra.</h2>
-            <p>Klare Struktur, einfache Konzepte. Was nichts beiträgt, bleibt weg.</p>
-          </div>
-          <div class="principle">
-            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 L26 26 L2 26 Z" fill="none" stroke="#141414" stroke-width="1.5"></path></svg>
-            <h2>Built to last.</h2>
-            <p>Erst das Fundament. Arbeit, die auch in Jahren noch gut aussieht und läuft.</p>
-          </div>
-        </div>
-        <a class="hello more" href="/handschrift">Mehr zur Handschrift &#8594;</a>
+    <section id="handschrift" class="block">
+      <div class="block-head">
+        <h2>Handschrift</h2>
+        <p><a class="hello" href="/handschrift">Mehr zur Handschrift</a></p>
       </div>
-    </section>
-
-    <section id="kontakt" class="section">
-      <div class="section-label"><p>04 — KONTAKT</p></div>
-      <div class="section-body maker">
-        <p><span lang="en">KNI77 is the studio of Daniel Knitt. Computer scientist, MBA, product person. Years of building teams and products, always at the point where business and IT meet.</span></p>
-        <div class="links">
-          <a class="hello" href="mailto:daniel@kni77.de">Say hello &#8594;</a>
-          <a class="hello" href="https://www.linkedin.com/in/dknitt/" rel="noopener">LinkedIn &#8599;</a>
+      <div class="principles">
+        <div>
+          <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99"/><rect class="dot" x="92" y="92" width="16" height="16"/></svg>
+          <h3 lang="en">Every detail.</h3>
+          <p>Die letzten zehn Prozent machen den Unterschied. Dort steckt die Arbeit.</p>
+        </div>
+        <div>
+          <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true"><rect x="1" y="1" width="198" height="198"/></svg>
+          <h3 lang="en">Nothing extra.</h3>
+          <p>Klare Struktur, einfache Konzepte. Was nichts beiträgt, bleibt weg.</p>
+        </div>
+        <div>
+          <svg width="230" height="200" viewBox="0 0 230 200" aria-hidden="true"><path d="M115 2L228 199H2Z"/></svg>
+          <h3 lang="en">Built to last.</h3>
+          <p>Erst das Fundament. Arbeit, die auch in Jahren noch gut aussieht und läuft.</p>
         </div>
       </div>
     </section>
   </main>
+</div>
 
-  <footer class="footer">
-    <span class="logo-small">KNI77</span>
-    <span class="legal"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></span>
-  </footer>
+<div class="finale">
+  <div class="wrap">
+    <section id="kontakt">
+      <h2>Kontakt</h2>
+      <p class="maker-text" lang="en">KNI77 is the studio of Daniel Knitt. Computer scientist, MBA, product person. Years of building teams and products, always at the point where business and IT meet.</p>
+      <div class="links">
+        <a class="mail" href="mailto:daniel@kni77.de"><span lang="en">Say hello</span> daniel@kni77.de</a>
+        <a class="hello" href="https://www.linkedin.com/in/dknitt/" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+    <footer class="footer">
+      <span class="logo-small">KNI77</span>
+      <span class="legal"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></span>
+    </footer>
+  </div>
 </div>
 </body>
 </html>
