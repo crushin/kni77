@@ -2,6 +2,16 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/sascha",
+      "destination": "https://manufaktur-two.vercel.app/fuer-sascha?site=gardens",
+      "permanent": false
+    },
+    {
+      "source": "/sascha/",
+      "destination": "https://manufaktur-two.vercel.app/fuer-sascha?site=gardens",
+      "permanent": false
+    },
+    {
       "source": "/gardens",
       "destination": "https://manufaktur-two.vercel.app/?site=gardens",
       "permanent": false
