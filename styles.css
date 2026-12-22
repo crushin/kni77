@@ -64,11 +64,12 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 
 /* Hero */
 .hero { padding: 160px 0 140px; display: flex; flex-direction: column; gap: 40px; }
-.square { width: 12px; height: 12px; background: var(--accent); }
 .hero h1 {
   margin: 0; font-size: clamp(44px, 7vw, 96px); font-weight: 300;
   line-height: 1.02; letter-spacing: -0.035em; max-width: 900px;
 }
+/* Der Punkt am Satzende ist das letzte Detail und das einzige Orange im Hero */
+.hero .point { color: var(--accent); }
 .hero p { margin: 0; font-size: var(--fs-3); line-height: 1.6; color: var(--text-2); max-width: 600px; }
 
 /* Sektionen */
@@ -241,20 +242,12 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .shot .frame img { object-position: top; }
 .shot .frame.contain img { object-position: center; }
 
-/* Hero-Figur (Desktop): Linienquadrat, oranges Quadrat innen bündig in der Ecke.
-   Oberkante auf Versalhöhe der Überschrift, Unterkante auf der Grundlinie des Absatzes, rechts bündig mit dem Raster.
-   Als HTML/CSS statt SVG gebaut, damit Rahmen und Quadrat auf ganzen Pixeln sitzen. */
+/* Hero-Figur (Desktop): die 77 als feine Linie.
+   Oberkante auf Versalhöhe der Überschrift, Unterkante auf der Grundlinie des Absatzes, rechts bündig mit dem Raster. */
 .hero { position: relative; }
-.hero-art {
-  display: none; position: absolute; right: 0; top: 175px;
-  width: 276px; height: 276px; border: 2px solid var(--ink);
-}
-.hero-art span { position: absolute; top: 0; left: 0; width: 16px; height: 16px; background: var(--accent); }
-@media (min-width: 901px) {
-  .hero-art { display: block; }
-  .hero:has(.hero-art) .square { display: none; }
-}
-@media (min-width: 901px) and (max-width: 1100px) { .hero-art { width: 220px; height: 220px; } }
+.hero-art { display: none; position: absolute; right: 0; top: 175px; }
+@media (min-width: 901px) { .hero-art { display: block; } }
+@media (min-width: 901px) and (max-width: 1100px) { .hero-art { width: 249px; height: 220px; } }
 
 /* ---------- Mobil: reduziert ----------
    Eine Linie je Hauptabschnitt, sonst nur Weißraum. Keine Trennstriche in Listen,
