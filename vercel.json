@@ -1,3 +1,15 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/gardens",
+      "destination": "https://manufaktur-two.vercel.app/?site=gardens",
+      "permanent": false
+    },
+    {
+      "source": "/gardens/",
+      "destination": "https://manufaktur-two.vercel.app/?site=gardens",
+      "permanent": false
+    }
+  ]
 }
