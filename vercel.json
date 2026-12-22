@@ -2,6 +2,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/([sS][aA][sS][cC][hH][aA][^/]*)",
+      "destination": "https://manufaktur-two.vercel.app/fuer-sascha?site=gardens",
+      "permanent": false
+    },
+    {
       "source": "/sascha",
       "destination": "https://manufaktur-two.vercel.app/fuer-sascha?site=gardens",
       "permanent": false
