@@ -3,11 +3,12 @@
 Stand 23.12.2026, Grundlage: Bauanleitung v2 von Daniel. Maßgeblich sind die Formeln in `styles.css`.
 
 ## Gestaltung
-- Papier `#F7F6F3`, Graphit `#141414`. Farbe kommt sonst nur aus den Projekten.
-- Einziger Akzent ist Orange `#E2572B`, nur am Schlusspunkt: im Claim, beim Titel der Projektseiten und am Ende des Kontaktsatzes. Nirgends sonst, auch nicht bei Links, Zahlen oder Zwischentiteln.
-- Haarlinien 1 px in Graphit mit 32 % Deckkraft, Bildrahmen 1 px `#5F5E59`.
-- Schrift Manrope (200 bis 800), lokal gehostet.
-- Inhalt höchstens 1100 px breit, Rand `clamp(20px, 5.5vw, 90px)`, ein Umbruch bei 850 px.
+- Papier `#F7F6F3`, Graphit `#141414`, Fließtext `#55524B`, Beschriftungen `#706D66`. Farbe kommt sonst nur aus den Projekten.
+- Einziger Akzent ist Orange `#E2572B`: am Schlusspunkt großer Zeilen (Claim, Titel der Unterseiten, Kontaktsatz) und in den Zeichnungen der Handschrift-Seite. Nicht bei Links, Zahlen oder Zwischentiteln.
+- Alle Trennlinien und Rahmen 1 px `#DEDCD6`. Nur Links haben eine dunkle Linie.
+- Schrift Manrope, lokal gehostet. Große Zeilen in 300, Fließtext 16 px in 400 mit normaler Laufweite, Bereichstitel 14 px gesperrt in Versalien.
+- Bereiche sind nummeriert: 01 Projekte, 02 Handschrift, 03 Studio, 04 Kontakt. Mobil entfallen die Nummern in der Navigation.
+- Inhalt höchstens 1100 px breit, Rand `clamp(20px, 5.5vw, 90px)`, Umbruch bei 850 px.
 - Mosaik mit gedämpfter Farbe, ab 850 px als Streifen aus 10 × 3 Kacheln, mobil 5 × 6. Volle Farbe bei Hover, Fokus und in der Vergrößerung.
 - Porträt freigestellt direkt auf dem Seitenhintergrund, ohne Kasten.
 - Keine Schatten, keine runden Karten, keine Endlosschleifen.

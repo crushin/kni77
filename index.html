@@ -6,16 +6,21 @@
 <title>Studio für Design und digitale Produkte · KNI77</title>
 <meta name="description" content="KNI77 ist das Studio von Daniel Knitt in Essen-Kettwig. Eigene digitale Produkte und ausgewählte Kundenprojekte.">
 <meta name="theme-color" content="#F7F6F3">
-<link rel="icon" href="favicon.svg?v=20261223g" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=20261223h" type="image/svg+xml">
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261223g">
-<script defer src="bewegung.js?v=20261223g"></script>
+<link rel="stylesheet" href="styles.css?v=20261223h">
+<script defer src="bewegung.js?v=20261223h"></script>
 </head>
 <body id="oben">
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 <header>
   <a class="brand" href="#oben" aria-label="KNI77, nach oben"><img src="img/start/wortmarke.svg" width="142" height="26" alt=""></a>
-  <nav aria-label="Hauptnavigation"><a href="#projekte">Projekte</a><a href="#studio">Studio</a><a href="#kontakt">Kontakt</a></nav>
+  <nav aria-label="Hauptnavigation">
+    <a href="#projekte"><span class="no">01</span>Projekte</a>
+    <a href="#handschrift"><span class="no">02</span>Handschrift</a>
+    <a href="#studio"><span class="no">03</span>Studio</a>
+    <a href="#kontakt"><span class="no">04</span>Kontakt</a>
+  </nav>
 </header>
 <main id="inhalt">
 <section class="hero">
@@ -29,8 +34,8 @@
 </section>
 
 <section id="projekte">
-  <i class="alt" id="produkte"></i><i class="alt" id="manufaktur"></i>
-  <h2>Ausgewählte Projekte<span>01 — 04</span></h2>
+  <i id="produkte"></i><i id="manufaktur"></i>
+  <h2>01 — Ausgewählte Projekte</h2>
   <article id="ovenlight">
     <div class="frame"><div class="num" aria-hidden="true"><span>01</span><span>/</span><span>04</span></div><a tabindex="-1" aria-hidden="true" class="glass" href="/ovenlight"><img src="img/start/ovenlight.webp" width="1920" height="1097" loading="lazy" alt=""></a></div>
     <div class="copy">
@@ -69,9 +74,30 @@
   </article>
 </section>
 
+<section id="handschrift">
+  <h2>02 — Handschrift</h2>
+  <div class="principles">
+    <div class="principle">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="14" cy="14" r="13"/></svg>
+      <h3 lang="en">Every detail.</h3>
+      <p>Die letzten zehn Prozent machen den Unterschied. Dort steckt die Arbeit.</p>
+    </div>
+    <div class="principle">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1.5 1.5h25v25h-25z"/></svg>
+      <h3 lang="en">Nothing extra.</h3>
+      <p>Klare Struktur, einfache Konzepte. Was nichts beiträgt, bleibt weg.</p>
+    </div>
+    <div class="principle">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><path d="M14 2l12.5 24.5h-25z"/></svg>
+      <h3 lang="en">Built to last.</h3>
+      <p>Erst das Fundament. Arbeit, die auch in Jahren noch gut aussieht und läuft.</p>
+    </div>
+  </div>
+  <a class="link" href="/handschrift">Mehr zur Handschrift <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 18L18 2M4 2H18V16"/></svg></a>
+</section>
+
 <section id="studio">
-  <i class="alt" id="handschrift"></i>
-  <h2>Studio<span>Essen-Kettwig</span></h2>
+  <h2><span>03 — Studio</span><span>Essen-Kettwig</span></h2>
   <div class="bio">
     <h3>Ein kleines Studio, das sich Zeit nimmt.</h3>
     <div class="text"><p>Als Informatiker mit einem MBA arbeite ich seit vielen Jahren an der Schnittstelle von Technologie und Wirtschaft. Ich gestalte Unternehmensprozesse, entwickle digitale Lösungen und begleite Produkte von der ersten Idee bis in den Betrieb.</p><p>Mit KNI77 habe ich einen Ort geschaffen, an dem ich meine berufliche Erfahrung mit meiner Leidenschaft für Design und Ästhetik verbinden kann.</p><p>In meinem unabhängigen Studio entstehen eigene digitale Produkte und ausgewählte Kundenprojekte. Was sie verbindet, ist ein hoher Anspruch an Form und Funktion und die Aufmerksamkeit für die kleinen Details, die am Ende den Unterschied machen.</p></div>
@@ -80,7 +106,7 @@
 </section>
 </main>
 <section id="kontakt">
-  <h2>Kontakt</h2>
+  <h2>04 — Kontakt</h2>
   <p class="invite">Wenn dir meine Arbeit gefällt und du dir eine Zusammenarbeit vorstellen kannst, schreib mir gerne<span class="point">.</span></p>
   <a class="link" href="mailto:daniel@kni77.de">daniel@kni77.de <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 18L18 2M4 2H18V16"/></svg></a>
 </section>
