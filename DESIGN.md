@@ -1,30 +1,29 @@
 # KNI77 – Designfestlegung
 
-Stand 23.12.2026, Grundlage: Bauanleitung v2 und Design Refinement (Runde 3) von Daniel. Maßgeblich sind die Formeln in `styles.css`.
+Stand 23.12.2026, Grundlage: Bauanleitung v2, Design Refinement (Runde 3) und das Design-Review vom 23.12. Maßgeblich sind die Formeln in `styles.css`.
 
 ## Gestaltung
 - Papier `#F7F6F3`, Graphit `#141414`, Fließtext `#3C3A35`, Beschriftungen `#55524C`. Farbe kommt sonst nur aus den Projekten.
-- Einziger Akzent ist Orange `#E2572B`: im mittleren der sieben rechten Striche des Linienzeichens, am Schlusspunkt großer Zeilen (Claim, Titel der Unterseiten, Kontaktsatz) und in den Zeichnungen der Handschrift-Seite. Nicht bei Links, Zahlen oder Zwischentiteln.
-- Alle Trennlinien und Rahmen 1 px `#C8C5BD`. Nur Links haben eine dunkle Linie.
-- Schrift Manrope, lokal gehostet, drei Gewichte: 300 für große Zeilen, 400 für Text, 450 für Navigation, Bereichstitel, Untertitel und Links. Alle Größen stehen als Variablen (`--fs-…`) am Anfang von `styles.css`.
-- Drei nummerierte Bereiche: 01 Projekte, 02 Studio, 03 Kontakt. Die Navigation hat keine Nummern. Vor jeder Trennlinie steht `--chapter`, nach jedem Bereichstitel `--below-rule`.
-- Projekte: Rahmen immer links (39 %), Text immer rechts auf einer Achse, mobil Bild über Text. Die langen Projekttexte stehen nur auf den Projektseiten.
-- Das Mosaik schließt die Projekte ohne eigenen Titel ab.
-- Die Handschrift hat keinen Abschnitt auf der Startseite mehr, `/handschrift` bleibt erreichbar.
+- Einziger Akzent ist Orange `#E2572B`: der Schlusspunkt des Claims und der Titel der Unterseiten, dazu die Zeichnungen der Handschrift-Seite. Nicht bei Links, Zahlen, Projektnamen oder Zwischentiteln.
+- Alle Trennlinien und Rahmen 1 px `#C8C5BD`. Nur Links haben eine dunkle Linie. Der Kopf hat keine Linie.
+- Schrift Manrope, lokal gehostet. Drei Gewichte: 300 für große Zeilen, 400 für Text, 500 für Navigation, Bereichstitel und Links.
+- Fünf Schriftstufen, mehr nicht: Claim, große Zeilen (`--fs-large`, bis 40 px), Projektnamen (`--fs-name`, bis 24 px), Text (`--fs-body`, 17 px), Kleines (`--fs-small`, 14 px).
+- Einstieg: nur der Claim und eine Unterzeile, keine Grafik. Ab 850 px steht der Claim in einer Zeile über die volle Breite, darunter zweizeilig und linksbündig.
+- Drei nummerierte Bereiche: 01 Projekte, 02 Studio, 03 Kontakt. Die Navigation hat keine Nummern, die Projekte auch nicht.
+- Projekte: Bild links (58 %) nur mit feiner Linie, rechts Name ohne Punkt, eine Zeile Text und der Link „Ansehen“. Die ganze Zeile ist klickbar. Mobil Bild über Text. Platzhalter für unfertige Projekte gibt es nicht.
+- Die 30 Entwürfe stehen auf `/entwuerfe`, die Startseite verweist mit einer Textzeile darauf.
+- Studio: Überschrift und Porträt links, Text rechts in einer Größe.
+- Kontakt: die Mailadresse ist die große Zeile.
 - Inhalt höchstens 1100 px breit, Rand `clamp(20px, 5.5vw, 90px)`, Umbruch bei 850 px.
-- Mosaik mit gedämpfter Farbe, ab 850 px als Streifen aus 10 × 3 Kacheln, mobil 5 × 6. Volle Farbe bei Hover, Fokus und in der Vergrößerung.
-- Im Studiotext steht der Satz „Mit KNI77 habe ich einen Ort geschaffen …“ größer und in 300, die anderen Absätze normal.
-- Porträt freigestellt direkt auf dem Seitenhintergrund, ohne Kasten.
 - Keine Schatten, keine runden Karten, keine Endlosschleifen.
 
 ## Marke
 - Wortmarke KNI77 als Pfade (`img/start/wortmarke.svg`) in Kopf und Fuß.
-- Das Linienzeichen steht im Einstieg, mobil mittig über dem Claim, am Desktop rechts. Seine Bedeutung wird auf der Seite nicht erklärt.
+- Das Linienzeichen steht nicht mehr auf der Website, es bleibt für Print.
 
 ## Bewegung
 - Eine Kurve für alles: `cubic-bezier(.22, 1, .36, 1)`.
-- Das Linienzeichen zeichnet sich einmal (rund 1060 ms). Jede Gruppe blendet einmal ein: Bilder 650 ms, Text 500 ms mit 10 px Weg. Rahmen und Linien stehen still.
-- Die Großansicht des Mosaiks öffnet erst, wenn das Bild dekodiert ist.
+- Jede Gruppe blendet einmal ein: Bilder 650 ms, Text 500 ms mit 10 px Weg. Rahmen und Linien stehen still.
 - Bei „Bewegung reduzieren“ ist alles aus. Ohne JavaScript bleiben alle Inhalte und Links nutzbar.
 
 ## Regeln
