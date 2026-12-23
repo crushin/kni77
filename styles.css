@@ -338,3 +338,7 @@ a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
   .section-intro + .built { border-top: 0; }
   .section-intro + .built .item:first-child { padding-top: 0; }
 }
+
+/* Leistung mit Link zum Kontakt (statt Etikett) */
+.service a.tag { color: var(--ink); }
+.service a.tag:hover { color: var(--accent); }
