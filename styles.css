@@ -110,6 +110,8 @@ dialog a{display:block;text-align:right;font-size:14px;text-decoration:underline
 button:focus-visible{outline:2px solid;outline-offset:4px}
 
 /* Ergänzungen zur Referenz */
+/* Einziger Akzent: der Schlusspunkt der ersten und der letzten großen Zeile einer Seite */
+:root{--accent:#E2572B}.hero h1 span{background:var(--accent)}.point{color:var(--accent);font-weight:600}
 /* Mosaik mit gedämpfter Farbe, volle Farbe bei Hover, Fokus und in der Vergrößerung */
 .mosaic .art img{filter:saturate(.4) contrast(.86) brightness(1.08)}
 .zoom:is(:hover,:focus-visible) .art img{filter:none}
