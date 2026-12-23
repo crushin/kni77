@@ -78,8 +78,9 @@ nav a:hover, footer a:hover, .back:hover { color: var(--label); }
 .hero { display: flex; flex-direction: column-reverse; align-items: center; gap: 28px; text-align: center; padding: 48px 0 52px; }
 .hero h1 { font-size: min(12.4vw, 64px); line-height: 1.02; }
 .hero h1 span { display: inline-block; width: .083em; height: .083em; margin-left: .08em; background: var(--accent); }
-.hero p { margin-top: 20px; font-size: var(--fs-2); }
-.sign { width: min(38vw, 164px); }
+.hero p { max-width: 280px; margin: 20px auto 0; font-size: var(--fs-2); text-wrap: balance; }
+.sign svg { overflow: visible; }
+.sign { width: min(31vw, 135px); }
 
 /* Mosaik: gedämpfte Farbe, volle Farbe bei Hover, Fokus und in der Vergrößerung */
 .mosaic { margin-bottom: clamp(48px, 7vw, 96px); }
@@ -202,9 +203,12 @@ footer a:hover { color: var(--ink); }
   nav .no { display: inline; margin-right: .6em; }
 
   .hero { flex-direction: row; justify-content: space-between; text-align: left; padding: clamp(96px, 11vw, 144px) 0; }
-  .hero h1 { font-size: min(7.8vw, 100px); }
-  .hero p { margin-top: 32px; font-size: var(--fs-3); }
-  .sign { width: 26%; }
+  /* Zeichen: Oberkante auf Versalhöhe des Claims, Unterkante auf der Grundlinie der letzten Textzeile.
+     Faktoren aus den Maßen der Manrope (Versalhöhe .72, Oberlänge 1.066, Unterlänge .3). */
+  .hero { --claim: min(7.8vw, 100px); --text: min(2.1vw, 20px); align-items: flex-start; }
+  .hero h1 { font-size: var(--claim); }
+  .hero p { max-width: none; margin: 32px 0 0; font-size: var(--text); white-space: nowrap; }
+  .sign { flex: none; width: calc(1.867 * var(--claim) + 2.783 * var(--text) + 32px); margin-top: calc(.173 * var(--claim)); }
 
   h2 { padding: 40px 0 48px; }
   article { grid-template-columns: 1.4fr 1fr; gap: min(6.6vw, 85px); margin-bottom: 112px; }
