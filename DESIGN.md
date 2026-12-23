@@ -1,42 +1,28 @@
-# KNI77 – Designfestlegung (Stand 06.12.2026, von Daniel freigegeben: „genau so und nicht anders“)
+# KNI77 – Designfestlegung
 
-Quelle: Design-Canvas „Wortmarken-Vergleich“ → https://claude.ai/artifact/GDr4U1qhYX2VHBsCacEBms
-Freigegebene Artefakt-Version: 1796592510-d9dc (06.12.2026, 22:28). Die .dc.html-Dateien in diesem Ordner sind eine eingefrorene Kopie genau dieses Stands.
-Artboards: Website.dc.html (Website-Mockup), Kni77.dc.html (25 Wortmarken, Favorit Nr. 17), Main.dc.html (erste Übersicht)
+Stand 23.12.2026, Grundlage: Bauanleitung v2 von Daniel. Maßgeblich sind die Formeln in `styles.css`.
 
-## Wortmarke (Variante 17)
-- Text: `KNI77` – immer in Großbuchstaben (am 10.12.2026 auf Daniels Wunsch von Kleinschreibung umgestellt)
-- Schrift: Manrope, Gewicht 700
-- Laufweite: letter-spacing 0.32em
-- Farbe: #141414 auf hellem Grund
-- Bedeutung: 77 = „tt“ aus Knitt, 7 = Lieblingszahl, 7 × 7 = 49
+## Gestaltung
+- Papier `#F7F6F3`, Graphit `#141414`, Fließtext `#3C3A35`, Beschriftungen `#55524C`. Farbe kommt sonst nur aus den Projekten.
+- Einziger Akzent ist Orange `#E2572B`: im mittleren der sieben rechten Striche des Linienzeichens, am Schlusspunkt großer Zeilen (Claim, Titel der Unterseiten, Kontaktsatz) und in den Zeichnungen der Handschrift-Seite. Nicht bei Links, Zahlen oder Zwischentiteln.
+- Alle Trennlinien und Rahmen 1 px `#C8C5BD`. Nur Links haben eine dunkle Linie.
+- Schrift Manrope, lokal gehostet. Große Zeilen in 300, Fließtext 16 px in 400 mit normaler Laufweite, Bereichstitel 14 px gesperrt in Versalien.
+- Bereiche sind nummeriert: 01 Projekte, 02 Entwürfe, 03 Handschrift, 04 Studio, 05 Kontakt. Mobil entfallen die Nummern in der Navigation.
+- Inhalt höchstens 1100 px breit, Rand `clamp(20px, 5.5vw, 90px)`, Umbruch bei 850 px.
+- Mosaik mit gedämpfter Farbe, ab 850 px als Streifen aus 10 × 3 Kacheln, mobil 5 × 6. Volle Farbe bei Hover, Fokus und in der Vergrößerung.
+- Porträt freigestellt direkt auf dem Seitenhintergrund, ohne Kasten.
+- Keine Schatten, keine runden Karten, keine Endlosschleifen.
 
-## Farben
-| Rolle | Wert |
-|---|---|
-| Hintergrund (off-white) | #F7F6F3 |
-| Text / Ink | #141414 |
-| Sekundärtext | #55524B |
-| Labels / Nummern | #8A877F |
-| Linien | #DEDCD6 |
-| Einziger Akzent (Orange) | #E2572B – sparsam: kleines Quadrat, Hover |
+## Marke
+- Wortmarke KNI77 als Pfade (`img/start/wortmarke.svg`) in Kopf und Fuß.
+- Das Linienzeichen steht im Einstieg, mobil mittig über dem Claim, am Desktop rechts. Seine Bedeutung wird auf der Seite nicht erklärt.
 
-## Typografie
-- Durchgehend Manrope (300 für große Headlines und Fließtext-Statements, 500 für Titel, 700 nur Logo)
-- Hero-Headline: 96px (fluid clamp 44–96px), Gewicht 300, letter-spacing -0.035em
-- Section-Labels: 13px, 500, letter-spacing 0.16em, Versalien, z. B. „01 — BUILT“
-- Navigation: 14px, 500, letter-spacing 0.08em, mit grauer Nummer davor
+## Bewegung
+- Das Linienzeichen zeichnet sich einmal (750 ms, 34 ms Versatz), Bilder erscheinen einmal (580 ms).
+- Bei „Bewegung reduzieren“ ist alles aus. Ohne JavaScript bleiben alle Inhalte und Links nutzbar.
 
-## Layout & Formsprache (Bauhaus-clean)
-- Max-Breite 1200px, viel Weißraum (Hero-Padding 160px oben)
-- Sektionen durch 1px-Linien getrennt; links schmale Label-Spalte, rechts Inhalt
-- Symbole nur als Linien-Grundformen: Kreis, Quadrat, Dreieck (1.5px, Ink)
-- Keine Bilder, keine Verläufe, keine Schatten
-
-## Struktur
-- Header: Logo links, Navigation „01 Built · 02 Principles · 03 Maker“
-- Hero: „Digital products, built to the last detail.“
-- 01 Built: Ovenlight, No More Clubs, „Nº 03 – In the making“
-- 02 Principles: Every detail. · Nothing extra. · Built to last.
-- 03 Maker: Kurzvorstellung Daniel Knitt, „Say hello →“
-- Footer: KNI77 · Impressum · Datenschutz (Zeile „Daniel Knitt · 7 × 7 = 49“ am 06.12.2026 auf Daniels Wunsch entfernt)
+## Regeln
+- Texte der Startseite sind freigegeben und werden wörtlich verwendet.
+- Material von Gardens of Jewellery erst nach Freigabe des Kunden in dieses öffentliche Repo.
+- Die gezeigten Betriebe im Mosaik sind Entwürfe, keine Kunden.
+- Interne Links ohne `.html`. Bei Änderungen an CSS oder JS den Parameter `?v=` auf allen Seiten hochzählen.

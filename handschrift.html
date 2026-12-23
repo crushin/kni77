@@ -3,109 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Handschrift – KNI77</title>
+<title>Handschrift · KNI77</title>
 <meta name="description" content="Wie KNI77 gestaltet und baut: reduziert, präzise, aus einem Guss, eigenständig.">
 <meta name="theme-color" content="#F7F6F3">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=20261223k" type="image/svg+xml">
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261223a">
+<link rel="stylesheet" href="styles.css?v=20261223k">
+<script defer src="bewegung.js?v=20261223k"></script>
 </head>
-<body>
-<div class="wrap">
-  <header class="header">
-    <a href="/" class="logo" aria-label="KNI77">KNI77</a>
-    <nav class="nav" aria-label="Hauptnavigation">
-      <a href="/#produkte"><span class="num">01&#8194;</span>Produkte</a>
-      <a href="/#manufaktur"><span class="num">02&#8194;</span>Manufaktur</a>
-      <a href="/#handschrift"><span class="num">03&#8194;</span>Handschrift</a>
-      <a href="/#kontakt"><span class="num">04&#8194;</span>Kontakt</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="page-hero">
-      <a class="back" href="/#handschrift">&#8592; Übersicht</a>
-      <h1>Reduziert, präzise,<br>aus einem Guss.</h1>
-      <p>Jede Marke bekommt ihre eigene Handschrift und dieselbe Sorgfalt.</p>
-    </section>
-
-    <section class="section">
-      <div class="section-label"><p>MERKMALE</p></div>
-      <div class="section-body traits">
-        <div class="trait">
-          <div>
-            <h2>Reduziert.</h2>
-            <p>Jedes Element muss seinen Platz verdienen. Was bleibt, bekommt Raum und wird dadurch erst sichtbar.</p>
-            <p class="eg">Beispiel: Diese Seite kommt mit einer Schrift und einer einzigen Akzentfarbe aus.</p>
-          </div>
-          <div class="fig fig-reduce" aria-hidden="true"></div>
-        </div>
-        <div class="trait">
-          <div>
-            <h2>Präzise.</h2>
-            <p>Abstände, Zeilen und Kanten folgen einem Raster. Das sieht man nicht bewusst, aber man merkt sofort, wenn es fehlt.</p>
-            <p class="eg">Beispiel: Schriftgrößen und Abstände sind festgelegt, bevor die erste Seite entsteht.</p>
-          </div>
-          <div class="fig fig-grid" aria-hidden="true"><i></i><i></i><i></i></div>
-        </div>
-        <div class="trait">
-          <div>
-            <h2>Aus einem Guss.</h2>
-            <p>Website, Speisekarte, Visitenkarte, Briefumschlag: überall dieselbe Marke, dieselben Regeln, dieselbe Sorgfalt.</p>
-            <p class="eg">Beispiel: Bei Ovenlight stammen Website und Print aus demselben System.</p>
-          </div>
-          <div class="fig fig-system" aria-hidden="true"><i></i><i></i><i></i></div>
-        </div>
-        <div class="trait">
-          <div>
-            <h2>Eigenständig.</h2>
-            <p>Kein Hausstil, der über jedes Projekt gelegt wird. Farben, Schrift und Ton ergeben sich aus der Marke, nicht aus einer Vorlage.</p>
-            <p class="eg">Beispiel: Am Anfang steht die Marke, kein Template.</p>
-          </div>
-          <div class="fig fig-own" aria-hidden="true">
-            <div><span style="background:#F7F6F3;border:1px solid #DEDCD6"></span><span style="background:#141414"></span><span style="background:#E2572B"></span></div>
-            <div><span style="background:#F3EBDD"></span><span style="background:#3A2A1E"></span><span style="background:#C9772E"></span></div>
-            <div><span style="background:#EEF1EC"></span><span style="background:#17342A"></span><span style="background:#8FB573"></span></div>
-          </div>
-        </div>
+<body id="oben">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="brand" href="/" aria-label="KNI77, Startseite"><img src="img/start/wortmarke.svg" width="142" height="26" alt=""></a>
+  <nav aria-label="Hauptnavigation">
+    <a href="/#projekte"><span class="no">01</span>Projekte</a>
+    <a href="/#entwuerfe"><span class="no">02</span>Entwürfe</a>
+    <a href="/#handschrift"><span class="no">03</span>Handschrift</a>
+    <a href="/#studio"><span class="no">04</span>Studio</a>
+    <a href="#kontakt"><span class="no">05</span>Kontakt</a>
+  </nav>
+</header>
+<main id="inhalt">
+<section class="detail">
+  <a class="back" href="/#handschrift">← Übersicht</a>
+  <h1>Reduziert, präzise,<br>aus einem Guss<span class="point">.</span></h1>
+  <p class="lead">Jede Marke bekommt ihre eigene Handschrift und dieselbe Sorgfalt.</p>
+</section>
+<section>
+  <h2>Merkmale</h2>
+  <div class="traits">
+    <div class="trait">
+      <div>
+        <h3>Reduziert.</h3>
+        <p>Jedes Element muss seinen Platz verdienen. Was bleibt, bekommt Raum und wird dadurch erst sichtbar.</p>
+        <p class="eg">Beispiel: Diese Seite kommt mit einer Schrift und einer einzigen Akzentfarbe aus.</p>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="section-label"><p>TECHNIK</p></div>
-      <div class="section-body build">
-        <div>
-          <h2>Aktueller Stack.</h2>
-          <p>React und Next.js auf Node.js, durchgängig in TypeScript. Dieselbe Technik, auf der große Plattformen laufen.</p>
-        </div>
-        <div>
-          <h2>Cloud-native.</h2>
-          <p>Serverless-Architektur mit Postgres-Datenbank und globalem CDN. Skaliert mit, ohne dass ein Server gewartet werden muss.</p>
-        </div>
-        <div>
-          <h2>In Europa gehostet.</h2>
-          <p>Daten und Betrieb in Rechenzentren in der EU. DSGVO-konform, ohne unnötiges Tracking.</p>
-        </div>
-        <div>
-          <h2>Erweiterbar.</h2>
-          <p>Inhalte pflegen Sie selbst, ohne Schulung. Neue Seiten und Funktionen lassen sich jederzeit ergänzen.</p>
-        </div>
+      <div class="fig fig-reduce" aria-hidden="true"></div>
+    </div>
+    <div class="trait">
+      <div>
+        <h3>Präzise.</h3>
+        <p>Abstände, Zeilen und Kanten folgen einem Raster. Das sieht man nicht bewusst, aber man merkt sofort, wenn es fehlt.</p>
+        <p class="eg">Beispiel: Schriftgrößen und Abstände sind festgelegt, bevor die erste Seite entsteht.</p>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="section-label"><p>KONTAKT</p></div>
-      <div class="section-body maker">
-        <p>Wenn das nach Ihrem Projekt klingt, reicht eine kurze Nachricht.</p>
-        <div class="links"><a class="hello" href="mailto:daniel@kni77.de">Projekt anfragen &#8594;</a></div>
+      <div class="fig fig-grid" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="trait">
+      <div>
+        <h3>Aus einem Guss.</h3>
+        <p>Website, Speisekarte, Visitenkarte, Briefumschlag: überall dieselbe Marke, dieselben Regeln, dieselbe Sorgfalt.</p>
+        <p class="eg">Beispiel: Bei Ovenlight stammen Website und Print aus demselben System.</p>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span class="logo-small">KNI77</span>
-    <span class="legal"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></span>
-  </footer>
-</div>
+      <div class="fig fig-system" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="trait">
+      <div>
+        <h3>Eigenständig.</h3>
+        <p>Kein Hausstil, der über jedes Projekt gelegt wird. Farben, Schrift und Ton ergeben sich aus der Marke, nicht aus einer Vorlage.</p>
+        <p class="eg">Beispiel: Am Anfang steht die Marke, kein Template.</p>
+      </div>
+      <div class="fig fig-own" aria-hidden="true">
+        <div><span style="background:#F7F6F3;border:1px solid #DEDCD6"></span><span style="background:#141414"></span><span style="background:#E2572B"></span></div>
+        <div><span style="background:#F3EBDD"></span><span style="background:#3A2A1E"></span><span style="background:#C9772E"></span></div>
+        <div><span style="background:#EEF1EC"></span><span style="background:#17342A"></span><span style="background:#8FB573"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="tech">
+  <h2>Technik</h2>
+  <div class="build">
+    <div>
+      <h3>Aktueller Stack.</h3>
+      <p>React und Next.js auf Node.js, durchgängig in TypeScript. Dieselbe Technik, auf der große Plattformen laufen.</p>
+    </div>
+    <div>
+      <h3>Cloud-native.</h3>
+      <p>Serverless-Architektur mit Postgres-Datenbank und globalem CDN. Skaliert mit, ohne dass ein Server gewartet werden muss.</p>
+    </div>
+    <div>
+      <h3>In Europa gehostet.</h3>
+      <p>Daten und Betrieb in Rechenzentren in der EU. DSGVO-konform, ohne unnötiges Tracking.</p>
+    </div>
+    <div>
+      <h3>Erweiterbar.</h3>
+      <p>Inhalte pflegst du selbst, ohne Schulung. Neue Seiten und Funktionen lassen sich jederzeit ergänzen.</p>
+    </div>
+  </div>
+</section>
+</main>
+<section id="kontakt">
+  <h2>Kontakt</h2>
+  <p class="invite">Wenn dir meine Arbeit gefällt und du dir eine Zusammenarbeit vorstellen kannst, schreib mir gerne<span class="point">.</span></p>
+  <a class="link" href="mailto:daniel@kni77.de">daniel@kni77.de <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 18L18 2M4 2H18V16"/></svg></a>
+</section>
+<footer>
+  <a class="brand" href="/" aria-label="KNI77, Startseite"><img src="img/start/wortmarke.svg" width="98" height="18" alt=""></a>
+  <a href="https://www.linkedin.com/in/dknitt/" rel="noopener">LinkedIn</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a>
+</footer>
 </body>
 </html>
