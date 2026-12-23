@@ -3,9 +3,9 @@
 Stand 23.12.2026, Grundlage: Bauanleitung v2 von Daniel. Maßgeblich sind die Formeln in `styles.css`.
 
 ## Gestaltung
-- Papier `#F7F6F3`, Graphit `#141414`, Fließtext `#55524B`, Beschriftungen `#706D66`. Farbe kommt sonst nur aus den Projekten.
-- Einziger Akzent ist Orange `#E2572B`: am Schlusspunkt großer Zeilen (Claim, Titel der Unterseiten, Kontaktsatz) und in den Zeichnungen der Handschrift-Seite. Nicht bei Links, Zahlen oder Zwischentiteln.
-- Alle Trennlinien und Rahmen 1 px `#DEDCD6`. Nur Links haben eine dunkle Linie.
+- Papier `#F7F6F3`, Graphit `#141414`, Fließtext `#3C3A35`, Beschriftungen `#55524C`. Farbe kommt sonst nur aus den Projekten.
+- Einziger Akzent ist Orange `#E2572B`: im mittleren der sieben rechten Striche des Linienzeichens, am Schlusspunkt großer Zeilen (Claim, Titel der Unterseiten, Kontaktsatz) und in den Zeichnungen der Handschrift-Seite. Nicht bei Links, Zahlen oder Zwischentiteln.
+- Alle Trennlinien und Rahmen 1 px `#C8C5BD`. Nur Links haben eine dunkle Linie.
 - Schrift Manrope, lokal gehostet. Große Zeilen in 300, Fließtext 16 px in 400 mit normaler Laufweite, Bereichstitel 14 px gesperrt in Versalien.
 - Bereiche sind nummeriert: 01 Projekte, 02 Handschrift, 03 Studio, 04 Kontakt. Mobil entfallen die Nummern in der Navigation.
 - Inhalt höchstens 1100 px breit, Rand `clamp(20px, 5.5vw, 90px)`, Umbruch bei 850 px.

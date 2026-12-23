@@ -20,9 +20,9 @@
 :root {
   --paper: #F7F6F3;
   --ink: #141414;
-  --text-2: #55524B;
-  --label: #706D66;
-  --line: #DEDCD6;
+  --text-2: #3C3A35;
+  --label: #55524C;
+  --line: #C8C5BD;
   --accent: #E2572B; /* nur am Schlusspunkt großer Zeilen und in den Zeichnungen der Handschrift-Seite */
   --rule: 1px solid var(--line);
   --gap: clamp(20px, 5.5vw, 90px);
@@ -80,6 +80,7 @@ nav a:hover, footer a:hover, .back:hover { color: var(--label); }
 .hero h1 span { display: inline-block; width: .083em; height: .083em; margin-left: .08em; background: var(--accent); }
 .hero p { max-width: 280px; margin: 20px auto 0; font-size: var(--fs-2); text-wrap: balance; }
 .sign svg { overflow: visible; }
+.sign g path:nth-of-type(4) { stroke: var(--accent); } /* mittlerer der sieben Striche rechts */
 .sign { width: min(31vw, 135px); }
 
 /* Mosaik: gedämpfte Farbe, volle Farbe bei Hover, Fokus und in der Vergrößerung */
