@@ -1,42 +1,30 @@
-# KNI77 – Designfestlegung (Stand 06.12.2026, von Daniel freigegeben: „genau so und nicht anders“)
+# KNI77 – Designfestlegung (Entwurf Runde 1, 23.12.2026)
 
-Quelle: Design-Canvas „Wortmarken-Vergleich“ → https://claude.ai/artifact/GDr4U1qhYX2VHBsCacEBms
-Freigegebene Artefakt-Version: 1796592510-d9dc (06.12.2026, 22:28). Die .dc.html-Dateien in diesem Ordner sind eine eingefrorene Kopie genau dieses Stands.
-Artboards: Website.dc.html (Website-Mockup), Kni77.dc.html (25 Wortmarken, Favorit Nr. 17), Main.dc.html (erste Übersicht)
+Grundlage: Designbriefing v1.0 von Daniel (23.12.2026). Leitsatz: Die Marke bleibt leise. Die Arbeiten bekommen Raum. Daniel wird sichtbar.
 
-## Wortmarke (Variante 17)
-- Text: `KNI77` – immer in Großbuchstaben (am 10.12.2026 auf Daniels Wunsch von Kleinschreibung umgestellt)
-- Schrift: Manrope, Gewicht 700
-- Laufweite: letter-spacing 0.32em
-- Farbe: #141414 auf hellem Grund
-- Bedeutung: 77 = „tt“ aus Knitt, 7 = Lieblingszahl, 7 × 7 = 49
+## Wortmarke und 77
+- Wortmarke `KNI77`, immer Versalien, gezeichnet aus Manrope 700 mit 0.32em Laufweite, als Pfad im HTML
+- Große 77: Kopflinie und gerade Diagonale, Geometrie wie bisher (312 × 276), Strichstärke 2,5 statt 2 (× 1,25)
+- Unter 861 px eine eigene, stabilere Zeichnung neben dem Kurztext
+- Favicon: kräftige 77, hell und dunkel
+- Bedeutung: Sieben ist Daniels Lieblingszahl, 7 × 7 = 49. Das Doppel-T aus Knitt ist eine zweite Lesart. 77 nie mit 7² gleichsetzen
 
-## Farben
+## Farben (Bestand beibehalten, die Briefing-Werte liegen bis auf das Rot kaum sichtbar daneben)
 | Rolle | Wert |
 |---|---|
-| Hintergrund (off-white) | #F7F6F3 |
-| Text / Ink | #141414 |
-| Sekundärtext | #55524B |
-| Labels / Nummern | #8A877F |
+| Hintergrund | #F7F6F3 |
+| Text, dunkler Abschluss | #141414 |
+| Fließtext | #55524B |
+| Nummern, Legenden | #706D66 |
 | Linien | #DEDCD6 |
-| Einziger Akzent (Orange) | #E2572B – sparsam: kleines Quadrat, Hover |
+| Akzent, nur der Punkt im Claim | #E2572B |
 
 ## Typografie
-- Durchgehend Manrope (300 für große Headlines und Fließtext-Statements, 500 für Titel, 700 nur Logo)
-- Hero-Headline: 96px (fluid clamp 44–96px), Gewicht 300, letter-spacing -0.035em
-- Section-Labels: 13px, 500, letter-spacing 0.16em, Versalien, z. B. „01 — BUILT“
-- Navigation: 14px, 500, letter-spacing 0.08em, mit grauer Nummer davor
+- Geist, eine Familie für alles. Claim 400, Überschriften und Links 500, Text 400
+- Claim 104 px, Kapitel 60, Projektname 36, Einleitung 24, Text 17, Navigation 15, Legende 14 (mobil siehe styles.css)
 
-## Layout & Formsprache (Bauhaus-clean)
-- Max-Breite 1200px, viel Weißraum (Hero-Padding 160px oben)
-- Sektionen durch 1px-Linien getrennt; links schmale Label-Spalte, rechts Inhalt
-- Symbole nur als Linien-Grundformen: Kreis, Quadrat, Dreieck (1.5px, Ink)
-- Keine Bilder, keine Verläufe, keine Schatten
-
-## Struktur
-- Header: Logo links, Navigation „01 Built · 02 Principles · 03 Maker“
-- Hero: „Digital products, built to the last detail.“
-- 01 Built: Ovenlight, No More Clubs, „Nº 03 – In the making“
-- 02 Principles: Every detail. · Nothing extra. · Built to last.
-- 03 Maker: Kurzvorstellung Daniel Knitt, „Say hello →“
-- Footer: KNI77 · Impressum · Datenschutz (Zeile „Daniel Knitt · 7 × 7 = 49“ am 06.12.2026 auf Daniels Wunsch entfernt)
+## Regeln
+- Gerade Kanten, feine Linien, keine Schatten, Verläufe oder Karten
+- Pfeile: → innerhalb der Seite, ↗ nach außen und Mail, ↓ nur im Einstieg
+- Dunkel nur einmal, am Ende der Seite
+- Nur echte Projektansichten. Kundenmaterial erst nach Freigabe
