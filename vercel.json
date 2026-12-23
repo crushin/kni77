@@ -25,6 +25,16 @@
       "source": "/gardens/",
       "destination": "https://manufaktur-two.vercel.app/?site=gardens",
       "permanent": false
+    },
+    {
+      "source": "/handschrift",
+      "destination": "/#studio",
+      "permanent": false
+    },
+    {
+      "source": "/handschrift",
+      "destination": "/#studio",
+      "permanent": false
     }
   ]
 }
