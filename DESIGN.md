@@ -7,7 +7,7 @@ Stand 23.12.2026, Grundlage: Bauanleitung v2 von Daniel. Maßgeblich sind die Fo
 - Einziger Akzent ist Orange `#E2572B`: im mittleren der sieben rechten Striche des Linienzeichens, am Schlusspunkt großer Zeilen (Claim, Titel der Unterseiten, Kontaktsatz) und in den Zeichnungen der Handschrift-Seite. Nicht bei Links, Zahlen oder Zwischentiteln.
 - Alle Trennlinien und Rahmen 1 px `#C8C5BD`. Nur Links haben eine dunkle Linie.
 - Schrift Manrope, lokal gehostet. Große Zeilen in 300, Fließtext 16 px in 400 mit normaler Laufweite, Bereichstitel 14 px gesperrt in Versalien.
-- Bereiche sind nummeriert: 01 Projekte, 02 Handschrift, 03 Studio, 04 Kontakt. Mobil entfallen die Nummern in der Navigation.
+- Bereiche sind nummeriert: 01 Projekte, 02 Entwürfe, 03 Handschrift, 04 Studio, 05 Kontakt. Mobil entfallen die Nummern in der Navigation.
 - Inhalt höchstens 1100 px breit, Rand `clamp(20px, 5.5vw, 90px)`, Umbruch bei 850 px.
 - Mosaik mit gedämpfter Farbe, ab 850 px als Streifen aus 10 × 3 Kacheln, mobil 5 × 6. Volle Farbe bei Hover, Fokus und in der Vergrößerung.
 - Porträt freigestellt direkt auf dem Seitenhintergrund, ohne Kasten.
