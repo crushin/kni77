@@ -13,6 +13,7 @@ Stand 23.12.2026, Grundlage: Bauanleitung v2 und Design Refinement (Runde 3) von
 - Die Handschrift hat keinen Abschnitt auf der Startseite mehr, `/handschrift` bleibt erreichbar.
 - Inhalt höchstens 1100 px breit, Rand `clamp(20px, 5.5vw, 90px)`, Umbruch bei 850 px.
 - Mosaik mit gedämpfter Farbe, ab 850 px als Streifen aus 10 × 3 Kacheln, mobil 5 × 6. Volle Farbe bei Hover, Fokus und in der Vergrößerung.
+- Im Studiotext steht der Satz „Mit KNI77 habe ich einen Ort geschaffen …“ größer und in 300, die anderen Absätze normal.
 - Porträt freigestellt direkt auf dem Seitenhintergrund, ohne Kasten.
 - Keine Schatten, keine runden Karten, keine Endlosschleifen.
 

@@ -35,6 +35,7 @@
   --fs-link: 14px;
   --fs-body: 16px;
   --fs-lead: 18px;
+  --fs-quote: clamp(21px, 2.2vw, 25px);
   --fs-title: clamp(27px, 3.2vw, 33px);
   --fs-studio: clamp(28px, 3.8vw, 41px);
   --fs-invite: clamp(27px, 4vw, 44px);
@@ -159,6 +160,8 @@ article:focus-within .glass::after { opacity: 0; }
 .bio h3 { font-size: var(--fs-studio); }
 .text { max-width: 540px; }
 .text p + p { margin-top: 22px; }
+.text .quote { margin-block: 32px; font-size: var(--fs-quote); font-weight: var(--light); line-height: 1.42; letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+.text .quote + p { margin-top: 0; }
 .sig { display: flex; align-items: center; gap: 14px; font-weight: var(--medium); line-height: 1.45; }
 .sig img { width: 44px; }
 small { display: block; font-size: var(--fs-small); font-weight: 400; color: var(--label); }
