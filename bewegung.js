@@ -24,14 +24,22 @@ reduced.addEventListener('change', () => {
 const chapters = document.body.matches('.home') ? [...document.querySelectorAll('nav a[href^="#"]')].map(a => [a, document.querySelector(a.hash)]) : [];
 if (chapters.length) {
   let queued = false;
+  // Nach einem Klick gilt das angeklickte Kapitel, bis wieder von Hand gescrollt wird
+  const linked = () => chapters.find(([a]) => a.hash === location.hash);
+  let chosen = linked();
   const mark = () => {
     queued = false;
-    const end = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-    const now = end ? chapters.at(-1) : chapters.findLast(([, el]) => el.getBoundingClientRect().top < innerHeight * .4) ?? chapters[0];
-    for (const [a] of chapters) a.toggleAttribute('aria-current', false);
+    // Die Leselinie liegt oben und wandert am Seitenende nach unten, damit auch die letzten Kapitel drankommen
+    const rest = document.documentElement.scrollHeight - innerHeight - scrollY;
+    const line = 160 + Math.max(0, 1 - rest / innerHeight) * (innerHeight - 160) * (scrollY > 0);
+    const now = chosen ?? chapters.findLast(([, el]) => el.getBoundingClientRect().top < line) ?? chapters[0];
+    for (const [a] of chapters) if (a !== now[0]) a.removeAttribute('aria-current');
     now[0].setAttribute('aria-current', 'true');
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  for (const chapter of chapters) chapter[0].addEventListener('click', () => { chosen = chapter; queue(); });
+  for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(type, () => { chosen = undefined; }, {passive: true});
+  addEventListener('hashchange', () => { chosen = linked(); queue(); });
   addEventListener('scroll', queue, {passive: true});
   addEventListener('resize', queue);
   mark();
