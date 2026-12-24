@@ -4,7 +4,7 @@ Stand 24.12.2026, schlichte Fassung nach Daniels Vorgaben: so reduziert wie mög
 
 ## Grundsätze
 - Nur Schrift und helle Flächen auf warmem Off-White. Keine Grafiken im Einstieg, keine Nummern, keine Versalien.
-- Schrift Mona Sans, lokal gehostet. Große Zeilen breit (125 %) und kräftig (600), Text normal (400, 500), vier Größen (`--fs-…`). Die Schriftwahl ist noch offen.
+- Schrift Outfit (Daniels Wahl vom 24.12.2026), lokal gehostet. Große Zeilen 400, Text 300, Hervorhebungen 500, vier Größen (`--fs-…`).
 - Papier `#F4F1EB`, Flächen weiß mit 10 px Radius und kaum sichtbarem Schatten (`--lift`), Graphit `#141414`, Text `#55524C`, Linien `#D9D6CF`.
 - Einziges Schmuckelement ist der Punkt: ein oranges Quadrat `#E2572B` hinter großen Zeilen und beim Überfahren vor „Entdecken“.
 - Höchstens 1100 px breit. Auf jeder Fläche beginnt der Text auf derselben Achse (`--axis`), Umbruch bei 850 px.
