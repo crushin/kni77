@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie alles begann · KNI77</title>
+<meta name="description" content="KNI77, bedient wie ein Computer von damals.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg?v=20261224n" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-vga-8x16.woff" as="font" type="font/woff" crossorigin>
+<style>
+@view-transition{navigation:auto}
+@font-face{font-family:VGA;src:url(fonts/ibm-vga-8x16.woff) format("woff");font-display:block}
+:root{color-scheme:dark;--s:1;--bg:#000;--fg:#aaa;--hi:#fff;--o:#e2572b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:calc(16px*var(--s))/1 VGA,"Courier New",monospace;font-variant-ligatures:none;-webkit-font-smoothing:none;overflow:hidden}
+#pc{height:100dvh;display:flex;flex-direction:column;width:calc(var(--cols)*8px*var(--s));margin:0 auto}
+#scr{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:calc(8px*var(--s)) 0;outline:0}
+#scr::-webkit-scrollbar{display:none}
+.r{white-space:pre;min-height:1em}
+b{font-weight:400;color:var(--hi)}
+a,.c{color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;font:inherit;text-align:left;white-space:pre}
+a{color:var(--hi);text-decoration:underline;text-decoration-thickness:calc(1px*var(--s));text-underline-offset:calc(2px*var(--s))}
+.c{color:var(--hi)}
+a:hover,.c:hover,a:focus-visible,.c:focus-visible{background:var(--fg);color:var(--bg);outline:0}
+.sq{display:inline-block;width:.5em;height:.5em;background:var(--o);vertical-align:-.0625em}
+#in{position:relative;white-space:pre-wrap;overflow-wrap:anywhere}
+#in input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font:16px VGA,monospace;border:0;padding:0;cursor:text}
+#cur{position:relative}
+#cur::after{content:"";position:absolute;left:0;bottom:.125em;width:.5em;height:.5em;background:var(--o);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+#bar{display:flex;flex-wrap:wrap;gap:calc(4px*var(--s)) .5em;padding:calc(6px*var(--s)) 0 calc(8px*var(--s))}
+#bar button{flex:1 0 auto;min-height:max(1.25em,32px);padding:0 .5em;border:0;border-radius:0;background:#0aa;color:#000;font:inherit;cursor:pointer}
+#bar button:hover,#bar button:focus-visible{background:#fff;outline:0}
+#full{position:fixed;inset:0;z-index:2;display:none;overflow:auto;outline:0}
+#full.on{display:block}
+.gfx{background:#000;color:#aaa}
+.gfx>div{min-height:100%;width:calc(var(--cols)*8px*var(--s));margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:1em;padding:.75em 0}
+.gfx canvas{display:block;image-rendering:pixelated;max-width:100%;width:min(100%,calc((100dvh - 9.5em)*var(--ar)));align-self:center;background:#000}
+.gfx [data-close]{padding:.75em 0}
+.gfx a+[data-close]{margin-left:2em}
+.gfx p{margin:0;line-height:1.125;overflow-wrap:break-word}
+.nc{background:#00a;color:#5ff}
+.nc pre{margin:0 auto;font:inherit;width:calc(var(--cols)*8px*var(--s));padding-top:calc(8px*var(--s))}
+.nc .c{color:#5ff}.nc b{color:#ff5}.nc .c.on,.nc .c:hover{background:#0aa;color:#000}
+.nc .k{background:#0aa;color:#000;padding:.5em 0;margin:-.5em 0}
+@media(max-width:600px){#bar button{min-height:44px}.nc .c{line-height:1}}
+@media(prefers-reduced-motion:reduce){#cur::after{animation:none}}
+</style>
+</head>
+<body>
+<noscript><p>Diese Seite braucht JavaScript. <a href="/">Zurück zu KNI77</a></p></noscript>
+<main id="pc">
+  <div id="scr" tabindex="-1">
+    <div id="out" role="log" aria-live="polite"></div>
+    <div id="in" hidden><span id="pr"></span><span id="t1"></span><span id="cur"> </span><span id="t2"></span><input id="cmd" aria-label="Befehl eingeben" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></div>
+  </div>
+  <nav id="bar" aria-label="Schnellwahl"></nav>
+</main>
+<div id="full" tabindex="-1"></div>
+<script>
+{
+const $=i=>document.getElementById(i), out=$('out'), scr=$('scr'), cmd=$('cmd'), full=$('full');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, touch=matchMedia('(pointer:coarse)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const wait=ms=>new Promise(r=>setTimeout(r,calm||skip?0:ms));
+let cols=80, skip=false, busy=true, cwd='', hist=[], hi=0, close=null;
+
+/* ---------- Bildschirm: ganze Gerätepixel je Schriftpixel, 80 Spalten, am Handy weniger ---------- */
+function fit(){
+  const w=innerWidth-24, h=innerHeight, d=devicePixelRatio||1;
+  let s=Math.min(w/640,h/(25*16));
+  s=Math.max(1,Math.floor(s*d)/d);
+  cols=Math.max(38,Math.min(80,Math.floor(w/8/s)));
+  document.documentElement.style.setProperty('--s',s);
+  document.documentElement.style.setProperty('--cols',cols);
+}
+fit();
+
+/* ---------- Inhalte (Texte von kni77.de) ---------- */
+const MAIL='daniel@kni77.de', LI='https://www.linkedin.com/in/dknitt/';
+const prog={
+ ovenlight:{f:'OVENLGHT.EXE',n:'Ovenlight',sub:'Digitale Gastfreundschaft.',img:'img/dos/ovenlight.png',ar:640/366,url:'https://ovenlight.de',
+  t:'Eine Plattform für Restaurantwebsites, digitale Speisekarten und Tischreservierungen.'},
+ fachformat:{f:'FACHFORM.EXE',n:'Fachformat',sub:'Gutes Handwerk verdient eine gute Website.',img:'img/dos/fachformat.png',ar:640/366,url:'https://fachformat.de',
+  t:'Individuelle Websites für Handwerksbetriebe, ihre Leistungen und ihre Projekte.'},
+ nomoreclubs:{f:'NOMORE.EXE',n:'nomoreclubs',sub:'Der Marktplatz für Golf.',img:'img/dos/nomoreclubs.png',ar:640/366,url:'https://nomoreclubs.com',
+  t:'Eine Plattform für den Kauf und Verkauf von Golfausrüstung. Derzeit in geschlossener Beta.'},
+ gardens:{f:'GARDENS.EXE',n:'Gardens of Jewellery',sub:'In Vorbereitung.',
+  t:'Ein digitaler Showroom für eine Schmuckmanufaktur.'},
+ entwuerfe:{f:'ENTWURF.BMP',n:'Weitere Entwürfe',sub:'',img:'img/dos/entwuerfe.png',ar:640/365,url:'/handschrift',l:'Handschrift ansehen',
+  t:'Startseiten für Gastronomie, Handwerk und mehr.'}
+};
+const txt={
+ 'ANFANG.TXT':['*Wie alles begann','','So sah mein Computer aus, als ich angefangen habe. Erst MS-DOS, kurz darauf Windows 3.1. Das ist über 30 Jahre her.','','Daniel'],
+ 'LEISTUNG.TXT':['*Digitale Produkte, Websites und Print','','Gestaltung und Entwicklung aus einer Hand, von der ersten Idee bis in den Betrieb.','',
+  '*Digitale Produkte','- Plattformen und Marktplätze','- Buchung, Reservierung und Anfragen','- Kundenbereiche mit Anmeldung','- KI-Funktionen, wo sie Arbeit abnehmen','',
+  '*Websites','- Konzept und Aufbau der Seiten','- Gestaltung für Handy, Tablet und Computer','- Einfache Pflege der Inhalte','- Betreuung nach dem Start','',
+  '*Print','- Visitenkarten, Flyer und Speisekarten','- Briefpapier und Umschläge','- Broschüren und Mappen','- Plakate, Banner und Schilder'],
+ 'STUDIO.TXT':['*Ein kleines Studio, das sich Zeit nimmt.','','Als Informatiker mit einem MBA arbeite ich seit vielen Jahren an der Schnittstelle von Technologie und Wirtschaft.','',
+  'Mit KNI77 habe ich einen Ort geschaffen, an dem ich meine berufliche Erfahrung mit meiner Leidenschaft für Design und Ästhetik verbinden kann.','',
+  'Daniel Knitt, Gründer von KNI77','Kettwig vor der Brücke'],
+ 'KONTAKT.TXT':['Wenn dir meine Arbeit gefällt und du dir eine Zusammenarbeit vorstellen kannst, schreib mir gerne.','',
+  '@E-Mail    |mailto:'+MAIL+'|'+MAIL,'@LinkedIn  |'+LI+'|linkedin.com/in/dknitt','','@|/impressum|Impressum','@|/datenschutz|Datenschutz'],
+ 'LIESMICH.TXT':['*KNI-DOS 7.7','','kni77.de, bedient wie ein Computer von damals.','','Groß- und Kleinschreibung ist egal, TAB ergänzt Dateinamen, Pfeil hoch holt den letzten Befehl zurück.','',
+  '@Schrift: IBM VGA 8x16 von VileR, CC BY-SA 4.0, |https://int10h.org/oldschool-pc-fonts/|int10h.org']
+};
+const stamp='24.12.26  11:16';
+const bytes=a=>a.join('\r\n').length;
+const root=()=>[['PROJEKTE',null],['ANFANG.TXT',bytes(txt['ANFANG.TXT'])],['LEISTUNG.TXT',bytes(txt['LEISTUNG.TXT'])],['STUDIO.TXT',bytes(txt['STUDIO.TXT'])],['KONTAKT.TXT',bytes(txt['KONTAKT.TXT'])],['LIESMICH.TXT',bytes(txt['LIESMICH.TXT'])],['NC.EXE',49077]];
+const size={OVENLGHT:77312,FACHFORM:70144,NOMORE:49152,GARDENS:7168,ENTWURF:117878};
+const projs=()=>Object.values(prog).map(p=>[p.f,size[p.f.split('.')[0]]]);
+const list=d=>d?projs():root();
+
+/* ---------- Ausgabe ---------- */
+function wrap(s,w=cols){
+  const L=[]; let l='';
+  for(const x of s.split(' ')){ if(l&&(l+' '+x).length>w){L.push(l);l=x} else l=l?l+' '+x:x }
+  L.push(l); return L;
+}
+function row(html=''){const d=document.createElement('div');d.className='r';d.innerHTML=html;out.append(d);while(out.children.length>600)out.firstChild.remove();return d}
+const bottom=()=>{scr.scrollTop=scr.scrollHeight};
+async function put(lines){ for(const l of lines){row(l);bottom();await wait(14)} }
+const say=s=>s.split('\n').flatMap(x=>wrap(x)).map(esc);
+const run=(c,label)=>`<button type="button" class="c" data-run="${esc(c)}">${esc(label)}</button>`;
+const sq='<i class="sq"></i>';
+function fmt(a){return a.flatMap(l=>{
+  if(l[0]==='*')return wrap(l.slice(1)).map(x=>'<b>'+esc(x)+'</b>');
+  if(l[0]==='@'){const[p,u,t]=l.slice(1).split('|'),L=wrap(p.trimEnd()).map(esc),k=`<a href="${esc(u)}"${/^http/.test(u)?' target="_blank" rel="noopener"':''}>${esc(t)}</a>`;
+    if(L.length===1&&p.length+t.length<=cols)return[esc(p)+k];
+    return[...L.filter(Boolean),k]}
+  if(l[0]==='-')return wrap(l.slice(2),cols-2).map((x,i)=>esc((i?'  ':'- ')+x));
+  return wrap(l).map(esc)})}
+
+/* ---------- Wortmarke als Halbblöcke ---------- */
+const G=[ // K N I 7 7
+ '##..##.##...##.##.######.######',
+ '##.##..###..##.##.######.######',
+ '####...####.##.##.....##.....##',
+ '###....##.####.##....##.....##.',
+ '####...##..###.##...##.....##..',
+ '##.##..##...##.##...##.....##..',
+ '##..##.##...##.##...##.....##..','.'.repeat(31)];
+function logo(){
+  const cut=[[0,6],[7,14],[15,17],[18,24],[25,31]], gap=' '.repeat(cols>=60?5:2), L=[];
+  for(let y=0;y<8;y+=2)L.push('<b>'+cut.map(([a,b])=>{let s='';for(let x=a;x<b;x++){const u=G[y][x]==='#',d=G[y+1][x]==='#';s+=u&&d?'█':u?'▀':d?'▄':' '}return s}).join(gap)+'</b>');
+  return L;
+}
+
+/* ---------- Befehle ---------- */
+const path=()=>'C:\\KNI77'+(cwd?'\\'+cwd:'')+'>';
+const key=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/\.(exe|txt|bmp|com)$/,'').replace(/^.*[\\/]/,'');
+const alias={ovenlight:'ovenlight',ovenlght:'ovenlight',fachformat:'fachformat',fachform:'fachformat',nomoreclubs:'nomoreclubs',nomore:'nomoreclubs',gardens:'gardens',entwurf:'entwuerfe',entwuerfe:'entwuerfe'};
+const docs={leistung:'LEISTUNG.TXT',leistungen:'LEISTUNG.TXT',studio:'STUDIO.TXT',kontakt:'KONTAKT.TXT',liesmich:'LIESMICH.TXT',readme:'LIESMICH.TXT',anfang:'ANFANG.TXT',impressum:'IMP',datenschutz:'DAT'};
+const pad=(s,n)=>String(s).padEnd(n), lpad=(s,n)=>String(s).padStart(n), num=n=>n.toLocaleString('de-DE');
+function dirLines(d){
+  const L=[' Datenträger in Laufwerk C: ist KNI77',' Verzeichnis von C:\\KNI77'+(d?'\\'+d:''),''].map(esc), F=list(d);
+  if(d)L.push(run('cd ..','..      ')+esc('     <DIR>'));
+  for(const[f,s]of F){const[n,e='']=f.split('.');
+    L.push(run(s===null?'cd '+f:f,pad(n,8)+' '+pad(e,3))+esc(' '+(s===null?pad('<DIR>',9):lpad(num(s),9))+(cols>=42?'  '+stamp:'')))}
+  const files=F.filter(f=>f[1]!==null);
+  L.push(esc(lpad(files.length,9)+' Datei(en) '+lpad(num(files.reduce((a,f)=>a+f[1],0)),11)+' Byte'),esc(' '.repeat(20)+lpad('77.777.777',11)+' Byte frei'));
+  return L;
+}
+const VGA=['#000','#00a','#0a0','#0aa','#a00','#a0a','#a50','#aaa','#555','#55f','#5f5','#5ff','#f55','#f5f','#ff5','#fff'];
+const HELP=[['DIR','Dateien anzeigen'],['CD PROJEKTE','In einen Ordner wechseln'],['TYPE STUDIO.TXT','Textdatei lesen'],['OVENLIGHT','Projekt starten'],['NC','Dateimanager öffnen'],['COLOR 1F','Farben ändern (0 bis F)'],['CLS','Bildschirm löschen'],['EXIT','Zurück zur Website']];
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
+
+async function doc(f){
+  if(f==='IMP')return put(['<a href="/impressum">Impressum</a>']);
+  if(f==='DAT')return put(['<a href="/datenschutz">Datenschutz</a>']);
+  if(f==='STUDIO.TXT'){
+    const d=row(),i=new Image;i.alt='Porträt von Daniel Knitt in vier Graustufen';i.src='img/dos/daniel.png';
+    i.style.cssText='display:block;image-rendering:pixelated;width:calc(160px*var(--s)*.8);aspect-ratio:4/5;margin-bottom:.5em';d.append(i);
+    await i.decode().catch(()=>{});
+  }
+  await put(fmt(txt[f]));
+}
+async function exec(line){
+  const s=line.trim(), m=s.match(/^(\S+?)(?=[\s\\/.]|$)(.*)$/)||['',s,''];
+  let c=m[1].toLowerCase(), a=m[2].trim(); if(m[2][0]==='.'&&!/^\.\./.test(m[2])){c=s.split(/\s/)[0].toLowerCase();a=''}
+  if(/^cd\.\./i.test(s)){c='cd';a='..'}
+  if(!s)return;
+  if(/^7\s*[*x]\s*7$/i.test(s))return put(['<b>49</b>'+sq]);
+  switch(c){
+  case'hilfe':case'help':case'?':
+    return put([...HELP.map(([x,t])=>run(x,x)+esc(' '.repeat(17-x.length)+t)),'',...say('Dateien und Befehle lassen sich auch anklicken.')]);
+  case'dir':case'ls':{const k=key(a.replace(/\/\w/g,'').trim());return put(dirLines(k==='projekte'?'PROJEKTE':cwd))}
+  case'projekte':case'cd':case'chdir':{
+    const t=c==='projekte'?'projekte':a.replace(/^c:/i,'').replace(/[\\/]+$/,'').toLowerCase();
+    if(c!=='projekte'&&!a)return put([esc(path().slice(0,-1))]);
+    if(/projekte$/.test(t)){cwd='PROJEKTE';return put(dirLines(cwd))}
+    if(t==='..'||t===''||t==='\\kni77'){cwd='';return}
+    return put(say('Ungültiges Verzeichnis'))}
+  case'cls':case'clear':out.textContent='';return;
+  case'ver':return put(['',esc('KNI-DOS Version 7.7'),'']);
+  case'date':return put(say('Heute ist '+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'})));
+  case'time':return put(say('Es ist '+new Date().toLocaleTimeString('de-DE')+' Uhr'));
+  case'echo':return put(say(a||'ECHO ist eingeschaltet (ON)'));
+  case'mem':return put(say('640 KB konventioneller Speicher\n640 KB sollten für jeden genug sein.'));
+  case'tree':return put(['C:\\KNI77',...root().flatMap(([f,z],i,r)=>[(i<r.length-1?'├───':'└───')+run(z===null?'cd '+f:f,f),...(z===null?projs().map(([g],j,q)=>'│   '+(j<q.length-1?'├───':'└───')+run(g,g)):[])])]);
+  case'color':{
+    const h=a.toLowerCase(),st=document.documentElement.style;
+    if(!a){['--bg','--fg','--hi'].forEach(v=>st.removeProperty(v));return}
+    if(!/^[0-9a-f]{1,2}$/.test(h)||h.length===2&&h[0]===h[1])return put(say('Beispiel: COLOR 1F (Hintergrund Blau, Schrift Weiß). COLOR allein setzt zurück.'));
+    const b=h.length===2?parseInt(h[0],16):0,f=parseInt(h.at(-1),16);
+    st.setProperty('--bg',VGA[b]);st.setProperty('--fg',VGA[f]);st.setProperty('--hi',VGA[f<8&&f+8!==b?f+8:f]);return}
+  case'format':return put(say('Nicht nötig. Hier ist schon alles auf das Wesentliche reduziert.'));
+  case'del':case'erase':case'rm':case'deltree':return put(say('Zugriff verweigert. Da steckt zu viel Arbeit drin.'));
+  case'win':return put(say('Zu früh. Windows 3.1 kam erst kurz danach.'));
+  case'exit':case'start':location.href='/';return put(['Zurück in die Gegenwart: <a href="/">kni77.de</a>']);
+  case'nc':case'nc.exe':case'commander':return commander();
+  case'c:':return;
+  case'a:':return put(say('Laufwerk A: nicht bereit. Diskette einlegen.'));
+  }
+  const isType=c==='type'||c==='more', k=key(isType?a:s);
+  if(isType&&!a)return put(say('Erforderlicher Parameter fehlt. Beispiel: TYPE STUDIO.TXT'));
+  if(docs[k])return doc(docs[k]);
+  if(alias[k])return show(prog[alias[k]]);
+  if(isType)return put(say('Datei nicht gefunden - '+a.toUpperCase()));
+  const near=['hilfe','dir','type','commander','color',...Object.keys(alias),...Object.keys(docs),'projekte'].map(x=>[lev(k,x),x]).sort((p,q)=>p[0]-q[0])[0];
+  await put([...say('Befehl oder Dateiname nicht gefunden.'),near[0]<=2&&k.length>2?'Meintest du '+run(near[1],near[1].toUpperCase())+'?':'Eine Übersicht zeigt '+run('hilfe','HILFE')+'.']);
+}
+
+/* ---------- Grafikmodus: Bild baut sich zeilenweise auf ---------- */
+function open(cls,html){full.className='on '+cls;full.innerHTML=html;full.scrollTop=0;full.focus();$('pc').inert=true;
+  return new Promise(r=>{close=()=>{close=null;nav=null;full.className='';full.textContent='';$('pc').inert=false;r()}})}
+let nav=null;
+function show(p){
+  const done=open('gfx',`<div>${p.img?`<canvas role="img" aria-label="${esc('Startseite von '+p.n+' in 16 Farben')}" style="--ar:${p.ar};aspect-ratio:${p.ar}"></canvas>`:''}<p><b>${esc(p.n)}</b>${sq} ${esc(p.sub)}</p><p>${esc(p.t)}</p><p>${p.url?`<a href="${p.url}"${p.l?'':' target="_blank" rel="noopener"'}>${p.l||p.url.slice(8)}</a>`:''}<button type="button" class="c" data-close>[ESC] Zurück</button></p></div>`);
+  const cv=full.querySelector('canvas');
+  if(cv){const i=new Image;i.onload=()=>{cv.width=i.width;cv.height=i.height;const g=cv.getContext('2d');let y=0;
+    const st=()=>{const n=calm?i.height:6;g.drawImage(i,0,y,i.width,n,0,y,i.width,n);y+=n;if(y<i.height&&cv.isConnected)requestAnimationFrame(st)};st()};i.src=p.img}
+  return done;
+}
+
+/* ---------- Dateimanager: links Liste, rechts Vorschau ---------- */
+async function commander(){
+  let d=cwd, i=0;
+  for(;;){
+    let pick=null;
+    const items=()=>[...(d?[['..',null]]:[]),...list(d)];
+    const prev=f=>f==='..'?['Zurück zu C:\\KNI77']:f==='PROJEKTE'?['*Projekte','',...Object.values(prog).map(p=>'- '+p.n)]:f==='NC.EXE'?['Dieses Programm.']:txt[f]?txt[f].map(l=>l[0]==='@'?l.slice(1).split('|').filter((_,j)=>j!==1).join(''):l):(p=>['*'+p.n,'',...(p.sub?[p.sub,'']:[]),p.t,'','Eingabe startet das Programm.'])(Object.values(prog).find(p=>p.f===f));
+    const draw=()=>{
+      const F=items(), two=cols>=64, lh=16*parseFloat(document.documentElement.style.getPropertyValue('--s')), H=Math.max(two?14:20,Math.floor(innerHeight/lh)-5), w=two?cols/2|0:cols;
+      const box=(t,B,h)=>{const n=w-2,tt=' '+t+' ',a=(n-tt.length)>>1;return['╔'+'═'.repeat(a)+'<b>'+esc(tt)+'</b>'+'═'.repeat(n-a-tt.length)+'╗',...Array.from({length:h},(_,y)=>'║'+(B[y]??' '.repeat(n))+'║'),'╚'+'═'.repeat(n)+'╝']};
+      const n=w-2;
+      const L=box('C:\\KNI77'+(d?'\\'+d:''),F.map(([f,s],j)=>`<button type="button" class="c${j===i?' on':''}" data-i="${j}">${esc(pad(' '+f,n-11)+lpad(s===null?'►DIR◄':num(s),10)+' ')}</button>`),two?H:F.length+1);
+      const P=prev(F[i][0]).flatMap(l=>wrap(l.replace(/^(\*|- )/,''),n-(l[0]==='-'?4:2)).map((x,j)=>{const q=esc(pad(' '+(l[0]==='-'?(j?'  ':'- '):'')+x,n));return l[0]==='*'?'<b>'+q+'</b>':q}));
+      const R=box(F[i][0]==='..'?'..':F[i][0],P.slice(0,two?H:H-F.length-4),two?H:Math.max(6,H-F.length-4));
+      const lines=two?L.map((l,y)=>l+R[y]):[...L,...R];
+      const k=(x,t)=>`<button type="button" class="c k" data-k="${x}"> ${t} </button>`;
+      full.innerHTML='<pre>'+lines.join('\n')+'\n\n'+k('Enter','Öffnen')+' '+k('ArrowUp','▲')+' '+k('ArrowDown','▼')+' '+k('Escape','Beenden')+'</pre>';
+    };
+    const done=open('nc','');
+    const key_=k=>{const F=items();
+      if(k==='ArrowDown')i=(i+1)%F.length;else if(k==='ArrowUp')i=(i+F.length-1)%F.length;
+      else if(k==='Enter'){const f=F[i][0];
+        if(f==='..'){d='';i=0}else if(f==='PROJEKTE'){d=f;i=0}
+        else if(txt[f]||f==='NC.EXE'){pick=txt[f]?f:null;if(pick)return close()}
+        else{pick=f;return close()}}
+      else return false;
+      draw();return true};
+    nav={key:key_,click:j=>{if(j===i)key_('Enter');else{i=j;draw()}},draw};
+    draw(); await done;
+    if(!pick)return;
+    if(txt[pick]){await doc(pick);return}
+    await show(Object.values(prog).find(p=>p.f===pick));
+  }
+}
+
+/* ---------- Eingabe ---------- */
+function prompt_(){$('pr').textContent=path();$('in').hidden=false;busy=false;sync();if(!touch)cmd.focus({preventScroll:true})}
+function sync(){const v=cmd.value,p=cmd.selectionStart??v.length;$('t1').textContent=v.slice(0,p);$('cur').textContent=v[p]||' ';$('t2').textContent=v.slice(p+1)}
+async function submit(line){
+  if(busy)return; busy=true; skip=false; cmd.value='';
+  if(line.trim()&&hist.at(-1)!==line)hist.push(line); hi=hist.length;
+  $('in').hidden=true;
+  const first=row(esc(path())+'<b>'+esc(line)+'</b>');
+  await exec(line);
+  if(out.children.length)row();
+  prompt_(); bottom();
+  const top=first.offsetTop-scr.offsetTop;
+  if(first.isConnected&&scr.scrollHeight-top>scr.clientHeight+4)scr.scrollTop=top;
+}
+async function typeRun(line){ if(busy)return; busy=true; for(let i=1;i<=line.length;i++){cmd.value=line.slice(0,i);cmd.setSelectionRange(i,i);sync();bottom();await wait(28)} busy=false; return submit(line) }
+$('bar').innerHTML=[['hilfe','Hilfe'],['projekte','Projekte'],['leistungen','Leistungen'],['studio','Studio'],['kontakt','Kontakt'],['nc','Commander'],['exit','Website']].map(([c,t])=>`<button type="button" data-run="${c}">${t}</button>`).join('');
+
+for(const e of['input','keyup','click','focus'])cmd.addEventListener(e,sync);
+document.addEventListener('selectionchange',sync);
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(close){
+    const onBtn=e.target.closest&&e.target.closest('a,[data-close],[data-k]');
+    if(e.key==='Escape'){e.preventDefault();close();return}
+    if(nav){if(!(onBtn&&e.key==='Enter')&&nav.key(e.key))e.preventDefault()}
+    return}
+  if(busy){skip=true;return}
+  if(e.target.closest('button,a')&&/^(Enter| |Tab)$/.test(e.key))return;
+  if(e.target!==cmd&&e.key.length===1)cmd.focus();
+  if(e.key==='Enter'){e.preventDefault();submit(cmd.value)}
+  else if(e.key==='Escape'){cmd.value='';sync()}
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();hi=Math.max(0,Math.min(hist.length,hi+(e.key==='ArrowUp'?-1:1)));cmd.value=hist[hi]||'';sync()}
+  else if(e.key==='Tab'&&cmd.value&&!e.shiftKey){
+    const w=cmd.value.split(' '),l=w.pop().toLowerCase(),f=l&&[...list(cwd),...root(),...projs()].map(x=>x[0]).find(x=>x.toLowerCase().startsWith(l));
+    if(f){e.preventDefault();cmd.value=[...w,f].join(' ');sync()}}
+  if(e.key.length===1)bottom();
+});
+addEventListener('click',e=>{
+  const t=e.target;
+  if(close){if(t.closest('[data-close]'))return close();const k=t.closest('[data-k]'),j=t.closest('[data-i]');
+    if(k){k.dataset.k==='Escape'?close():nav.key(k.dataset.k)}else if(j)nav.click(+j.dataset.i);return}
+  if(busy){skip=true;return}
+  const r=t.closest('[data-run]'); if(r)return typeRun(r.dataset.run);
+  if(!t.closest('a')&&!touch&&!String(getSelection()))cmd.focus({preventScroll:true});
+});
+addEventListener('resize',()=>{const c=cols;fit();if(nav)nav.draw();else if(c!==cols||touch)bottom()});
+
+/* ---------- Start ---------- */
+(async()=>{
+  await Promise.race([document.fonts.load('16px VGA'),new Promise(r=>setTimeout(r,2500))]);
+  await put(['<b>KNI77 BIOS v7.77</b>','Kettwig vor der Brücke','']);await wait(250);
+  const m=row();for(let k=64;k<=640;k+=64){m.textContent='Speichertest: '+k+' KB';await wait(45)}m.textContent+=' OK';await wait(200);
+  for(const l of['Laufwerk A: keine Diskette','Laufwerk C: KNI77','','KNI-DOS wird gestartet...']){row(esc(l));await wait(220)}
+  await wait(500); out.textContent='';
+  await put(['',...logo(),'','<b>Built to the last detail</b>'+sq,...say('Wie alles begann: So sah mein Computer aus, als ich angefangen habe.'),'']);
+  skip=false; prompt_(); await wait(700);
+  if(!cmd.value&&!busy)await typeRun('dir');
+})();
+}
+</script>
+</body>
+</html>
