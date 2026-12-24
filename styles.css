@@ -158,15 +158,6 @@ article:focus-within .go { background: var(--ink); color: var(--sheet); }
 .tiles .what p { max-width: 30em; margin: 14px 0 0; }
 .tiles .go { position: absolute; top: calc(var(--pad) - 8px); right: calc(var(--pad) - 8px); }
 @media (min-width: 1000px) { .home .tiles article { scroll-margin-top: 32px; } }
-.paths { margin: 28px 0 0; padding: 0; list-style: none; }
-.paths li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 20px 0; border-top: var(--rule); }
-.paths li:last-child { padding-bottom: 0; }
-.paths a::before { content: ""; position: absolute; inset: 0; }
-.paths p { margin-top: 2px; }
-.paths li:focus-within .go { background: var(--ink); color: var(--sheet); }
-@media (hover: hover) { .paths li:hover .go { background: var(--ink); color: var(--sheet); } }
-.prints { display: grid; gap: 12px; margin-top: 28px; }
-.prints img { border-radius: var(--round-in); }
 .detail.intro { padding-bottom: 56px; }
 
 /* Mosaik auf der Handschrift-Seite */
@@ -198,7 +189,7 @@ footer .brand { width: 54px; margin-right: auto; }
 footer a:hover { color: var(--ink); }
 
 /* Unterseiten */
-main > section:not(.hero, #projekte, .chapter, .detail, .legal) > h2, .detail h2 { border-top: var(--rule); padding: 20px 0 32px; }
+main > section:not(.hero, #projekte, .chapter, .detail, .legal, .offer) > h2, .detail h2 { border-top: var(--rule); padding: 20px 0 32px; }
 /* Projektseiten, Handschrift, Rechtstexte */
 .detail, .legal { padding: 48px 0 80px; overflow-wrap: anywhere; }
 .detail h1 { margin-block: 32px; overflow-wrap: normal; }
@@ -267,7 +258,6 @@ main > section:not(.hero, #projekte, .chapter, .detail, .legal) > h2, .detail h2
   .build { gap: 48px 64px; }
 }
 /* Startseite ab 1000 px: links steht der Claim fest, rechts laufen die Flächen */
-@media (min-width: 600px) { .prints { grid-template-columns: 1fr 1fr; } }
 .home .chapter { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: var(--pad); }
 .home .chapter > :not(h2, i) { grid-column: 1; }
 @media (min-width: 1000px) {
@@ -303,3 +293,11 @@ main > section:not(.hero, #projekte, .chapter, .detail, .legal) > h2, .detail h2
 .caption { flex-wrap: wrap; align-items: start; gap: 14px 24px; margin-top: 22px; }
 .caption b { display: block; margin-bottom: 4px; font-size: 24px; font-weight: var(--display); line-height: 1.22; letter-spacing: var(--track-large); color: var(--ink); }
 .caption > :last-child { flex: none; }
+/* Leistungen: Text und Listen auf dem Papier, keine Flächen */
+.offer { display: grid; gap: 24px; border-top: var(--rule); padding: 28px 0 56px; }
+.offer h2 { font-size: var(--fs-large); font-weight: var(--display); line-height: 1.22; letter-spacing: var(--track-large); }
+.offer p { max-width: 36em; }
+.offer ul { display: grid; column-gap: 40px; margin: 28px 0 0; padding: 0; list-style: none; }
+.offer li { border-top: var(--rule); padding: 11px 0; color: var(--ink); }
+@media (min-width: 600px) { .offer ul { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 850px) { .offer { grid-template-columns: var(--axis) minmax(0, 1fr); gap: 0; padding: 40px 0 88px; } .offer p { padding-top: 5px; } }
