@@ -3,15 +3,15 @@
 Stand 24.12.2026, schlichte Fassung nach Daniels Vorgaben: so reduziert wie möglich, Schweizer Architektur mit einem Touch Kalifornien. Maßgeblich ist `styles.css`.
 
 ## Grundsätze
-- Nur Schrift, Fläche und feine Linien. Keine Grafiken im Einstieg, keine Nummern, keine Versalien.
+- Nur Schrift und helle Flächen auf warmem Off-White. Keine Grafiken im Einstieg, keine Nummern, keine Versalien.
 - Schrift Mona Sans, lokal gehostet. Große Zeilen breit (125 %) und kräftig (600), Text normal (400, 500), vier Größen (`--fs-…`). Die Schriftwahl ist noch offen.
-- Papier `#F7F6F3`, Karton `#ECEAE4`, Graphit `#141414`, Text `#55524C`, Linien `#D9D6CF`.
-- Einziges Schmuckelement ist der Punkt: ein oranges Quadrat `#E2572B` hinter großen Zeilen und beim Überfahren in der Ecke des Bildrahmens.
-- Drei gleich breite Spalten, höchstens 1100 px. Alles beginnt auf einer dieser drei Achsen, Umbruch bei 850 px.
+- Papier `#F4F1EB`, Flächen weiß mit 10 px Radius und kaum sichtbarem Schatten (`--lift`), Graphit `#141414`, Text `#55524C`, Linien `#D9D6CF`.
+- Einziges Schmuckelement ist der Punkt: ein oranges Quadrat `#E2572B` hinter großen Zeilen und beim Überfahren vor „Entdecken“.
+- Höchstens 1100 px breit. Auf jeder Fläche beginnt der Text auf derselben Achse (`--axis`), Umbruch bei 850 px.
 
 ## Bausteine
-- Projekte: eine Zeile je Projekt mit kleinem Bild (240 px, mobil 112 px), Name, darunter ein Satz in höchstens zwei Zeilen, rechts „Entdecken“. Die ganze Zeile ist der Link.
-- Bildrahmen: Passepartout aus Karton, ohne Linie.
+- Projekte: eine Fläche je Projekt mit kleinem Bild (240 px, mobil 112 px), Name, darunter ein Satz in höchstens zwei Zeilen, rechts „Entdecken“. Die ganze Fläche ist der Link.
+- Studio und Kontakt liegen auf je einer eigenen Fläche, der Einstieg bleibt direkt auf dem Papier.
 - Das Mosaik steht auf `/handschrift`. Es hat gedämpfte Farben, die Großansicht öffnet erst, wenn das Bild dekodiert ist.
 - Bewegung: Gruppen blenden einmal ein, sonst nur Farbwechsel. Bei „Bewegung reduzieren“ ist alles aus.
 
