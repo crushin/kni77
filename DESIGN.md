@@ -14,6 +14,7 @@ Stand 24.12.2026, schlichte Fassung nach Daniels Vorgaben: so reduziert wie mög
 - Links: runder Pfeil auf den Projekten, sonst eine Kapsel mit Pfeil. Beim Überfahren schwarz, auf der dunklen Fläche orange.
 - Kapitel der Startseite: Projekte, Leistungen, Handschrift, Studio, Kontakt. Leistungen und Handschrift sind breite, kurze Kacheln mit Link zur Unterseite.
 - Seite Leistungen: reiner Text mit Listen auf dem Papier, keine Flächen, keine Links zu den Projekten.
+- Unterseiten haben denselben Rahmen wie die Startseite: links fest Wortmarke, Titel und Navigation, rechts läuft der Inhalt. „Startseite“ führt zurück zur passenden Kachel.
 - Studio liegt auf einer weißen, Kontakt auf der einzigen dunklen Fläche. Der Einstieg bleibt direkt auf dem Papier. „Weitere Entwürfe“ ist eine Fläche wie die Projekte.
 - Das Mosaik steht auf `/handschrift`. Es hat gedämpfte Farben, die Großansicht öffnet erst, wenn das Bild dekodiert ist.
 - Bewegung: Gruppen blenden einmal ein, sonst nur Farbwechsel. Bei „Bewegung reduzieren“ ist alles aus.

@@ -91,8 +91,8 @@ nav a:hover, .back:hover { color: var(--text-2); }
 /* Einstieg */
 .wide { display: none; }
 @media (min-width: 600px) { .wide { display: inline; } }
-.home header { flex-wrap: wrap; border: 0; }
-.home nav { order: 0; }
+.split header { flex-wrap: wrap; border: 0; }
+.split nav { order: 0; }
 .hero { flex: none; width: 100%; margin-top: 2px; border-top: var(--rule); padding: clamp(72px, 11vw, 120px) 0 clamp(56px, 9vw, 96px); }
 .hero p { margin-top: clamp(28px, 3.6vw, 48px); }
 .hero p span { display: block; text-wrap: balance; }
@@ -151,14 +151,12 @@ article:focus-within .go { background: var(--ink); color: var(--sheet); }
 
 /* Absprung zu Leistungen und Handschrift */
 
-/* Seite Leistungen */
 .tiles article, .home .tiles article { display: block; padding: var(--pad); scroll-margin-top: 12px; }
 .tiles .what, .home .tiles article > div.what { display: block; }
 .tiles .what h3 { max-width: 13em; margin-top: 28px; font-size: var(--fs-large); }
 .tiles .what p { max-width: 30em; margin: 14px 0 0; }
 .tiles .go { position: absolute; top: calc(var(--pad) - 8px); right: calc(var(--pad) - 8px); }
 @media (min-width: 1000px) { .home .tiles article { scroll-margin-top: 32px; } }
-.detail.intro { padding-bottom: 56px; }
 
 /* Mosaik auf der Handschrift-Seite */
 .mosaic { padding-bottom: 80px; }
@@ -258,19 +256,19 @@ main > section:not(.hero, #projekte, .chapter, .detail, .legal, .offer) > h2, .d
   .build { gap: 48px 64px; }
 }
 /* Startseite ab 1000 px: links steht der Claim fest, rechts laufen die Flächen */
-.home .chapter { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: var(--pad); }
-.home .chapter > :not(h2, i) { grid-column: 1; }
+.split .chapter { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: var(--pad); }
+.split .chapter > :not(h2, i) { grid-column: 1; }
 @media (min-width: 1000px) {
-  .home { --side: clamp(16px, 4vw, 64px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 4vw, 64px); width: min(1360px, 100% - 2 * var(--side)); }
-  .home > header { position: sticky; top: 0; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: start; gap: 24px; height: 100vh; height: 100svh; min-height: 520px; padding: 40px 0 44px; }
-  .home .hero { order: 1; margin: auto 0; padding: 0; border: 0; }
-  .home .hero p { margin-top: 32px; font-size: 17px; }
+  .split { --side: clamp(16px, 4vw, 64px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 4vw, 64px); width: min(1360px, 100% - 2 * var(--side)); }
+  .split > header { position: sticky; top: 0; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: start; gap: 24px; height: 100vh; height: 100svh; min-height: 520px; padding: 40px 0 44px; }
+  .split .hero { order: 1; margin: auto 0; padding: 0; border: 0; }
+  .split .hero p { margin-top: 32px; font-size: 17px; }
   .home h1 { font-size: clamp(64px, 7.2vw, 104px); }
-  .home nav { order: 2; flex-direction: column; gap: 0; font-size: 18px; font-weight: var(--display); }
-  .home nav a { display: flex; align-items: center; padding: 4px 0; color: var(--text-2); }
-  .home nav a::before { content: ""; width: 9px; height: 9px; margin-right: 0; background: var(--accent); transform: scale(0); margin-left: -9px; transition: transform .3s var(--ease), margin .3s var(--ease); }
-  .home nav a:is(:hover, [aria-current]) { color: var(--ink); }
-  .home nav a[aria-current]::before { margin: 0 12px 0 0; transform: none; }
+  .split nav { order: 2; flex-direction: column; gap: 0; font-size: 18px; font-weight: var(--display); }
+  .split nav a { display: flex; align-items: center; padding: 4px 0; color: var(--text-2); }
+  .split nav a::before { content: ""; width: 9px; height: 9px; margin-right: 0; background: var(--accent); transform: scale(0); margin-left: -9px; transition: transform .3s var(--ease), margin .3s var(--ease); }
+  .split nav a:is(:hover, [aria-current]) { color: var(--ink); }
+  .split nav a[aria-current]::before { margin: 0 12px 0 0; transform: none; }
   .flow { padding-top: 32px; }
   .flow > main > section, .flow > section { scroll-margin-top: 32px; }
   .home #projekte > h2 { position: absolute; clip-path: inset(50%); }
@@ -279,8 +277,8 @@ main > section:not(.hero, #projekte, .chapter, .detail, .legal, .offer) > h2, .d
   .home article .shot { width: auto; max-width: none; }
   .home article h3 { font-size: 24px; }
   .home article p { max-width: none; margin: 14px 0 0; font-size: 15px; }
-  .home footer { margin-top: 28px; }
-  .home footer .brand { display: none; }
+  .split footer { margin-top: 28px; }
+  .split footer .brand { display: none; }
 }
 @media (min-width: 1360px) {
   .home article { grid-template-columns: 200px minmax(0, 1fr) auto; column-gap: 24px; padding-right: 20px; }
@@ -301,3 +299,24 @@ main > section:not(.hero, #projekte, .chapter, .detail, .legal, .offer) > h2, .d
 .offer li { border-top: var(--rule); padding: 11px 0; color: var(--ink); }
 @media (min-width: 600px) { .offer ul { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 850px) { .offer { grid-template-columns: var(--axis) minmax(0, 1fr); gap: 0; padding: 40px 0 88px; } .offer p { padding-top: 5px; } }
+
+/* Unterseiten: derselbe Rahmen wie die Startseite, nur Titel und rechte Spalte wechseln */
+.sub .hero { padding: 40px 0 48px; }
+.sub .hero p { max-width: 30em; margin-top: 24px; }
+.sub h1 { margin-top: 28px; font-size: clamp(38px, 5.4vw, 64px); line-height: 1; }
+.sub main > section:first-of-type { border-top: 0; padding-top: 0; }
+.sub main > section:first-of-type:not(#x, #y) > h2 { border-top: 0; padding-top: 0; }
+@media (min-width: 1000px) {
+  .sub .hero p { max-width: 24em; margin-top: 28px; }
+  .sub h1 { font-size: clamp(42px, 4.4vw, 64px); }
+  .sub .flow { padding-top: 40px; }
+  .sub .offer { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 32px 0 64px; }
+  .sub .offer ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); column-gap: 32px; font-size: 16px; }
+  .sub .trait { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 40px 0; }
+  .sub .trait:first-child { padding-top: 0; }
+}
+@media (min-width: 1360px) { .sub .trait { grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; } }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: .3s; }
+}
