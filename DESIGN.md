@@ -11,7 +11,7 @@ Stand 24.12.2026, schlichte Fassung nach Daniels Vorgaben: so reduziert wie mög
 
 ## Bausteine
 - Projekte: eine Fläche je Projekt mit kleinem Bild (240 px, mobil 112 px), Name, darunter ein Satz in höchstens zwei Zeilen, rechts „Entdecken“. Die ganze Fläche ist der Link.
-- Studio und Kontakt liegen auf je einer eigenen Fläche, der Einstieg bleibt direkt auf dem Papier.
+- Studio liegt auf einer weißen, Kontakt auf der einzigen dunklen Fläche. Der Einstieg bleibt direkt auf dem Papier. „Weitere Entwürfe“ ist eine Fläche wie die Projekte.
 - Das Mosaik steht auf `/handschrift`. Es hat gedämpfte Farben, die Großansicht öffnet erst, wenn das Bild dekodiert ist.
 - Bewegung: Gruppen blenden einmal ein, sonst nur Farbwechsel. Bei „Bewegung reduzieren“ ist alles aus.
 
