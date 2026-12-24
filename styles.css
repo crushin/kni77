@@ -90,7 +90,6 @@ nav a:hover, .back:hover { color: var(--text-2); }
 
 /* Einstieg */
 .wide { display: none; }
-nav svg { display: none; }
 @media (min-width: 600px) { .wide { display: inline; } }
 .home header { flex-wrap: wrap; border: 0; }
 .home nav { order: 0; }
@@ -151,14 +150,14 @@ article:focus-within .go { background: var(--ink); color: var(--sheet); }
 .link svg { width: .68em; }
 
 /* Absprung zu Leistungen und Handschrift */
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin-bottom: 12px; }
-.tiles article, .home .tiles article { display: flex; flex-direction: column; align-items: start; min-height: 200px; margin: 0; padding: 20px; }
-.tiles h2 { font-size: 22px; font-weight: var(--display); line-height: 1.22; letter-spacing: var(--track-large); }
-@media (max-width: 359px) { .tiles { grid-template-columns: 1fr; } }
-.tiles article p, .home .tiles article p { margin: 6px 0 20px; }
-.tiles .go { margin-top: auto; }
 
 /* Seite Leistungen */
+.tiles article, .home .tiles article { display: block; padding: var(--pad); scroll-margin-top: 12px; }
+.tiles .what, .home .tiles article > div.what { display: block; }
+.tiles .what h3 { max-width: 13em; margin-top: 28px; font-size: var(--fs-large); }
+.tiles .what p { max-width: 30em; margin: 14px 0 0; }
+.tiles .go { position: absolute; top: calc(var(--pad) - 8px); right: calc(var(--pad) - 8px); }
+@media (min-width: 1000px) { .home .tiles article { scroll-margin-top: 32px; } }
 .paths { margin: 28px 0 0; padding: 0; list-style: none; }
 .paths li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 20px 0; border-top: var(--rule); }
 .paths li:last-child { padding-bottom: 0; }
@@ -268,7 +267,7 @@ main > section:not(.hero, #projekte, .chapter, .detail, .legal) > h2, .detail h2
   .build { gap: 48px 64px; }
 }
 /* Startseite ab 1000 px: links steht der Claim fest, rechts laufen die Flächen */
-@media (min-width: 600px) { .prints { grid-template-columns: 1fr 1fr; } .tiles article { padding: 24px; } }
+@media (min-width: 600px) { .prints { grid-template-columns: 1fr 1fr; } }
 .home .chapter { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: var(--pad); }
 .home .chapter > :not(h2, i) { grid-column: 1; }
 @media (min-width: 1000px) {
@@ -280,12 +279,10 @@ main > section:not(.hero, #projekte, .chapter, .detail, .legal) > h2, .detail h2
   .home nav { order: 2; flex-direction: column; gap: 0; font-size: 18px; font-weight: var(--display); }
   .home nav a { display: flex; align-items: center; padding: 4px 0; color: var(--text-2); }
   .home nav a::before { content: ""; width: 9px; height: 9px; margin-right: 0; background: var(--accent); transform: scale(0); margin-left: -9px; transition: transform .3s var(--ease), margin .3s var(--ease); }
-  .home nav svg { display: block; width: 9px; margin-left: 8px; }
   .home nav a:is(:hover, [aria-current]) { color: var(--ink); }
   .home nav a[aria-current]::before { margin: 0 12px 0 0; transform: none; }
   .flow { padding-top: 32px; }
   .flow > main > section, .flow > section { scroll-margin-top: 32px; }
-  .home .tiles h2 { font-size: 26px; }
   .home #projekte > h2 { position: absolute; clip-path: inset(50%); }
   .home article { grid-template-columns: 112px minmax(0, 1fr) auto; column-gap: 20px; padding: 14px 18px 14px 14px; }
   .home article > div:not(.shot) { display: contents; }
