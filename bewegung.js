@@ -1,16 +1,5 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Linienzeichen zeichnet sich einmal
-if (!reduced.matches && Element.prototype.animate) {
-  document.querySelectorAll('.sign path').forEach((path, i) => {
-    const n = path.getTotalLength();
-    path.animate(
-      [{strokeDasharray: String(n), strokeDashoffset: String(n)}, {strokeDasharray: String(n), strokeDashoffset: '0'}],
-      {duration: 850, delay: (i % 7) * 35, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)'}
-    );
-  });
-}
-
 // Zusammengehörige Gruppen erscheinen einmal, wenn sie zum ersten Mal ins Bild kommen
 if (!reduced.matches && 'IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
