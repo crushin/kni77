@@ -300,3 +300,6 @@ main > section:not(.hero, #projekte, .chapter, .detail, .legal) > h2, .detail h2
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; scroll-padding-top: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+.caption { flex-wrap: wrap; align-items: start; gap: 14px 24px; margin-top: 22px; }
+.caption b { display: block; margin-bottom: 4px; font-size: 24px; font-weight: var(--display); line-height: 1.22; letter-spacing: var(--track-large); color: var(--ink); }
+.caption > :last-child { flex: none; }
