@@ -20,6 +20,23 @@ reduced.addEventListener('change', () => {
   document.getAnimations().forEach(a => a.cancel());
 });
 
+// Startseite: Die Navigation zeigt, welches Kapitel gerade zu sehen ist
+const chapters = document.body.matches('.home') ? [...document.querySelectorAll('nav a')].map(a => [a, document.querySelector(a.hash)]) : [];
+if (chapters.length) {
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    const end = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const now = end ? chapters.at(-1) : chapters.findLast(([, el]) => el.getBoundingClientRect().top < innerHeight * .4) ?? chapters[0];
+    for (const [a] of chapters) a.toggleAttribute('aria-current', false);
+    now[0].setAttribute('aria-current', 'true');
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  addEventListener('scroll', queue, {passive: true});
+  addEventListener('resize', queue);
+  mark();
+}
+
 // Mosaik: Großansicht öffnet erst, wenn das Bild geladen und dekodiert ist. Bis dahin bleibt die Vorschau stehen.
 const mosaic = document.querySelector('.mosaic');
 const box = mosaic?.querySelector('dialog');
