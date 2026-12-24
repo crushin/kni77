@@ -90,6 +90,7 @@ nav a:hover, .back:hover { color: var(--text-2); }
 
 /* Einstieg */
 .wide { display: none; }
+nav svg { display: none; }
 @media (min-width: 600px) { .wide { display: inline; } }
 .home header { flex-wrap: wrap; border: 0; }
 .home nav { order: 0; }
@@ -149,13 +150,24 @@ article:focus-within .go { background: var(--ink); color: var(--sheet); }
 .link { display: flex; align-items: center; gap: 10px; width: fit-content; margin-top: 28px; font-weight: var(--strong); }
 .link svg { width: .68em; }
 
-/* Leistungen und Handschrift */
-.offers { display: grid; gap: 40px; }
-.offers p { margin: 10px 0 22px; }
-.principles { margin-bottom: 28px; }
-.principles > div { padding: 18px 0; border-top: var(--rule); }
-.principles > div:first-child { padding-top: 0; border: 0; }
-.principles p { margin-top: 4px; }
+/* Absprung zu Leistungen und Handschrift */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.tiles article, .home .tiles article { display: flex; flex-direction: column; align-items: start; min-height: 200px; margin: 0; padding: 20px; }
+.tiles h2 { font-size: 22px; font-weight: var(--display); line-height: 1.22; letter-spacing: var(--track-large); }
+.tiles article p, .home .tiles article p { margin: 6px 0 20px; }
+.tiles .go { margin-top: auto; }
+
+/* Seite Leistungen */
+.paths { margin: 28px 0 0; padding: 0; list-style: none; }
+.paths li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 20px 0; border-top: var(--rule); }
+.paths li:last-child { padding-bottom: 0; }
+.paths a::before { content: ""; position: absolute; inset: 0; }
+.paths p { margin-top: 2px; }
+.paths li:focus-within .go { background: var(--ink); color: var(--sheet); }
+@media (hover: hover) { .paths li:hover .go { background: var(--ink); color: var(--sheet); } }
+.prints { display: grid; gap: 12px; margin-top: 28px; }
+.prints img { border-radius: var(--round-in); }
+.detail.intro { padding-bottom: 56px; }
 
 /* Mosaik auf der Handschrift-Seite */
 .mosaic { padding-bottom: 80px; }
@@ -255,8 +267,7 @@ main > section:not(.hero, #projekte, .chapter, .detail, .legal) > h2, .detail h2
   .build { gap: 48px 64px; }
 }
 /* Startseite ab 1000 px: links steht der Claim fest, rechts laufen die Flächen */
-@media (min-width: 600px) { .offers { grid-template-columns: 1fr 1fr; gap: 32px; } .offers > div { display: flex; flex-direction: column; align-items: start; } .offers p { flex: 1; } }
-@media (min-width: 600px) { .home .principles > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: baseline; } }
+@media (min-width: 600px) { .prints { grid-template-columns: 1fr 1fr; } .tiles article { padding: 24px; } }
 .home .chapter { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: var(--pad); }
 .home .chapter > :not(h2, i) { grid-column: 1; }
 @media (min-width: 1000px) {
@@ -268,10 +279,12 @@ main > section:not(.hero, #projekte, .chapter, .detail, .legal) > h2, .detail h2
   .home nav { order: 2; flex-direction: column; gap: 0; font-size: 18px; font-weight: var(--display); }
   .home nav a { display: flex; align-items: center; padding: 4px 0; color: var(--text-2); }
   .home nav a::before { content: ""; width: 9px; height: 9px; margin-right: 0; background: var(--accent); transform: scale(0); margin-left: -9px; transition: transform .3s var(--ease), margin .3s var(--ease); }
+  .home nav svg { display: block; width: 9px; margin-left: 8px; }
   .home nav a:is(:hover, [aria-current]) { color: var(--ink); }
   .home nav a[aria-current]::before { margin: 0 12px 0 0; transform: none; }
   .flow { padding-top: 32px; }
   .flow > main > section, .flow > section { scroll-margin-top: 32px; }
+  .home .tiles h2 { font-size: 26px; }
   .home #projekte > h2 { position: absolute; clip-path: inset(50%); }
   .home article { grid-template-columns: 112px minmax(0, 1fr) auto; column-gap: 20px; padding: 14px 18px 14px 14px; }
   .home article > div:not(.shot) { display: contents; }

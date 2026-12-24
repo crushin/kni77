@@ -12,7 +12,7 @@ Stand 24.12.2026, schlichte Fassung nach Daniels Vorgaben: so reduziert wie mög
 ## Bausteine
 - Projekte: eine Fläche je Projekt mit kleinem Bild, Name und einem Satz in höchstens zwei Zeilen. Die ganze Fläche ist der Link.
 - Links: runder Pfeil auf den Projekten, sonst eine Kapsel mit Pfeil. Beim Überfahren schwarz, auf der dunklen Fläche orange.
-- Kapitel: Projekte, Leistungen (Websites, Print), Handschrift, Studio, Kontakt.
+- Kapitel der Startseite: Projekte, Studio, Kontakt. Leistungen und Handschrift sind Unterseiten, auf der Startseite nur zwei Kacheln als Absprung.
 - Studio liegt auf einer weißen, Kontakt auf der einzigen dunklen Fläche. Der Einstieg bleibt direkt auf dem Papier. „Weitere Entwürfe“ ist eine Fläche wie die Projekte.
 - Das Mosaik steht auf `/handschrift`. Es hat gedämpfte Farben, die Großansicht öffnet erst, wenn das Bild dekodiert ist.
 - Bewegung: Gruppen blenden einmal ein, sonst nur Farbwechsel. Bei „Bewegung reduzieren“ ist alles aus.

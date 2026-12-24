@@ -21,7 +21,7 @@ reduced.addEventListener('change', () => {
 });
 
 // Startseite: Die Navigation zeigt, welches Kapitel gerade zu sehen ist
-const chapters = document.body.matches('.home') ? [...document.querySelectorAll('nav a')].map(a => [a, document.querySelector(a.hash)]) : [];
+const chapters = document.body.matches('.home') ? [...document.querySelectorAll('nav a[href^="#"]')].map(a => [a, document.querySelector(a.hash)]) : [];
 if (chapters.length) {
   let queued = false;
   const mark = () => {
