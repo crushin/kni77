@@ -151,9 +151,10 @@ article:focus-within .go { background: var(--ink); color: var(--sheet); }
 .link svg { width: .68em; }
 
 /* Absprung zu Leistungen und Handschrift */
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin-bottom: 12px; }
 .tiles article, .home .tiles article { display: flex; flex-direction: column; align-items: start; min-height: 200px; margin: 0; padding: 20px; }
 .tiles h2 { font-size: 22px; font-weight: var(--display); line-height: 1.22; letter-spacing: var(--track-large); }
+@media (max-width: 359px) { .tiles { grid-template-columns: 1fr; } }
 .tiles article p, .home .tiles article p { margin: 6px 0 20px; }
 .tiles .go { margin-top: auto; }
 
