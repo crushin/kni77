@@ -1,19 +1,19 @@
 # KNI77 – Designfestlegung
 
-Stand 26.12.2026, Studio-Look nach dem Vorbild von studio.kni77.de (Daniels Vorgabe). Maßgeblich ist `styles.css`.
+Stand 27.12.2026, reduzierte Fassung des Studio-Looks (Daniel: „noch viel reduzierter“, „mehr in Richtung Schweizer Architektur“). Maßgeblich ist `styles.css`.
 
 ## Grundsätze
-- Schrift und Linien auf hellem Papier. Keine Karten, keine Rundungen, keine Schatten, keine Verläufe.
-- Schrift Manrope, lokal gehostet. Titel links 300, große Zeilen 400, Hervorhebungen 500. Kapitelnamen klein, gesperrt und in Versalien.
-- Papier `#F7F6F3`, Tinte `#141414`, Text `#55524B`, Beschriftung `#706D66`, Linien `#DEDCD6`. Weiß nur für Bildrahmen und Zeichnungen.
-- Einziger Akzent ist Orange `#E2572B`: Quadrat über dem Titel, Strich unter dem aktiven Kapitel, Überfahren mit der Maus.
+- Schrift, Raster und Weißraum tragen die Seite. Keine Karten, Buttons, Grafiken, Versalien, Rundungen oder Schatten.
+- Manrope, lokal gehostet, in zwei Größen: Titel 28 px (mobil 24), alles andere 16. Nur Navigation und Fuß sind mobil etwas kleiner.
+- Rangfolge entsteht durch Schwarz und Grau, Hervorhebung nur durch 500.
+- Papier `#F7F6F3`, Tinte `#141414`, Grau `#6B6860`, Linien `#DEDCD6`.
+- Einziger Akzent ist Orange `#E2572B`: das kleine Quadrat über dem Titel und das Überfahren von Links.
 
 ## Aufbau
-- Ab 1000 px zwei gleich breite Spalten mit einer Linie dazwischen. Links stehen Wortmarke, Titel und die drei Grundformen (Kreis, Quadrat, Dreieck) fest, rechts laufen die Kapitel unter der Navigation. Darunter eine Spalte, die Navigation bleibt oben stehen.
+- Ab 1000 px zwei gleich breite Spalten mit einer Linie dazwischen. Links steht die Wortmarke oben und der Titel unten, beide fest. Rechts laufen Navigation und Kapitel auf einer Achse. Darunter eine Spalte, die Navigation bleibt oben stehen.
 - Alle Seiten nutzen denselben Rahmen. Unterseiten haben links den eigenen Titel und den Weg zurück.
-- Startseite: Projekte, Leistungen, Handschrift, Studio, Kontakt. Projekte als Zeilen mit kleinem Bild, die ganze Zeile ist der Link.
-- Kontakt: ein schwarzer und ein umrandeter Button, beide eckig. Übrige Links sind unterstrichen.
-- Das Mosaik steht auf `/handschrift`. Die Großansicht öffnet erst, wenn das Bild dekodiert ist.
+- Startseite: Projekte als Verzeichnis ohne Bilder (Name, Stichwort), dann Leistungen, Handschrift, Studio, Kontakt. Bilder stehen auf den Projektseiten und auf `/handschrift`.
+- Linien nur in der Mitte, im Verzeichnis und mobil an der Navigation. Links im Text sind unterstrichen.
 - Bewegung: Gruppen blenden einmal ein, sonst nur Farbwechsel. Bei „Bewegung reduzieren“ ist alles aus.
 - `/dos` ist eine eigenständige Extraseite mit eigenem Look.
 
