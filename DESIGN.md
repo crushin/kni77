@@ -9,7 +9,7 @@ Stand 27.12.2026, nach der Übersicht von studio.kni77.de (Referenz von Daniel).
 - Keine Rundungen, keine Schatten, keine Schmuckgrafiken.
 
 ## Bausteine
-- Kopf: Wortmarke, nummerierte Navigation, Mailadresse, Linie darunter. Unter 1000 px ohne Nummern und Mail, unter 600 px ohne Leistungen.
+- Kopf: Wortmarke, nummerierte Navigation rechts, Linie darunter. Unter 1000 px ohne Nummern, unter 600 px ohne Leistungen.
 - Titel links, kurze Angabe rechts unten auf gleicher Höhe.
 - Kapitel: Beschriftung und Link links (260 px), Inhalt rechts, getrennt durch Linien. Unter 1000 px untereinander.
 - Zeilen (`.rows`): Nummer, Titel, Unterzeile, Pfeil. Standard für alle Inhalte. Ohne Ziel kein Pfeil.
