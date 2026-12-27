@@ -6,60 +6,84 @@
 <title>Studio für digitale Produkte, Websites und Print · KNI77</title>
 <meta name="description" content="KNI77 ist das Studio von Daniel Knitt in Essen-Kettwig: digitale Produkte, Websites und Print.">
 <meta name="theme-color" content="#F7F6F3">
-<link rel="icon" href="favicon.svg?v=20261227c" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=20261227d" type="image/svg+xml">
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261227c">
-<script defer src="bewegung.js?v=20261227c"></script>
+<link rel="stylesheet" href="styles.css?v=20261227d">
+<script defer src="bewegung.js?v=20261227d"></script>
 </head>
 <body id="oben" class="start">
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 <header>
   <a class="brand" href="#oben" aria-label="KNI77, nach oben"><img src="img/start/wortmarke.svg" width="142" height="26" alt=""></a>
   <nav aria-label="Hauptnavigation">
-    <a href="#projekte">Projekte</a>
-    <a href="#leistungen">Leistungen</a>
-    <a href="#studio">Studio</a>
-    <a href="#kontakt">Kontakt</a>
+    <a href="#projekte" aria-current="true"><span>01</span>Projekte</a>
+    <a href="#leistungen"><span>02</span>Leistungen</a>
+    <a href="#studio"><span>03</span>Studio</a>
+    <a href="#kontakt"><span>04</span>Kontakt</a>
   </nav>
+  <a class="mail" href="mailto:daniel@kni77.de">daniel@kni77.de</a>
 </header>
-<div class="claim"><h1 lang="en">Built to the last detail.</h1><p>Studio für digitale Produkte, Websites und Print.</p></div>
+<div class="hero"><h1 lang="en">Built to the last detail.</h1><p class="label">Digitale Produkte,<br>Websites und Print</p></div>
 <main id="inhalt">
 <section id="projekte">
   <i id="produkte"></i>
-  <h2 class="hide">Projekte</h2>
-  <ul class="works">
-    <li id="ovenlight"><a href="/ovenlight"><img src="img/start/ovenlight.webp" width="1920" height="1097" alt=""><b>Ovenlight</b> <span>Websites für Restaurants</span></a></li>
-    <li id="fachformat"><a href="/fachformat"><img src="img/start/fachformat.webp" width="1920" height="1097" alt=""><b>Fachformat</b> <span>Websites fürs Handwerk</span></a></li>
-    <li id="nomoreclubs"><a href="/nomoreclubs"><img src="img/start/nomoreclubs.webp" width="1920" height="1097" alt=""><b>nomoreclubs</b> <span>Marktplatz für Golf</span></a></li>
-    <li id="entwuerfe"><a href="/handschrift#entwuerfe"><img src="img/start/mosaik-30-startseiten.webp" width="1536" height="1152" alt=""><b>Weitere Entwürfe</b> <span>Gastronomie, Handwerk und mehr</span></a></li>
-  </ul>
-  <p class="soon" id="gardens">In Vorbereitung: Gardens of Jewellery, ein digitaler Showroom für eine Schmuckmanufaktur.</p>
+  <h2>Projekte</h2>
+  <div class="cards">
+    <article id="ovenlight" class="card">
+      <div class="info">
+        <h3>Ovenlight</h3>
+        <p>Eine Plattform für Restaurantwebsites, digitale Speisekarten und Tischreservierungen.</p>
+        <p class="state"><i class="ok"></i>Online</p>
+        <p class="btns"><a class="btn dark" href="/ovenlight">Projekt ansehen</a> <a class="btn" href="https://ovenlight.de" rel="noopener">Website <svg class="ar" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></a></p>
+      </div>
+      <a class="view" href="/ovenlight" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i>ovenlight.de</span><img src="img/start/ovenlight.webp" width="1920" height="1097" alt=""></a>
+    </article>
+    <article id="fachformat" class="card">
+      <div class="info">
+        <h3>Fachformat</h3>
+        <p>Individuelle Websites für Handwerksbetriebe, ihre Leistungen und ihre Projekte.</p>
+        <p class="state"><i class="ok"></i>Online</p>
+        <p class="btns"><a class="btn dark" href="/fachformat">Projekt ansehen</a> <a class="btn" href="https://fachformat.de" rel="noopener">Website <svg class="ar" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></a></p>
+      </div>
+      <a class="view" href="/fachformat" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i>fachformat.de</span><img src="img/start/fachformat.webp" width="1920" height="1097" alt=""></a>
+    </article>
+  </div>
+</section>
+
+<section id="weitere">
+  <h2>Weitere Arbeiten</h2>
+    <ul class="rows">
+      <li id="nomoreclubs"><a href="/nomoreclubs"><span class="nr">01</span><span class="tx"><b>nomoreclubs</b>Plattform für Golfausrüstung, geschlossene Beta</span><svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5"/></svg></a></li>
+      <li id="gardens"><div><span class="nr">02</span><span class="tx"><b>Gardens of Jewellery</b>Digitaler Showroom für eine Schmuckmanufaktur, in Vorbereitung</span></div></li>
+      <li id="entwuerfe"><a href="/handschrift#entwuerfe"><span class="nr">03</span><span class="tx"><b>Entwürfe</b>Websites für Gastronomie, Handwerk und mehr</span><svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5"/></svg></a></li>
+    </ul>
 </section>
 
 <section id="leistungen">
   <i id="manufaktur"></i>
-  <h2>Leistungen</h2>
-  <div class="group">
-    <ul class="big"><li><a href="/leistungen#produkte">Digitale Produkte</a></li><li><a href="/leistungen#websites">Websites</a></li><li><a href="/leistungen#print">Print</a></li></ul>
-    <p>Für Restaurants mit Ovenlight, für Handwerksbetriebe mit Fachformat und für alle anderen von Grund auf.</p>
-  </div>
+  <div><h2>Leistungen</h2><a class="more" href="/leistungen">Alle Leistungen <svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5"/></svg></a></div>
+  <ul class="rows">
+      <li><a href="/leistungen#produkte"><span class="nr">01</span><span class="tx"><b>Digitale Produkte</b>Plattformen, Buchungssysteme und Werkzeuge für den Betrieb</span><svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5"/></svg></a></li>
+      <li><a href="/leistungen#websites"><span class="nr">02</span><span class="tx"><b>Websites</b>Individuell entworfen und entwickelt, einfach zu pflegen</span><svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5"/></svg></a></li>
+      <li><a href="/leistungen#print"><span class="nr">03</span><span class="tx"><b>Print</b>Visitenkarten, Flyer und Speisekarten, passend zur Website</span><svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5"/></svg></a></li>
+    </ul>
 </section>
 
 <section id="studio">
   <i id="handschrift"></i>
-  <h2>Studio</h2>
+  <div><h2>Studio</h2><a class="more" href="/handschrift">Zur Handschrift <svg class="ar" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5"/></svg></a></div>
   <div class="bio">
+    <h3 class="line">Ein kleines Studio, das sich Zeit nimmt.</h3>
     <div class="text"><p>Als Informatiker mit einem MBA arbeite ich seit vielen Jahren an der Schnittstelle von Technologie und Wirtschaft. Ich gestalte Unternehmensprozesse, entwickle digitale Lösungen und begleite Produkte von der ersten Idee bis in den Betrieb.</p><p>Mit KNI77 habe ich einen Ort geschaffen, an dem ich meine berufliche Erfahrung mit meiner Leidenschaft für Design und Ästhetik verbinden kann.</p></div>
-    <div class="sig"><img src="img/start/daniel-knitt.png" width="44" height="55" loading="lazy" alt="Porträt von Daniel Knitt"><div>Daniel Knitt<small>Gründer von KNI77<br>Kettwig vor der Brücke</small></div></div>
-    <a class="link" href="/handschrift">Wie ich gestalte und baue</a>
+    <div class="sig"><img src="img/start/daniel-knitt.png" width="56" height="70" loading="lazy" alt="Porträt von Daniel Knitt"><div>Daniel Knitt<small>Gründer von KNI77<br>Kettwig vor der Brücke</small></div></div>
   </div>
 </section>
 </main>
 <section id="kontakt">
   <h2>Kontakt</h2>
   <div class="group">
-    <p>Wenn dir meine Arbeit gefällt und du dir eine Zusammenarbeit vorstellen kannst, schreib mir gerne.</p>
-    <ul class="big"><li><a href="mailto:daniel@kni77.de">daniel@kni77.de</a></li><li><a href="https://www.linkedin.com/in/dknitt/" rel="noopener">LinkedIn</a></li></ul>
+    <p class="line">Wenn dir meine Arbeit gefällt und du dir eine Zusammenarbeit vorstellen kannst, schreib mir gerne.</p>
+    <p class="btns"><a class="btn dark" href="mailto:daniel@kni77.de">E-Mail schreiben</a> <a class="btn" href="https://www.linkedin.com/in/dknitt/" rel="noopener">LinkedIn <svg class="ar" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></a></p>
   </div>
 </section>
 <footer>
