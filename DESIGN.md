@@ -1,19 +1,18 @@
 # KNI77 – Designfestlegung
 
-Stand 27.12.2026, reduzierte Fassung des Studio-Looks (Daniel: „noch viel reduzierter“, „mehr in Richtung Schweizer Architektur“). Maßgeblich ist `styles.css`.
+Stand 27.12.2026, neue Struktur (Daniel: „nochmal ganz neu“, Navigation nach oben, kleiner Einstieg, Schweizer Architektur). Maßgeblich ist `styles.css`.
 
 ## Grundsätze
-- Schrift, Raster und Weißraum tragen die Seite. Keine Karten, Buttons, Grafiken, Versalien, Rundungen oder Schatten.
-- Manrope, lokal gehostet, in zwei Größen: Titel 28 px (mobil 24), alles andere 16. Nur Navigation und Fuß sind mobil etwas kleiner.
-- Rangfolge entsteht durch Schwarz und Grau, Hervorhebung nur durch 500.
-- Papier `#F7F6F3`, Tinte `#141414`, Grau `#6B6860`, Linien `#DEDCD6`.
-- Einziger Akzent ist Orange `#E2572B`: das kleine Quadrat über dem Titel und das Überfahren von Links.
+- Raster, Schrift und Weißraum tragen die Seite. Keine Karten, Buttons, Rundungen, Schatten oder Schmuckgrafiken.
+- Manrope, lokal gehostet, in drei Größen: Beschriftung 13 (Versalien, gesperrt), Text 16, Zeile 34 (mobil 26) in 300. Navigation und Fuß 14 bis 15.
+- Papier `#F7F6F3`, Tinte `#141414`, Text `#55524B`, Beschriftung `#706D66`, Linien `#DEDCD6`.
+- Einziger Akzent ist Orange `#E2572B`: Quadrat über dem Titel, Strich unter dem aktiven Punkt der Navigation, Überfahren von Links.
 
 ## Aufbau
-- Eine Spalte auf allen Geräten, höchstens 640 px breit und mittig. Wortmarke, Titel, Navigation, Kapitel und Fuß beginnen auf derselben Achse. Die Navigation bleibt beim Scrollen oben stehen.
-- Alle Seiten nutzen denselben Rahmen. Unterseiten haben oben den eigenen Titel und den Weg zurück.
-- Startseite: Projekte als Verzeichnis ohne Bilder (Name, Stichwort), dann Leistungen, Handschrift, Studio, Kontakt. Bilder stehen auf den Projektseiten und auf `/handschrift`.
-- Linien nur an der Navigation und im Verzeichnis. Links im Text sind unterstrichen.
+- Ab 900 px sitzt alles auf zwei Achsen: linker Rand und Mitte. Wortmarke, Titel und Kapitelnamen stehen am Rand, Navigation und Inhalt in der Mitte. Darunter eine Spalte.
+- Navigation ganz oben neben der Wortmarke, sie läuft beim Scrollen mit weg. Unter 600 px ohne Leistungen.
+- Startseite: Titel, vier gleich große Projektbilder im Raster 2 × 2, dann Leistungen, Studio, Kontakt, getrennt durch Linien. Die Handschrift ist vom Studio aus verlinkt.
+- Unterseiten nutzen dasselbe Raster. Auf Projektseiten ist das erste Bild so breit wie die Seite, die übrigen stehen auf der Mittelachse.
 - Bewegung: Gruppen blenden einmal ein, sonst nur Farbwechsel. Bei „Bewegung reduzieren“ ist alles aus.
 - `/dos` ist eine eigenständige Extraseite mit eigenem Look.
 
