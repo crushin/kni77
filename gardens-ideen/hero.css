@@ -244,8 +244,8 @@ body.guss[data-zwei=licht] .g-itx{background:radial-gradient(110% 32% at 70% 0,#
 .g .g-fcols{grid-template-columns:repeat(3,1fr)}
 @media(max-width:820px){.g .g-fcols{grid-template-columns:1fr 1fr}}
 
-/* Kollektionen und Farbkarte neu: Auslage + ein grosser Stein (Entwurf, nur mit ?neu) */
-body .n.n{display:none!important}body.neu .n.n{display:block!important}body.neu :is(#kollektionen,.g-palette){display:none}
+/* Kollektionen und Farbkarte neu: Auslage + ein grosser Stein (Entwurf) */
+body .n.n{display:none!important}body.neu .n.n{display:block!important}
 /* Auslage: alle Stuecke auf einer Linie, das Licht wandert zum gewaehlten Stueck */
 .n.n1.k{padding-top:clamp(92px,8vw,130px);padding-bottom:clamp(30px,3vw,60px);scroll-margin-top:0}
 .n1 h2{padding:0 var(--g-pad)}
