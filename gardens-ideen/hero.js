@@ -120,9 +120,9 @@ function teller(){
     const k=((Math.round(t)%N)+N)%N;if(k!==jetzt){jetzt=k;name.textContent=S[k][1]}};
   const los=d=>{ziel=Math.round(ziel)+d;warte=0};
   const [l,r]=v.querySelectorAll('.pfeil');l.onclick=()=>los(-1);r.onclick=()=>los(1);
-  v.onpointerdown=e=>{if(e.target.closest('button'))return;zieh={x:e.clientX,t:ziel};v.setPointerCapture(e.pointerId)};
-  v.onpointermove=e=>{if(zieh){ziel=zieh.t-(e.clientX-zieh.x)/(R*W);warte=0}};
-  v.onpointerup=v.onpointercancel=()=>{if(zieh){zieh=null;ziel=Math.round(ziel)}};
+  v.onpointerdown=e=>{if(e.target.closest('button'))return;zieh={x:e.clientX,t:Math.round(ziel),d:0};v.setPointerCapture(e.pointerId)};
+  v.onpointermove=e=>{if(zieh){zieh.d=e.clientX-zieh.x;ziel=zieh.t-zieh.d/(v.clientWidth*(v.clientWidth<=820?.55:.3));warte=0}};
+  v.onpointerup=v.onpointercancel=()=>{if(zieh){const n=Math.round(ziel);ziel=n===zieh.t&&Math.abs(zieh.d)>18?n-Math.sign(zieh.d):n;zieh=null}};
   schleife((d,an)=>{v.classList.toggle('halt',!an);if(an&&!zieh){warte+=d;if(warte>3600)los(1)}t+=(ziel-t)*(1-Math.exp(-d/(zieh?70:330)));if(ruhig&&!zieh)t=ziel;zeichne()});
   const e0=ende;ende=()=>{e0();removeEventListener('resize',mass)};
 }
@@ -163,3 +163,7 @@ const menue=document.querySelector('.g-menu');menue.addEventListener('click',e=>
 addEventListener('keydown',e=>{if(e.key==='Escape')menue.open=false});
 
 const farbe=[...document.querySelectorAll('#schrift button')],setzeFarbe=a=>{document.body.dataset.schrift=a;farbe.forEach(b=>b.setAttribute('aria-pressed',b.value===a))};farbe.forEach(b=>b.onclick=()=>setzeFarbe(b.value));setzeFarbe('petrol');
+
+// Zweite Seite: drei Fassungen, Umschalter nur mit ?zwei in der Adresse
+{const F=[['licht','Helles Türkis'],['wasser','Tiefes Wasser'],['kreise','Kreise']],k=document.getElementById('zwei');let n=0;const setze=m=>{n=(m+F.length)%F.length;document.body.dataset.zwei=F[n][0];k.querySelector('span').textContent='Seite 2: '+F[n][1]};setze(0);
+if(new URLSearchParams(location.search).has('zwei')){document.body.classList.add('zwei');const [a,b]=k.querySelectorAll('button');a.onclick=()=>setze(n-1);b.onclick=()=>setze(n+1)}}
