@@ -243,40 +243,35 @@ body.guss[data-zwei=licht] .g-itx{background:radial-gradient(110% 32% at 70% 0,#
 .guss .g-footer .g-fbar{border-color:#ffffff26}.guss .g-footer a:hover{color:#fff}
 .g .g-fcols{grid-template-columns:repeat(3,1fr)}
 @media(max-width:820px){.g .g-fcols{grid-template-columns:1fr 1fr}}
-/* Kollektionen und Farbkarte neu (Entwuerfe, Umschalter nur mit ?neu) */
-body .n.n{display:none!important}body[data-neu="1"] :is(.n.n3.k,.n.n2.f),body[data-neu="2"] :is(.n.n2.k,.n.n3.f),body[data-neu="3"] .n.n1{display:block!important}
-body:is([data-neu="1"],[data-neu="2"],[data-neu="3"]) :is(#kollektionen,.g-palette){display:none}
+
+/* Kollektionen und Farbkarte neu: Auslage + ein grosser Stein (Entwurf, nur mit ?neu) */
+body .n.n{display:none!important}body.neu .n.n{display:block!important}body.neu :is(#kollektionen,.g-palette){display:none}
+/* Auslage: alle Stuecke auf einer Linie, das Licht wandert zum gewaehlten Stueck */
+.n.n1.k{padding-top:clamp(92px,8vw,130px);padding-bottom:clamp(30px,3vw,60px);scroll-margin-top:0}
+.n1 h2{padding:0 var(--g-pad)}
+.n1 .tresen{position:relative;--b:clamp(380px,34vw,600px);--hor:clamp(96px,8vw,140px);--ruhe:cubic-bezier(.45,.05,.15,1);margin-top:10px;
+background:linear-gradient(#FBF8F300,#F4EDE1) 0 0/100% calc(var(--b) - var(--hor)) no-repeat,linear-gradient(#EAE1D2,#FBF8F300) 0 calc(var(--b) - var(--hor))/100% calc(var(--hor)*1.5) no-repeat}
+.n1 .licht{position:absolute;left:0;top:0;width:25%;height:calc(var(--b) + var(--hor)*.5);transform:translateX(calc(var(--i,0)*100%));transition:transform 1.25s var(--ruhe);pointer-events:none}
+.n1 .licht:before,.n1 .licht:after{content:"";position:absolute;left:50%;transform:translateX(-50%)}
+.n1 .licht:before{width:172%;top:-7%;bottom:calc(var(--hor)*1.5);background:radial-gradient(50% 72% at 50% 74%,#fff 0,#F4FBFA 26%,#DAF0EDb8 52%,#D6EEEB00 100%);-webkit-mask:linear-gradient(#0000,#000 30%);mask:linear-gradient(#0000,#000 30%)}
+.n1 .licht:after{width:150%;top:calc(var(--b) - var(--hor));height:calc(var(--hor)*1.1);background:radial-gradient(50% 100% at 50% 0,#fffffff2,#E3F3F0b3 45%,#E3F3F000)}
+.n1 .reihe{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.n1 .st{height:100%;display:flex;flex-direction:column;text-align:center;-webkit-tap-highlight-color:transparent;outline-offset:-10px}
+.n1 .bild{display:block;height:var(--b);position:relative}
+.n1 .bild img{position:absolute;left:50%;height:calc(var(--b)*var(--s));width:auto;max-width:none;bottom:calc(var(--hor) - var(--b)*var(--s)*(1 - var(--c)));transform-origin:50% calc(var(--c)*100%);transform:translateX(-50%);transition:transform 1.25s var(--ruhe)}
+.n1 .an .bild img{transform:translateX(-50%) scale(1.1)}
+.n1 .txt{padding:14px 12px 0;flex:1;display:flex;flex-direction:column;align-items:center}
+.n1 h3{font-size:clamp(26px,2.3vw,38px)}
+.n1 .mehr{display:flex;flex-direction:column;align-items:center;flex:1;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .5s}
+.n1 .an .mehr{opacity:1;transform:none;transition:opacity .8s .35s,transform 1s .3s var(--ruhe)}
+.n1 .mehr p{max-width:27ch;margin:14px 0 22px;font-size:16px}.n1 .mehr .g-lk{place-self:auto}
+
+body .n.n{display:none!important}
 .n{color:var(--g-ink);position:relative;overflow-x:clip}.n a{color:inherit;text-decoration:none}.n ul{list-style:none;margin:0;padding:0}.n button{all:unset;box-sizing:border-box;cursor:pointer}.n button:focus-visible{outline:2px solid #1F7D85;outline-offset:6px}
 .n h2,.n h3,.n .gross{font-family:var(--g-serif);font-weight:500;font-variation-settings:"opsz" 18;letter-spacing:-.012em;margin:0;line-height:1.04;text-wrap:balance}
 .n h2{font-size:clamp(40px,4.6vw,76px)}.n p{margin:0;color:var(--g-muted);font:400 17px/1.6 var(--g-sans)}
-.n .kopf{padding:0 var(--g-pad);display:grid;grid-template-columns:1fr minmax(0,440px);gap:24px 60px;align-items:end}
 .n .g-lk{color:#0B8073;border-bottom-color:#5FCDBB}.n .dat{font:400 15px/1.5 var(--g-sans);color:var(--g-soft)}
 .n img{display:block}
-/* 1 Auslage: alle Stuecke stehen auf einer Linie, wie auf dem Tresen */
-.n1.k{padding-top:var(--g-gap)}
-.n1 .kopf{margin-bottom:10px}
-.n1 .reihe{display:grid;grid-template-columns:repeat(4,1fr);--b:clamp(380px,37vw,600px);--hor:clamp(110px,10vw,160px);background:linear-gradient(#FBF8F300,#F5EFE4 100%) 0 0/100% calc(var(--b) - var(--hor)) no-repeat,linear-gradient(#ECE4D6,#FBF8F300) 0 calc(var(--b) - var(--hor))/100% calc(var(--hor)*1.5) no-repeat}
-.n1 .st{display:block;text-align:center;transition:opacity .7s var(--g-ease)}.n1 .bild{display:block;height:var(--b);position:relative}
-.n1 .bild img{position:absolute;left:50%;height:calc(var(--b)*var(--s));width:auto;bottom:calc(var(--hor) - var(--b)*var(--s)*(1 - var(--c)));transform:translateX(-50%)}
-.n1 .st{height:100%;display:flex;flex-direction:column}.n1 .st .txt{flex:1;flex-direction:column;align-items:center;display:flex!important}.n1 .st .g-lk{margin-top:auto;place-self:auto}
-.n1 .st h3{font-size:clamp(26px,2.3vw,38px)}.n1 .st p{max-width:25ch;margin:14px auto 22px;font-size:16px}.n1 .st .txt{padding:22px 18px 0;display:block}
-@media(hover:hover){.n1 .reihe:hover li:not(:hover) .st{opacity:.42}}
-.n.n1.f{padding:clamp(90px,8vw,130px) 0 var(--g-gap);min-height:0}.n1 .steine{display:grid;grid-template-columns:repeat(8,1fr);padding:0 calc(var(--g-pad) - 10px);margin-top:clamp(50px,6vw,100px)}
-.n1 .steine li{text-align:center;padding:0 10px}.n1 .steine .bild{height:clamp(110px,11vw,180px);display:grid;place-items:center}.n1 .steine img{position:static;transform:none;width:calc(var(--w)*1%);height:auto;transition:transform .9s var(--g-ease)}
-@media(hover:hover){.n1 .steine li:hover img{transform:scale(1.1)}}
-.n .steine b{display:block;font:500 19px/1.2 var(--g-serif);font-variation-settings:"opsz" 18;margin:18px 0 6px}
-.n .steine .dat{display:block;font-size:14px}
-/* 2 Atelierlicht: versetzt wie im Katalog, ein grosses Foto im Tageslicht */
-.n2.k{padding:var(--g-gap) 0 clamp(30px,4vw,60px)}
-.n2 .feld{display:grid;grid-template-columns:repeat(12,1fr);padding:0 var(--g-pad);column-gap:24px;margin-top:clamp(30px,4vw,70px)}
-.n2 .st{display:block}.n2 h3{font-size:clamp(32px,3.4vw,56px)}.n2 .st p{max-width:34ch;margin:16px 0 24px}
-.n2 .st img{width:auto;max-width:100%;margin-bottom:34px;transition:transform 1.4s var(--g-ease)}
-@media(hover:hover){.n2 .st:hover img{transform:scale(1.025)}}
-.n2 .fa{grid-column:1/7;grid-row:1}.n2 .fa img{height:clamp(380px,41vw,640px)}
-.n2 .fb{grid-column:9/13;grid-row:1;padding-top:clamp(120px,17vw,280px)}.n2 .fb img{height:clamp(260px,24vw,380px)}
-.n2 .fc{grid-column:2/6;grid-row:2;padding-top:clamp(60px,9vw,150px)}.n2 .fc img{height:clamp(300px,29vw,450px)}
-.n2 .fd{grid-column:7/13;grid-row:2;padding-top:clamp(100px,12vw,200px);margin-right:calc(var(--g-pad)*-1)}.n2 .fd img{width:100%;height:clamp(420px,46vw,760px);object-fit:cover}
-.n2 .fd .rahmen{display:block;overflow:hidden;margin-bottom:34px}.n2 .fd img{margin:0}
 .n2.f{padding:0 0 var(--g-gap)}
 .n2.f{padding-top:clamp(40px,6vw,100px)}.n2 .wahl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;padding:0 var(--g-pad);gap:40px}
 .n2 .wahl h2{font:500 var(--g-caps)/1.4 var(--g-sans);letter-spacing:var(--g-caps-space);text-transform:uppercase;color:#0B8073;margin-bottom:30px}
@@ -287,26 +282,10 @@ body:is([data-neu="1"],[data-neu="2"],[data-neu="3"]) :is(#kollektionen,.g-palet
 .n2 .klein{display:grid!important;grid-template-columns:repeat(8,1fr);margin:30px var(--g-pad) 0!important;border-top:1px solid #04232B22}
 .n2 .klein button{width:100%;height:clamp(84px,9vw,130px);display:grid;place-items:center;position:relative}.n2 .klein img{width:calc(var(--w)*.52%);max-width:92px;height:auto;opacity:.55;transition:opacity .4s}
 .n2 .klein button:is(:hover,[aria-pressed=true]) img{opacity:1}.n2 .klein button:before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:#04232B;transform:scaleX(0);transition:transform .6s var(--g-ease)}.n2 .klein [aria-pressed=true]:before{transform:none}
-/* 3 Buehne: ein Stueck fuellt den Bildschirm, die Namen wechseln es */
-.n3.k{padding:clamp(70px,8vw,130px) 0 0;margin-top:clamp(40px,6vw,100px)}
-.n3 .rahmen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;align-items:center;padding:0 var(--g-pad);min-height:min(88vh,860px)}
-.n3 .rahmen h2{font:500 var(--g-caps)/1.4 var(--g-sans);letter-spacing:var(--g-caps-space);text-transform:uppercase;color:#0B8073;margin-bottom:34px}
-.n3 .namen button{font:500 clamp(40px,5.2vw,86px)/1.16 var(--g-serif);font-variation-settings:"opsz" 18;letter-spacing:-.015em;color:#04232B;opacity:.34;transition:opacity .5s}.n3 .namen button:is(:hover,[aria-pressed=true]){opacity:1}
-.n3 .texte{display:grid;margin-top:34px}.n3 .texte>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;max-width:38ch}.n3 .texte>.an{opacity:1;visibility:visible}.n3 .texte .g-lk{margin-top:24px}
-.n3 .buehne{position:relative;height:clamp(380px,48vw,700px)}.n3 .buehne:before{content:"";position:absolute;inset:-6% -14% -6% -4%;background:radial-gradient(closest-side,#DCEFED,#EFF5F1 55%,#FBF8F300)}
-.n3 .buehne img{position:absolute;inset:0;margin:auto;height:calc(var(--s)*100%);width:auto;max-width:100%;object-fit:contain;opacity:0;transform:translateY(14px);transition:opacity .9s var(--g-ease),transform 1.2s var(--g-ease)}.n3 .buehne img.an{opacity:1;transform:none}
-.n3.f{background:radial-gradient(90% 70% at 70% 0,#0C4650,#04232B 75%);color:#fff;padding:clamp(80px,9vw,150px) 0}.n3.f p{color:#D3DEDF}.n3.f .g-lk{color:#8FE0D2}
-.n3 .steine{display:grid!important;grid-template-columns:repeat(4,1fr);margin-top:clamp(30px,4vw,70px)!important;padding:0 var(--g-pad)!important;row-gap:clamp(40px,5vw,80px)}
-.n3 .steine li{text-align:center}.n3 .steine .bild{display:grid;place-items:center;height:clamp(170px,19vw,300px);background:radial-gradient(closest-side,#2A9D9F66,#2A9D9F22 50%,transparent)}
-.n3 .steine img{width:min(calc(var(--w)*.62%),230px);height:auto;filter:brightness(1.12)}.n3 .steine b{font-size:24px;margin-top:4px}.n3 .steine .dat{color:#A9C0C2}
-#neu{display:none}body.mitneu #neu{position:fixed;z-index:98;left:50%;transform:translateX(-50%);bottom:14px;display:flex;align-items:center;height:42px;border-radius:21px;background:#fff;color:#04232B;box-shadow:0 2px 18px #04232b2e;font:500 14px var(--g-sans)}#neu button{all:unset;width:42px;height:42px;text-align:center;font-size:20px;cursor:pointer}#neu span{min-width:128px;text-align:center}
-@media(max-width:820px){.n .kopf{grid-template-columns:1fr}.n p{font-size:16px}
-.n1 .reihe{grid-template-columns:repeat(4,74vw);--b:96vw;--hor:24vw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:none}.n1 .reihe li{scroll-snap-align:center;background:linear-gradient(#FBF8F300,#F5EFE4 100%) 0 0/100% calc(var(--b) - var(--hor)) no-repeat,linear-gradient(#ECE4D6,#FBF8F300) 0 calc(var(--b) - var(--hor))/100% calc(var(--hor)*1.5) no-repeat}
-.n1 .st h3{font-size:32px}.n1 .steine{grid-template-columns:repeat(2,1fr);row-gap:44px}.n1 .steine .bild{height:36vw}.n1 .steine img{width:calc(var(--w)*.8%)}
-.n2 .feld{display:block}.n2 .feld li{padding-top:0;margin-top:76px}.n2 .feld li:first-child{margin-top:20px}.n2 .st img{margin-bottom:26px}.n2 .fa img{height:auto;width:92%}.n2 .fb img{height:72vw;margin-left:auto}.n2 .fc img{height:88vw}.n2 .fd{margin-right:0}.n2 .fd .rahmen{margin:0 calc(var(--g-pad)*-1) 26px}.n2 .fd img{height:104vw}
-body[data-neu="1"] .n.n2.f{display:flex!important;flex-direction:column}.n2 .wahl{display:contents}.n2 .wahl>div:last-child{order:3;padding:34px var(--g-pad) 0}.n2 .klein{order:2}.n2 .wahl h2{margin-bottom:8px}.n2 .buehne{height:80vw}.n2 .buehne img{width:calc(var(--w)*.72%)}.n2 .gross{font-size:42px;min-height:0}.n2 .wahl .dat{font-size:16px;margin:12px 0 20px}
-.n2 .klein{grid-template-columns:repeat(4,1fr);border:0;margin-top:6px!important}.n2 .klein button{height:19vw}.n2 .klein img{width:calc(var(--w)*.62%)}.n2 .klein button:before{top:auto;bottom:0}
-.n3 .rahmen{display:flex;flex-direction:column-reverse;align-items:stretch;min-height:0;gap:26px}.n3 .buehne{height:92vw}.n3 .rahmen h2{margin-bottom:16px}.n3 .namen button{font-size:42px}
-.n3 .steine{grid-template-columns:repeat(2,1fr);padding:0 8px!important}.n3 .steine .bild{height:44vw}.n3 .steine b{font-size:20px}}
+@media(max-width:820px){.n1 .tresen{--b:100vw;--hor:25vw}.n1 .reihe{grid-template-columns:repeat(4,64vw);padding:0 18vw;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;width:auto}.n1 .reihe::-webkit-scrollbar{display:none}.n1 .reihe li{scroll-snap-align:center}
+.n1 .licht{left:18%;width:64%;transform:none}.n1 .bild img{transition-duration:.8s}.n1 h3{font-size:32px;transition:opacity .5s}.n1 li:not(.an) h3{opacity:0}
+.n p{font-size:16px}
+.n2 .wahl{display:contents}.n2 .wahl>div:last-child{order:3;padding:34px var(--g-pad) 0}.n2 .klein{order:2}.n2 .wahl h2{margin-bottom:8px}.n2 .buehne{height:80vw}.n2 .buehne img{width:calc(var(--w)*.72%)}.n2 .gross{font-size:42px;min-height:0}.n2 .wahl .dat{font-size:16px;margin:12px 0 20px}
+.n2 .klein{grid-template-columns:repeat(4,1fr);border:0;margin-top:6px!important}.n2 .klein button{height:19vw}.n2 .klein img{width:calc(var(--w)*.62%)}.n2 .klein button:before{top:auto;bottom:0}}
 @media(prefers-reduced-motion:reduce){.n *{transition:none!important}}
 .n .buehne{touch-action:pan-y}
