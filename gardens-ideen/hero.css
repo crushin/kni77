@@ -218,7 +218,9 @@ body[data-zwei=wasser] .g-itx :is(.g-soft,.g-sub,dd){color:#E6F4F3}body[data-zwe
 .g .g-rv--photo img,.g .g-gopen img{transform:none}
 body.guss{--tinte:#04232B;--g-ink:#04232B;--g-muted:#2C3D41;--g-soft:#56656A}
 .guss main :is(.g-house,.g-contact) h2 i{color:inherit}
-.g.guss .g-intro .g-big i{color:#176F78}
+/* Zweite Seite: Türkis nur als Hauch von oben, wo das Wasser aufhört. Überschrift einfarbig, Akzent nur in der kleinen Zeile */
+.g.guss .g-intro .g-big i{color:inherit}.guss .g-itx .g-cap{color:#0B8073}
+body.guss[data-zwei=licht] .g-itx{background:radial-gradient(95% 44% at 78% 0,#D3ECEA,#E6F3F0 38%,#F4F6F1 68%,#FBF8F300),#FBF8F3}
 .guss .g-form .g-btn{background:#04232B!important}
 .guss .g-cl .g-lk{border-bottom-color:currentColor}
 /* Links in Mint */
@@ -231,5 +233,5 @@ body.guss{--tinte:#04232B;--g-ink:#04232B;--g-muted:#2C3D41;--g-soft:#56656A}
 body.zwei #zwei{left:50%;transform:translateX(-50%)}
 @media(max-width:820px){.guss #kollektionen{padding-top:56px}.guss #lookbook{padding-top:var(--g-gap)}
 .guss .g-palette{background:radial-gradient(60% 38% at 100% 42%,#CDEAE8,#E3F2EF 42%,#FBF8F300),linear-gradient(#FBF8F3,#F6F0E5 50%,#FBF8F3)}
-body.guss[data-zwei=licht] .g-itx{background:radial-gradient(75% 60% at 100% 0,#BFE6E4,#DDF1EF 45%,#FBF8F300),#FBF8F3}
+body.guss[data-zwei=licht] .g-itx{background:radial-gradient(110% 32% at 70% 0,#D9EEEC,#EAF4F1 42%,#FBF8F300),#FBF8F3}
 .guss .g-contact>div:not(.g-form){padding-top:52vw;background-size:auto,auto,auto 115%}}
