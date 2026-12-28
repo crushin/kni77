@@ -26,5 +26,25 @@
       "destination": "https://manufaktur-two.vercel.app/?site=gardens",
       "permanent": false
     }
+  ],
+  "headers": [
+    {
+      "source": "/gardens-ideen/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/gardens-ideen",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }
