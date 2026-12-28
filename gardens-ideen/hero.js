@@ -55,9 +55,9 @@ function faden(){
   schleife((d,an)=>{const s=Math.min(d,32)/1000;if(an)z+=s;
     for(const q of f){if(q.aus)continue;
       if(an){q.g=Math.max(-.02,Math.min(.02,q.g+(-1.6*q.u-1.1*q.g)*s));q.u+=q.g*s}
-      const w=ruhig?0:.012*Math.sin(z*.62+q.p)+.005*Math.sin(z*.37+q.p*2.3)+q.u,ex=q.x-Math.sin(w)*q.L,ey=Math.cos(w)*q.L;
+      const k=Math.sqrt(Math.min(2.2,.26*H/q.L)),w=ruhig?0:k*(.034*Math.sin(z*.95*k+q.p)+.012*Math.sin(z*.43+q.p*2.3))+q.u,ex=q.x-Math.sin(w)*q.L,ey=Math.cos(w)*q.L;
       q.a.setAttribute('d',`M${q.x-q.v},-8L${ex.toFixed(2)},${ey.toFixed(2)}`);q.b.setAttribute('d',`M${q.x+q.v},-8L${ex.toFixed(2)},${ey.toFixed(2)}`);
-      q.e.style.transform=`translate(${ex.toFixed(2)}px,${(ey-2).toFixed(2)}px) translateX(-50%) perspective(900px) rotateZ(${w.toFixed(5)}rad) rotateY(${ruhig?0:(Math.sin(z*.45+q.p*1.9)*9).toFixed(2)}deg)`}});
+      q.e.style.transform=`translate(${ex.toFixed(2)}px,${(ey-2).toFixed(2)}px) translateX(-50%) perspective(900px) rotateZ(${w.toFixed(5)}rad) rotateY(${ruhig?0:(Math.sin(z*.55+q.p*1.9)*15).toFixed(2)}deg)`}});
   const e0=ende;ende=()=>{e0();hero.onpointermove=null;removeEventListener('resize',mass)};
 }
 /** Wasserfläche per WebGL mit gespiegeltem Schmuck. Ohne WebGL bleibt der CSS-Verlauf stehen. */
