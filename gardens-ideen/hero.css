@@ -191,7 +191,7 @@ body:not(.mit-effekt) #menueart .ef,body.mit-effekt #menueart .mn{display:none}
 @media(max-width:319px){.vf .punkte button{width:38px}#marke{min-width:70px;font-size:12px}#marke small{display:none}}
 body:has(.g-nav[data-nav]) #wahl,body:has(.g-menu[open]) #wahl{opacity:0;visibility:hidden}
 
-@media(hover:none) and (pointer:coarse){:root{--ueber:calc(100lvh - 100svh + 40px)}}
+@media(hover:none) and (pointer:coarse){:root{--ueber:calc(112lvh - 100svh)}}
 .g .g-hero.m::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--ueber)}.g .g-hero.m:has(.vg)::after{background:#B4E0E0}.g .g-hero.m:has(.vw)::after{display:none}
 .vc,.v14,.g #stage{overflow:visible!important}#stage .v11{overflow:visible;background:none}#stage .v11::before{content:"";position:absolute;inset:0 0 calc(var(--ueber)*-1);z-index:-1;background:radial-gradient(45% 40% at 12% 90%,#D5EEEC,#FBF8F300),radial-gradient(45% 45% at 92% 12%,#D5EEEC,#FBF8F300)}#stage .v11{isolation:isolate}.vw canvas{bottom:calc(var(--ueber)*-1);height:calc(38% + var(--ueber))}
 @media(max-width:820px){.vw canvas{height:calc(45% + var(--ueber))}}
