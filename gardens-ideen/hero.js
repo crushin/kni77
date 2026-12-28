@@ -164,8 +164,3 @@ addEventListener('keydown',e=>{if(e.key==='Escape')menue.open=false});
 
 const farbe=[...document.querySelectorAll('#schrift button')],setzeFarbe=a=>{document.body.dataset.schrift=a;farbe.forEach(b=>b.setAttribute('aria-pressed',b.value===a))};farbe.forEach(b=>b.onclick=()=>setzeFarbe(b.value));setzeFarbe('petrol');
 
-// Aus einem Guss: Vorschlaege fuer die Abschnitte unter der Titelseite. Umschalter nur mit ?guss (oder dem alten ?zwei) in der Adresse
-{const F=[['','Bisher'],['klassisch','Klassisch']],k=document.getElementById('zwei'),b=document.body,q=new URLSearchParams(location.search);b.dataset.zwei='licht';
-let n=0;const setze=m=>{const s=[...document.querySelectorAll('main>section,footer')].find(e=>e.getBoundingClientRect().bottom>innerHeight*.4),v=s.getBoundingClientRect(),t=Math.max(0,-v.top/v.height);
-n=(m+F.length)%F.length;b.dataset.guss=F[n][0];b.classList.toggle('guss',n>0);k.querySelector('span').textContent='Inhalt: '+F[n][1];if(v.top<innerHeight*.4){const w=s.getBoundingClientRect();scrollBy({top:w.top+(v.top<0?t*w.height:-v.top),behavior:'instant'})}};
-if(q.has('guss')||q.has('zwei')){b.classList.add('zwei');setze(Math.max(1,F.findIndex(f=>f[0]&&f[0]===q.get('guss'))));const [l,r]=k.querySelectorAll('button');l.onclick=()=>setze(n-1);r.onclick=()=>setze(n+1)}}
