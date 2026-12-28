@@ -164,8 +164,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape')menue.open=false});
 
 const farbe=[...document.querySelectorAll('#schrift button')],setzeFarbe=a=>{document.body.dataset.schrift=a;farbe.forEach(b=>b.setAttribute('aria-pressed',b.value===a))};farbe.forEach(b=>b.onclick=()=>setzeFarbe(b.value));setzeFarbe('petrol');
 
-// Kollektionen und Farbkarte neu: sichtbar nur mit ?neu in der Adresse
-{if(new URLSearchParams(location.search).has('neu'))document.body.classList.add('neu');
+// Kollektionen und Farbkarte neu
+{
 // Auslage: Licht und Groesse folgen dem gewaehlten Stueck. Maus: kurz verweilen, Handy: das Stueck in der Mitte
 const reihe=document.querySelector('.n1 .reihe'),li=[...reihe.children],licht=document.querySelector('.n1 .licht'),schmal=matchMedia('(max-width:820px)');let wahl=0,uhr;
 const nimm=i=>{if(i===wahl)return;wahl=i;li.forEach((e,x)=>e.classList.toggle('an',x===i));licht.style.setProperty('--i',i)};
