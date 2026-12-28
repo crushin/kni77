@@ -289,3 +289,9 @@ body .n.n{display:none!important}
 .n2 .klein{grid-template-columns:repeat(4,1fr);border:0;margin-top:6px!important}.n2 .klein button{height:19vw}.n2 .klein img{width:calc(var(--w)*.62%)}.n2 .klein button:before{top:auto;bottom:0}}
 @media(prefers-reduced-motion:reduce){.n *{transition:none!important}}
 .n .buehne{touch-action:pan-y}
+
+/* Kollektionen passen ganz auf den Bildschirm, auch am MacBook 14 Zoll: Überschrift bis „Entdecken“ (Daniel, 28.12.) */
+@media(min-width:821px){.n.n1.k{padding-top:clamp(92px,12svh,124px);padding-bottom:clamp(20px,3svh,48px)}
+.n1 h2{font-size:clamp(38px,min(4vw,7svh),68px)}
+.n1 .tresen{--b:clamp(250px,min(31vw,100svh - 440px),560px);--hor:calc(var(--b)*.23);margin-top:0}
+.n1 h3{font-size:clamp(24px,min(2.1vw,4svh),36px)}.n1 .txt{padding-top:10px}.n1 .mehr p{margin:10px 0 16px}}
