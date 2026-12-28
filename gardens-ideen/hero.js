@@ -164,3 +164,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape')menue.open=false});
 
 const farbe=[...document.querySelectorAll('#schrift button')],setzeFarbe=a=>{document.body.dataset.schrift=a;farbe.forEach(b=>b.setAttribute('aria-pressed',b.value===a))};farbe.forEach(b=>b.onclick=()=>setzeFarbe(b.value));setzeFarbe('petrol');
 
+// Kollektionen und Farbkarte: drei Entwuerfe, Umschalter nur mit ?neu in der Adresse
+{const F=['Bisher','Bühne','Tageslicht','Auslage'],b=document.body,k=document.getElementById('neu'),q=new URLSearchParams(location.search);let n=0;
+const da=()=>[...document.querySelectorAll('main>section')].filter(e=>e.offsetHeight&&e.matches('.k,#kollektionen,.f,.g-palette'));
+const setze=m=>{const vor=da(),t=vor.findLast(e=>e.getBoundingClientRect().top<innerHeight*.5),i=vor.indexOf(t);n=(m+F.length)%F.length;b.dataset.neu=n;k.querySelector('span').textContent=n+'  '+F[n];if(i>=0&&t.getBoundingClientRect)da()[i].scrollIntoView({behavior:'instant'})};
+if(q.has('neu')){b.classList.add('mitneu');setze(Math.min(3,Math.max(0,+(q.get('neu')||1)||0)));const [l,r]=k.querySelectorAll('button');l.onclick=()=>setze(n-1);r.onclick=()=>setze(n+1)}
+const waehle=(liste,i,...mit)=>{liste.forEach((e,x)=>e.setAttribute('aria-pressed',x===i));mit.forEach(g=>[...g].forEach((e,x)=>e.classList.toggle('an',x===i)))};
+const st=[...document.querySelectorAll('.n2 .klein button')],b2=document.querySelector('.n2 .buehne');
+st.forEach((e,i)=>e.onclick=()=>{waehle(st,i,b2.children);b2.style.setProperty('--f',e.dataset.f);document.querySelector('.n2 .gross').textContent=e.dataset.n;document.querySelector('.n2 .wahl .dat').innerHTML=e.dataset.d});
+const na=[...document.querySelectorAll('.n3 .namen button')],b3=document.querySelector('.n3 .buehne'),tx=document.querySelector('.n3 .texte'),nimm=i=>waehle(na,i,b3.children,tx.children);
+na.forEach((e,i)=>{e.onclick=()=>nimm(i);e.onpointerenter=v=>v.pointerType==='mouse'&&nimm(i)});
+// Wischen blaettert weiter
+[[b2,st],[b3,na]].forEach(([e,l])=>{let x=0,y=0;e.addEventListener('touchstart',t=>{x=t.touches[0].clientX;y=t.touches[0].clientY},{passive:true});e.addEventListener('touchend',t=>{const c=t.changedTouches[0],d=c.clientX-x;if(Math.abs(d)>36&&Math.abs(d)>Math.abs(c.clientY-y))l[(l.findIndex(k=>k.getAttribute('aria-pressed')==='true')+(d<0?1:l.length-1))%l.length].click()},{passive:true})})}
