@@ -214,55 +214,22 @@ body[data-zwei=wasser] .g-itx :is(.g-soft,.g-sub,dd){color:#E6F4F3}body[data-zwe
 .rund i:nth-child(1){left:88%;top:6%;width:62%;background:radial-gradient(circle at 40% 65%,#D9F0EE,#B2E0E0)}.rund i:nth-child(2){left:52%;top:0;width:30%;background:radial-gradient(circle,#FDF1D2,#F8DD9C)}.rund i:nth-child(3){left:102%;top:40%;width:34%;background:radial-gradient(circle at 40% 50%,#FBDDE6,#F3B3CB)}.rund i:nth-child(4){left:4%;top:103%;width:44%;background:radial-gradient(circle at 60% 40%,#DCE8FB,#AFC9F2)}
 #zwei{display:none}body.zwei #zwei{position:fixed;z-index:98;left:8px;bottom:14px;display:flex;align-items:center;height:40px;border-radius:20px;background:#fff;color:#134C53;box-shadow:0 2px 12px #134c5326;font:500 13px/1 var(--g-sans)}#zwei button{all:unset;width:40px;height:40px;text-align:center;font-size:20px;cursor:pointer}#zwei span{min-width:118px;text-align:center}
 .v14{touch-action:pan-y;user-select:none;-webkit-user-select:none}
-/* Aus einem Guss, zweite Runde: Aufbau und Steinfarben bleiben, drei Ideen für die Farbflächen */
+/* Klassisch: das bisherige Design, Schrift in Petrol-Schwarz, Türkis nur als leiser Akzent */
 .g .g-rv--photo img,.g .g-gopen img{transform:none}
-body.guss{--tinte:#05343D;--g-ink:#05343D;--g-muted:#234B53;--g-soft:#42636A;--g-line:#E3DFD3}
-.guss main h2 i{color:#176F78}.g.guss .g-intro .g-big i{color:#176F78}
-.guss .g-form .g-btn{background:#05343D!important}
+body.guss{--tinte:#04232B;--g-ink:#04232B;--g-muted:#2C3D41;--g-soft:#56656A}
+.guss main :is(.g-house,.g-contact) h2 i{color:inherit}
+.g.guss .g-intro .g-big i{color:#176F78}
+.guss .g-form .g-btn{background:#04232B!important}
 .guss .g-cl .g-lk{border-bottom-color:currentColor}
-/* Weiche Übergänge: der Türkisschimmer aus „Sophisticated visions“ kommt leise wieder, Beige läuft aus */
-.guss .g-palette{margin-bottom:0;background:radial-gradient(46% 62% at 100% 0,#CDEAE8,#E3F2EF 42%,#FBF8F300),linear-gradient(#FBF8F3,#F6F0E5 50%)}
-body.guss .g-house{background:#05343D;isolation:isolate}
-.guss .g-house img{filter:none;mix-blend-mode:lighten}
-body.guss .g-hero~main>.g-house .g-t{align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(70% 60% at 100% 100%,#CDEAE8,#E3F2EF 42%,#FBF8F300),linear-gradient(#FBF8F3,#F6F0E5)}
+/* Links in Mint */
+.guss :is(.g-pl,.g-house) .g-lk{color:#0B8073;border-bottom-color:#5FCDBB}
+/* Farbkarte: leiser Türkisverlauf rechts oben */
+.guss .g-palette{margin-bottom:0;background:radial-gradient(46% 42% at 100% 44%,#CDEAE8,#E3F2EF 42%,#FBF8F300),linear-gradient(#FBF8F3,#F6F0E5 50%)}
+/* Kontakt: Wasser */
 .guss .g-contact{background:#0A4750}
 .guss .g-contact>div:not(.g-form){background:linear-gradient(#0A475000 30%,#0A4750d9 75%),linear-gradient(#FBF8F3,#FBF8F300 12%),url(img/meer.jpg) 40% 0/auto 105%;justify-content:flex-end}
-.guss .g-contact h2 i{color:#BFE9E8!important}
-.guss .g-contact>.g-form{background:radial-gradient(70% 60% at 100% 0,#CDEAE8,#E3F2EF 42%,#FBF8F300),#FBF8F3}
-.guss .g-footer{background:linear-gradient(#FBF8F3,#F3ECDF)}
 body.zwei #zwei{left:50%;transform:translateX(-50%)}
-.guss .g-ct2,.guss .g-sw{overflow:hidden}
-
-/* 1 Farbverlauf: Die Farbe läuft unter das Schmuckstück aus, auf der Farbkarte berühren sich die Farben weich */
-:is([data-guss=verlauf],[data-guss=schliff],[data-guss=seide]) .g-cl{isolation:isolate;position:relative;overflow:hidden;background:#FBF8F3}
-:is([data-guss=verlauf],[data-guss=schliff],[data-guss=seide]) .g-cl .g-ci{background:none;isolation:auto}
-[data-guss=verlauf] .g-cl{background:radial-gradient(118% 230% at -4% 50%,var(--c2) 4%,var(--c1) 36%,color-mix(in oklab,var(--c1) 92%,#FBF8F3) 43%,color-mix(in oklab,var(--c1) 66%,#FBF8F3) 50%,color-mix(in oklab,var(--c1) 32%,#FBF8F3) 58%,color-mix(in oklab,var(--c1) 11%,#FBF8F3) 68%,#FBF8F3 80%)}
-[data-guss=verlauf] .g-ct2{background:none!important}
-[data-guss=verlauf] .g-ct2::before{display:none}
-[data-guss=verlauf] .g-sw{background:radial-gradient(80% 46% at 50% 45%,#ffffff30,#fff0),linear-gradient(#0000 50%,#00000040),linear-gradient(90deg in oklab,var(--l),var(--c1) 20% 80%,var(--r))!important}
-@media(max-width:820px){[data-guss=verlauf] .g-swatches{gap:0;margin-left:-20px;margin-right:-20px}[data-guss=verlauf] .g-sw{padding:12px 8px}}
-
-/* 2 Schliff: Der Schliff eines Steins, halb in Farbe, halb als feine Zeichnung unter dem Schmuck. Das Licht wandert darüber */
-[data-guss=schliff] :is(.g-ct2,.g-sw)::before{opacity:1;mix-blend-mode:normal;inset:auto;aspect-ratio:1;background:var(--s) 50%/100% 100% no-repeat;-webkit-mask:radial-gradient(60% 60% at var(--lx,34%) var(--ly,30%),#000,#0009 60%,#0004);mask:radial-gradient(60% 60% at var(--lx,34%) var(--ly,30%),#000,#0009 60%,#0004)}
-[data-guss=schliff] .g-ct2::before{width:186%;left:7%;top:50%;transform:translateY(-50%)}
-[data-guss=schliff] .g-cl::before{content:"";position:absolute;z-index:-1;aspect-ratio:1;width:93%;left:3.5%;top:50%;transform:translateY(-50%);background:var(--z) 50%/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,#0000 50%,#000b 50%,#0002 88%);mask:linear-gradient(90deg,#0000 50%,#000b 50%,#0002 88%)}
-[data-guss=schliff] .g-colls li:nth-child(1){--s:url(img/schliff-rund.svg);--z:url(img/linie-rund.svg)}[data-guss=schliff] .g-colls li:nth-child(2){--s:url(img/schliff-kissen.svg);--z:url(img/linie-kissen.svg)}[data-guss=schliff] .g-colls li:nth-child(3){--s:url(img/schliff-princess.svg);--z:url(img/linie-princess.svg)}[data-guss=schliff] .g-colls li:nth-child(4){--s:url(img/schliff-smaragd.svg);--z:url(img/linie-smaragd.svg)}
-[data-guss=schliff] .g-swatches li{--s:url(img/schliff-kissen.svg)}[data-guss=schliff] .g-swatches li:nth-child(2){--s:url(img/schliff-oval.svg)}[data-guss=schliff] .g-swatches li:nth-child(5){--s:url(img/schliff-rund.svg)}[data-guss=schliff] .g-swatches li:is(:nth-child(6),:nth-child(7)){--s:url(img/schliff-smaragd.svg)}
-[data-guss=schliff] .g-sw::before{left:50%;top:46%;height:92%;transform:translate(-50%,-50%)}
-
-/* 3 Seide: Die Farben liegen wie ein Seidentuch unter dem Schmuck, die Kante fällt weich */
-[data-guss=seide] .g-ct2{background:none!important;overflow:visible}
-[data-guss=seide] .g-ct2::before{opacity:1;mix-blend-mode:normal;inset:0 -26% 0 0;background:url(img/seide.jpg) var(--px,0) var(--py,0)/330% auto,linear-gradient(120deg,var(--c1) 30%,var(--c2));background-blend-mode:soft-light;-webkit-mask:var(--k) 0 0/100% 100%;mask:var(--k) 0 0/100% 100%}
-[data-guss=seide] .g-colls li{--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H93C80 22 74 40 82 62 87 77 86 88 80 100H0Z'/%3E%3C/svg%3E")}
-[data-guss=seide] .g-colls li:nth-child(even){--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H79C86 18 88 34 82 52 76 70 82 88 95 100H0Z'/%3E%3C/svg%3E")}
-[data-guss=seide] .g-colls li:nth-child(1){--px:12%;--py:20%}[data-guss=seide] .g-colls li:nth-child(2){--px:42%;--py:70%}[data-guss=seide] .g-colls li:nth-child(3){--px:66%;--py:10%}[data-guss=seide] .g-colls li:nth-child(4){--px:94%;--py:80%}
-[data-guss=seide] .g-sw::before{opacity:.72;mix-blend-mode:soft-light;background:url(img/seide.jpg) calc(var(--n)*100%/7) 50%/800% auto}
-[data-guss=verlauf] .g-sw{background:radial-gradient(80% 46% at 50% 45%,#ffffff30,#fff0),linear-gradient(#0000 50%,#00000040),linear-gradient(90deg in oklab,var(--l),var(--c1) 15% 85%,var(--r))!important}
-[data-guss=schliff] .g-cl::before{-webkit-mask:linear-gradient(90deg,#0000 50%,#000 50%,#0005 90%);mask:linear-gradient(90deg,#0000 50%,#000 50%,#0005 90%)}
-[data-guss=seide] .g-colls li.g-rv{--k:linear-gradient(56deg,#000 0 52%,#000c 59%,#0005 69%,#0001 78%,#0000 86%)}
-[data-guss=seide] .g-ct2::before{right:-46%}
-[data-guss=seide] .g-ct2::before{-webkit-mask:var(--k),linear-gradient(90deg,#000 58%,#0007 78%,#0000 97%);-webkit-mask-composite:source-in;mask:var(--k) intersect,linear-gradient(90deg,#000 58%,#0007 78%,#0000 97%)}
-.guss .g-palette{background:radial-gradient(46% 42% at 100% 44%,#CDEAE8,#E3F2EF 42%,#FBF8F300),linear-gradient(#FBF8F3,#F6F0E5 50%)}
-@media(max-width:820px){.guss #kollektionen{padding-top:56px}.guss #lookbook{padding-top:var(--g-gap)}.guss .g-palette{background:radial-gradient(60% 38% at 100% 42%,#CDEAE8,#E3F2EF 42%,#FBF8F300),linear-gradient(#FBF8F3,#F6F0E5 50%,#FBF8F3)}
+@media(max-width:820px){.guss #kollektionen{padding-top:56px}.guss #lookbook{padding-top:var(--g-gap)}
+.guss .g-palette{background:radial-gradient(60% 38% at 100% 42%,#CDEAE8,#E3F2EF 42%,#FBF8F300),linear-gradient(#FBF8F3,#F6F0E5 50%,#FBF8F3)}
 body.guss[data-zwei=licht] .g-itx{background:radial-gradient(75% 60% at 100% 0,#BFE6E4,#DDF1EF 45%,#FBF8F300),#FBF8F3}
-[data-guss=verlauf] .g-sw:nth-child(4){--r:var(--c1)!important}[data-guss=verlauf] .g-sw:nth-child(5){--l:var(--c1)!important}}
+.guss .g-contact>div:not(.g-form){padding-top:52vw;background-size:auto,auto,auto 115%}}
