@@ -214,114 +214,55 @@ body[data-zwei=wasser] .g-itx :is(.g-soft,.g-sub,dd){color:#E6F4F3}body[data-zwe
 .rund i:nth-child(1){left:88%;top:6%;width:62%;background:radial-gradient(circle at 40% 65%,#D9F0EE,#B2E0E0)}.rund i:nth-child(2){left:52%;top:0;width:30%;background:radial-gradient(circle,#FDF1D2,#F8DD9C)}.rund i:nth-child(3){left:102%;top:40%;width:34%;background:radial-gradient(circle at 40% 50%,#FBDDE6,#F3B3CB)}.rund i:nth-child(4){left:4%;top:103%;width:44%;background:radial-gradient(circle at 60% 40%,#DCE8FB,#AFC9F2)}
 #zwei{display:none}body.zwei #zwei{position:fixed;z-index:98;left:8px;bottom:14px;display:flex;align-items:center;height:40px;border-radius:20px;background:#fff;color:#134C53;box-shadow:0 2px 12px #134c5326;font:500 13px/1 var(--g-sans)}#zwei button{all:unset;width:40px;height:40px;text-align:center;font-size:20px;cursor:pointer}#zwei span{min-width:118px;text-align:center}
 .v14{touch-action:pan-y;user-select:none;-webkit-user-select:none}
-/* Aus einem Guss: drei Vorschläge für die Abschnitte unter der Titelseite */
+/* Aus einem Guss, zweite Runde: Aufbau und Steinfarben bleiben, drei Ideen für die Farbflächen */
 .g .g-rv--photo img,.g .g-gopen img{transform:none}
-body.guss{--g-ink:#134C53;--g-muted:#2F5A60;--g-soft:#476A70;--g-line:#CFE3E1}
-.guss main i:not(.rund i),.guss main em{color:#1F7D85}
-.guss .g-form .g-btn{background:#134C53!important}
-.guss .g-form :is(input,textarea){border-color:#BCD6D5}
-.guss .g-contact i.i,.guss .g-contact h2 i{color:#BFE9E8!important}
-.guss .g-palette{margin-bottom:0}
-.guss .g-ct2,.guss .g-sw{isolation:auto}
+body.guss{--tinte:#05343D;--g-ink:#05343D;--g-muted:#234B53;--g-soft:#42636A;--g-line:#E3DFD3}
+.guss main h2 i{color:#176F78}.g.guss .g-intro .g-big i{color:#176F78}
+.guss .g-form .g-btn{background:#05343D!important}
 .guss .g-cl .g-lk{border-bottom-color:currentColor}
-.guss .g-fbar{border-color:#134C5326}
-.guss .g-house img{filter:none}
-
-/* 1 Klar: Flächen nur in Türkis und Sand, die Farbe kommt vom Schmuck */
-[data-guss=klar] .g-cl{isolation:isolate;overflow:hidden;background:radial-gradient(75% 90% at 78% 45%,#fff,#ffffff00 75%),linear-gradient(120deg,#CDEAE8,#E3F3F1)}
-[data-guss=klar] .g-colls li:is(:nth-child(2),:nth-child(3)) .g-cl{background:radial-gradient(75% 90% at 78% 45%,#fff,#ffffff00 75%),linear-gradient(120deg,#F1E6D3,#F8F1E5)}
-[data-guss=klar] .g-ct2{background:none!important;color:#134C53}[data-guss=klar] .g-ct2::before{display:none}
-[data-guss=klar] .g-ct2 p{color:#2F5A60}[data-guss=klar] .g-cl .g-lk{border-color:#2A9D9F}
-.guss:is([data-guss=klar],[data-guss=tiefe]) .g-ci,[data-guss=horizont] .g-cl .g-ci{background:none;isolation:auto}
-[data-guss=klar] .g-palette{background:radial-gradient(60% 55% at 85% 0,#FBF8F3,#FBF8F300),linear-gradient(#FBF8F3,#D5EDEB 55%,#B4DFDE)}
-[data-guss=klar] .g-sw{background:none!important;color:#134C53}[data-guss=klar] .g-sw::before{display:none}
-[data-guss=klar] .g-gem-light{opacity:.75}[data-guss=klar] .g-gem-stone{filter:drop-shadow(0 10px 12px #134c5340)}
-[data-guss=klar] .g-house{background:linear-gradient(90deg,#8FD0D3 50%,#0000 50%),radial-gradient(60% 70% at 100% 100%,#DDF1EF,#FBF8F300),#FBF8F3}
-[data-guss=klar] .g-house img{opacity:.88}
-[data-guss=klar] .g-contact{background:radial-gradient(90% 110% at 0 0,#2A9D9F,#1F7D85 55%,#1A6C75)}
-[data-guss=klar] .g-contact>.g-form{background:#DDF1EF}
-[data-guss=klar] .g-footer{background:#FBF8F3}
-
-/* 2 Horizont: Das Motiv der Titelseite kehrt wieder, jede Farbe steigt als Wasser aus dem hellen Grund */
-[data-guss=horizont] .g-colls{grid-template-columns:repeat(4,1fr);gap:0;margin:0!important;grid-auto-rows:auto}
-[data-guss=horizont] .g-colls li{position:relative;isolation:isolate}
-[data-guss=horizont] .g-cl{display:flex;flex-direction:column-reverse;height:max(66svh,500px);min-height:0!important}
-[data-guss=horizont] .g-cl .g-ci{flex:none;height:46%;--g-hoch:1}
-[data-guss=horizont] .g-cl .g-fit{inset:auto 0 -4% 0;margin:0 auto}
-[data-guss=horizont] .g-ct2{flex:1;background:none!important;justify-content:flex-end;padding-bottom:clamp(28px,5svh,56px)}
-[data-guss=horizont] .g-ct2::before{display:none}
-[data-guss=horizont] .g-colls li::before{content:"";position:absolute;inset:44% 0 0;z-index:-2;background:#237A82 url(img/meer.jpg) var(--px) 0/400% 125%}
-[data-guss=horizont] .g-colls li::after{content:"";position:absolute;inset:44% 0 0;z-index:-1;pointer-events:none;background:linear-gradient(#0000,var(--c1) 55%,var(--c2));mix-blend-mode:var(--mb,normal);opacity:.86;-webkit-mask:linear-gradient(#0000 4%,#000 60%),linear-gradient(90deg,#0000,#000 32% 68%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000 4%,#000 60%) intersect,linear-gradient(90deg,#0000,#000 32% 68%,#0000)}
-[data-guss=horizont] .g-colls li:nth-child(1){--px:0}[data-guss=horizont] .g-colls li:nth-child(2){--px:33.333%}[data-guss=horizont] .g-colls li:nth-child(3){--px:66.667%}[data-guss=horizont] .g-colls li:nth-child(4){--px:100%}
-[data-guss=horizont] .g-palette{background:linear-gradient(#FBF8F3,#FBF8F3)}
-[data-guss=horizont] .g-sw{background:linear-gradient(#FBF8F3,color-mix(in oklab,var(--c1) 22%,#FBF8F3) 24%,var(--c1) 66%,var(--c2))!important}
-[data-guss=horizont] .g-sw>.g-cap{color:#134C53}
-[data-guss=horizont] .g-house{background:linear-gradient(90deg,#1F7D85 50%,#0000 50%),radial-gradient(75% 60% at 100% 0,#BFE6E4,#DDF1EF 45%,#FBF8F300),#FBF8F3}
-[data-guss=horizont] .g-house img{mix-blend-mode:luminosity}[data-guss=horizont] .g-house{isolation:isolate}
-[data-guss=horizont] .g-contact{background:#134C53}
-[data-guss=horizont] .g-contact>div:not(.g-form){background:linear-gradient(#134C5300 30%,#134C53d9 75%),linear-gradient(#FBF8F3,#FBF8F300 12%),url(img/meer.jpg) 40% 0/auto 105%;justify-content:flex-end}
-[data-guss=horizont] .g-contact>.g-form{background:#FBF8F3}
-[data-guss=horizont] .g-footer{background:#E4F3F1}
-
-/* 3 Tiefe: Die Seite wird nach unten Stück für Stück tiefer */
-[data-guss=tiefe] #kollektionen{background:linear-gradient(#FBF8F3,#E3F2F0)}
-[data-guss=tiefe] #kollektionen+section{background:linear-gradient(#E3F2F0,#BFE2E1)}
-[data-guss=tiefe] #kollektionen+section{--g-line:#8FC5C6}
-[data-guss=tiefe] .g-colls{grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.4vw,48px)}
-[data-guss=tiefe] .g-cl{display:flex;flex-direction:column-reverse;justify-content:flex-end;min-height:0!important;height:auto}
-[data-guss=tiefe] .g-cl .g-ci{flex:none;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 35%,#D3ECEA)}
-[data-guss=tiefe] .g-cl .g-fit{--fw:min(calc(var(--w,80)*.9cqw),calc(var(--h,80)*.9cqh*var(--q)))}
-[data-guss=tiefe] .g-ct2{background:none!important;color:#134C53;padding:22px 0 0;flex:1;justify-content:flex-start;text-align:center;align-items:center}[data-guss=tiefe] .g-ct2::before{display:none}
-[data-guss=tiefe] .g-ct2 .g-lk{align-self:center;margin-top:auto;border-color:#2A9D9F}[data-guss=tiefe] .g-ct2 p{color:#2F5A60}
-[data-guss=tiefe] .g-card .g-ci{background:radial-gradient(closest-side,#ffffffd9,#fff0)}
-[data-guss=tiefe] .g-palette{background:linear-gradient(#BFE2E1,#8CCBCD 32%,#2A9D9F 62%,#1F7D85)}
-[data-guss=tiefe] .g-sw{background:none!important}[data-guss=tiefe] .g-sw::before{display:none}
-[data-guss=tiefe] .g-gem-light{opacity:.95}
-[data-guss=tiefe] #lookbook{background:linear-gradient(#1F7D85,#19656D);color:#fff}[data-guss=tiefe] #lookbook figcaption{color:#D9EFEE}
-[data-guss=tiefe] .g-house{background:linear-gradient(#19656D,#134C53);color:#fff;isolation:isolate}[data-guss=tiefe] .g-house img{mix-blend-mode:luminosity;opacity:.9}
-[data-guss=tiefe] .g-house :is(p,.g-soft){color:#D9EFEE}[data-guss=tiefe] .g-house h2 i{color:#A6DEDF}[data-guss=tiefe] .g-house .g-lk{color:#fff}
-[data-guss=tiefe] .g-contact{background:#134C53}[data-guss=tiefe] .g-contact>.g-form{background:#0000;color:#fff}
-[data-guss=tiefe] .g-contact .g-form .g-btn{background:#FBF8F3!important;color:#134C53!important}[data-guss=tiefe] .g-form :is(input,textarea){color:#134C53;border-color:#fff}
-[data-guss=tiefe] .g-footer{background:#0F4147;color:#fff}[data-guss=tiefe] .g-footer :is(.g-fcols,.g-cap,.g-fbar){color:#D9EFEE}[data-guss=tiefe] .g-fbar{border-color:#ffffff33}[data-guss=tiefe] .g-footer a:hover{color:#fff}
-
-@media(max-width:820px){
-[data-guss=horizont] .g-colls,[data-guss=tiefe] .g-colls{grid-template-columns:1fr 1fr}
-[data-guss=tiefe] .g-colls{gap:36px 16px}
-[data-guss=horizont] .g-cl{height:92vw}
-[data-guss=horizont] .g-colls li::before{background-size:200% 125%}[data-guss=horizont] .g-colls li:nth-child(odd){--px:0}[data-guss=horizont] .g-colls li:nth-child(even){--px:100%}
-[data-guss=horizont] #kollektionen,[data-guss=horizont] #kollektionen+section{--x:0}
-.guss .g-section{padding-top:var(--g-gap)}[data-guss=klar] .g-colls{margin-bottom:0}[data-guss=horizont] .g-colls{margin-bottom:0!important}[data-guss=tiefe] .g-colls{margin-bottom:0;padding-bottom:20px}
-.guss #kollektionen{padding-top:56px}
-[data-guss=horizont] .g-sw b{text-shadow:0 0 8px #0003}
-[data-guss=horizont] .g-contact>div:not(.g-form){padding-top:52vw;background-size:auto,auto,auto 115%}
-:is([data-guss=horizont],[data-guss=klar]) .g-house{background:#FBF8F3}[data-guss=horizont] .g-house img{mix-blend-mode:normal}
-}
-@media(min-width:821px){[data-guss=horizont] #kollektionen{padding-bottom:0!important;justify-content:flex-end!important}}
-/* Werkstattfoto: Schwarz wird Petrol, der Rest bleibt natürlich */
-body.guss .g-house{background:#134C53;isolation:isolate}
-body.guss .g-house img{mix-blend-mode:lighten;opacity:1}
-body.guss .g-hero~main>.g-house .g-t{align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(75% 60% at 100% 0,#BFE6E4,#DDF1EF 45%,#FBF8F300),#FBF8F3}
-body[data-guss=klar] .g-hero~main>.g-house .g-t{background:radial-gradient(60% 70% at 100% 100%,#DDF1EF,#FBF8F300),#FBF8F3}
-body[data-guss=tiefe] .g-hero~main>.g-house .g-t{background:linear-gradient(#19656D,#134C53)}
-body[data-guss=tiefe] main .g-house h2 i{color:#A6DEDF}
-body[data-guss=tiefe] .g-pl :is(p,.g-soft){color:#134C53}
-body[data-guss=tiefe] .g-palette{background:linear-gradient(#BFE2E1,#A3D6D7 38%,#238A90 64%,#1F7D85)}
-/* Horizont */
-[data-guss=horizont] .g-colls li{background:#FBF8F3}
-[data-guss=horizont] .g-cl{height:max(72svh,540px)}
-[data-guss=horizont] .g-cl .g-ci{height:40%;overflow:visible}
-[data-guss=horizont] .g-cl .g-fit{inset:auto 0 0;--fw:min(calc(var(--w,80)*1.05cqw),calc(var(--h,80)*1.25cqh*var(--q)));overflow:hidden;-webkit-box-reflect:below -3px linear-gradient(#0000 45%,#0007)}
-[data-guss=horizont] .g-colls li::before,[data-guss=horizont] .g-colls li::after{top:39%}
-[data-guss=horizont] .g-colls li::after{opacity:.95;-webkit-mask:linear-gradient(#0000 6%,#000 52%),linear-gradient(90deg,#0004,#000 25% 75%,#0004);-webkit-mask-composite:source-in;mask:linear-gradient(#0000 6%,#000 52%) intersect,linear-gradient(90deg,#0004,#000 25% 75%,#0004)}
-[data-guss=horizont] .g-ct2{padding-left:clamp(14px,2.6vw,56px);padding-right:clamp(12px,1.6vw,40px)}
-@media(min-width:821px){[data-guss=horizont] .g-ct2 h3{margin-top:auto;padding-top:20%}[data-guss=horizont] .g-ct2{justify-content:flex-start}[data-guss=horizont] .g-ct2 p{min-height:6.2em}}
-@media(max-width:820px){[data-guss=horizont] .g-cl{height:98vw}[data-guss=horizont] .g-cl h3{font-size:22px}body[data-guss=tiefe] .g-palette{background:linear-gradient(#BFE2E1,#A3D6D7 46%,#238A90 64%,#1F7D85)}}
-[data-guss=horizont] .g-cl .g-fit{-webkit-box-reflect:initial;bottom:-9%}
-[data-guss=horizont] .g-colls li:nth-child(4) .g-fit{bottom:2%}
-[data-guss=horizont] .g-colls li::after{background:linear-gradient(#0000 55%,#0b3a4166),linear-gradient(90deg in oklch,#2A8F9F,var(--c1) 38% 62%,#2A8F9F);opacity:.9;-webkit-mask:linear-gradient(#0000 6%,#000d 50%,#000);mask:linear-gradient(#0000 6%,#000d 50%,#000)}
-@media(min-width:821px){[data-guss=horizont] .g-ct2{padding-left:var(--g-pad);padding-right:16px}}
-@media(max-width:820px){[data-guss=tiefe] .g-ct2 .g-lk{margin-top:10px}[data-guss=tiefe] .g-ct2 h3{margin:0 0 auto;font-size:23px}}
-@media(max-width:820px){:is([data-guss=horizont],[data-guss=tiefe]) .g-colls{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:340px){:is([data-guss=horizont],[data-guss=tiefe]) .g-ct2 .g-lk{font-size:11px;gap:6px;letter-spacing:.08em}:is([data-guss=horizont],[data-guss=tiefe]) .g-ct2 .g-lk::after{width:18px}}
-[data-guss=tiefe] .g-sw>.g-cap{color:#134C53;opacity:1!important}
+/* Weiche Übergänge: der Türkisschimmer aus „Sophisticated visions“ kommt leise wieder, Beige läuft aus */
+.guss .g-palette{margin-bottom:0;background:radial-gradient(46% 62% at 100% 0,#CDEAE8,#E3F2EF 42%,#FBF8F300),linear-gradient(#FBF8F3,#F6F0E5 50%)}
+body.guss .g-house{background:#05343D;isolation:isolate}
+.guss .g-house img{filter:none;mix-blend-mode:lighten}
+body.guss .g-hero~main>.g-house .g-t{align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(70% 60% at 100% 100%,#CDEAE8,#E3F2EF 42%,#FBF8F300),linear-gradient(#FBF8F3,#F6F0E5)}
+.guss .g-contact{background:#0A4750}
+.guss .g-contact>div:not(.g-form){background:linear-gradient(#0A475000 30%,#0A4750d9 75%),linear-gradient(#FBF8F3,#FBF8F300 12%),url(img/meer.jpg) 40% 0/auto 105%;justify-content:flex-end}
+.guss .g-contact h2 i{color:#BFE9E8!important}
+.guss .g-contact>.g-form{background:radial-gradient(70% 60% at 100% 0,#CDEAE8,#E3F2EF 42%,#FBF8F300),#FBF8F3}
+.guss .g-footer{background:linear-gradient(#FBF8F3,#F3ECDF)}
 body.zwei #zwei{left:50%;transform:translateX(-50%)}
+.guss .g-ct2,.guss .g-sw{overflow:hidden}
+
+/* 1 Farbverlauf: Die Farbe läuft unter das Schmuckstück aus, auf der Farbkarte berühren sich die Farben weich */
+:is([data-guss=verlauf],[data-guss=schliff],[data-guss=seide]) .g-cl{isolation:isolate;position:relative;overflow:hidden;background:#FBF8F3}
+:is([data-guss=verlauf],[data-guss=schliff],[data-guss=seide]) .g-cl .g-ci{background:none;isolation:auto}
+[data-guss=verlauf] .g-cl{background:radial-gradient(118% 230% at -4% 50%,var(--c2) 4%,var(--c1) 36%,color-mix(in oklab,var(--c1) 92%,#FBF8F3) 43%,color-mix(in oklab,var(--c1) 66%,#FBF8F3) 50%,color-mix(in oklab,var(--c1) 32%,#FBF8F3) 58%,color-mix(in oklab,var(--c1) 11%,#FBF8F3) 68%,#FBF8F3 80%)}
+[data-guss=verlauf] .g-ct2{background:none!important}
+[data-guss=verlauf] .g-ct2::before{display:none}
+[data-guss=verlauf] .g-sw{background:radial-gradient(80% 46% at 50% 45%,#ffffff30,#fff0),linear-gradient(#0000 50%,#00000040),linear-gradient(90deg in oklab,var(--l),var(--c1) 20% 80%,var(--r))!important}
+@media(max-width:820px){[data-guss=verlauf] .g-swatches{gap:0;margin-left:-20px;margin-right:-20px}[data-guss=verlauf] .g-sw{padding:12px 8px}}
+
+/* 2 Schliff: Der Schliff eines Steins, halb in Farbe, halb als feine Zeichnung unter dem Schmuck. Das Licht wandert darüber */
+[data-guss=schliff] :is(.g-ct2,.g-sw)::before{opacity:1;mix-blend-mode:normal;inset:auto;aspect-ratio:1;background:var(--s) 50%/100% 100% no-repeat;-webkit-mask:radial-gradient(60% 60% at var(--lx,34%) var(--ly,30%),#000,#0009 60%,#0004);mask:radial-gradient(60% 60% at var(--lx,34%) var(--ly,30%),#000,#0009 60%,#0004)}
+[data-guss=schliff] .g-ct2::before{width:186%;left:7%;top:50%;transform:translateY(-50%)}
+[data-guss=schliff] .g-cl::before{content:"";position:absolute;z-index:-1;aspect-ratio:1;width:93%;left:3.5%;top:50%;transform:translateY(-50%);background:var(--z) 50%/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,#0000 50%,#000b 50%,#0002 88%);mask:linear-gradient(90deg,#0000 50%,#000b 50%,#0002 88%)}
+[data-guss=schliff] .g-colls li:nth-child(1){--s:url(img/schliff-rund.svg);--z:url(img/linie-rund.svg)}[data-guss=schliff] .g-colls li:nth-child(2){--s:url(img/schliff-kissen.svg);--z:url(img/linie-kissen.svg)}[data-guss=schliff] .g-colls li:nth-child(3){--s:url(img/schliff-princess.svg);--z:url(img/linie-princess.svg)}[data-guss=schliff] .g-colls li:nth-child(4){--s:url(img/schliff-smaragd.svg);--z:url(img/linie-smaragd.svg)}
+[data-guss=schliff] .g-swatches li{--s:url(img/schliff-kissen.svg)}[data-guss=schliff] .g-swatches li:nth-child(2){--s:url(img/schliff-oval.svg)}[data-guss=schliff] .g-swatches li:nth-child(5){--s:url(img/schliff-rund.svg)}[data-guss=schliff] .g-swatches li:is(:nth-child(6),:nth-child(7)){--s:url(img/schliff-smaragd.svg)}
+[data-guss=schliff] .g-sw::before{left:50%;top:46%;height:92%;transform:translate(-50%,-50%)}
+
+/* 3 Seide: Die Farben liegen wie ein Seidentuch unter dem Schmuck, die Kante fällt weich */
+[data-guss=seide] .g-ct2{background:none!important;overflow:visible}
+[data-guss=seide] .g-ct2::before{opacity:1;mix-blend-mode:normal;inset:0 -26% 0 0;background:url(img/seide.jpg) var(--px,0) var(--py,0)/330% auto,linear-gradient(120deg,var(--c1) 30%,var(--c2));background-blend-mode:soft-light;-webkit-mask:var(--k) 0 0/100% 100%;mask:var(--k) 0 0/100% 100%}
+[data-guss=seide] .g-colls li{--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H93C80 22 74 40 82 62 87 77 86 88 80 100H0Z'/%3E%3C/svg%3E")}
+[data-guss=seide] .g-colls li:nth-child(even){--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H79C86 18 88 34 82 52 76 70 82 88 95 100H0Z'/%3E%3C/svg%3E")}
+[data-guss=seide] .g-colls li:nth-child(1){--px:12%;--py:20%}[data-guss=seide] .g-colls li:nth-child(2){--px:42%;--py:70%}[data-guss=seide] .g-colls li:nth-child(3){--px:66%;--py:10%}[data-guss=seide] .g-colls li:nth-child(4){--px:94%;--py:80%}
+[data-guss=seide] .g-sw::before{opacity:.72;mix-blend-mode:soft-light;background:url(img/seide.jpg) calc(var(--n)*100%/7) 50%/800% auto}
+[data-guss=verlauf] .g-sw{background:radial-gradient(80% 46% at 50% 45%,#ffffff30,#fff0),linear-gradient(#0000 50%,#00000040),linear-gradient(90deg in oklab,var(--l),var(--c1) 15% 85%,var(--r))!important}
+[data-guss=schliff] .g-cl::before{-webkit-mask:linear-gradient(90deg,#0000 50%,#000 50%,#0005 90%);mask:linear-gradient(90deg,#0000 50%,#000 50%,#0005 90%)}
+[data-guss=seide] .g-colls li.g-rv{--k:linear-gradient(56deg,#000 0 52%,#000c 59%,#0005 69%,#0001 78%,#0000 86%)}
+[data-guss=seide] .g-ct2::before{right:-46%}
+[data-guss=seide] .g-ct2::before{-webkit-mask:var(--k),linear-gradient(90deg,#000 58%,#0007 78%,#0000 97%);-webkit-mask-composite:source-in;mask:var(--k) intersect,linear-gradient(90deg,#000 58%,#0007 78%,#0000 97%)}
+.guss .g-palette{background:radial-gradient(46% 42% at 100% 44%,#CDEAE8,#E3F2EF 42%,#FBF8F300),linear-gradient(#FBF8F3,#F6F0E5 50%)}
+@media(max-width:820px){.guss #kollektionen{padding-top:56px}.guss #lookbook{padding-top:var(--g-gap)}.guss .g-palette{background:radial-gradient(60% 38% at 100% 42%,#CDEAE8,#E3F2EF 42%,#FBF8F300),linear-gradient(#FBF8F3,#F6F0E5 50%,#FBF8F3)}
+body.guss[data-zwei=licht] .g-itx{background:radial-gradient(75% 60% at 100% 0,#BFE6E4,#DDF1EF 45%,#FBF8F300),#FBF8F3}
+[data-guss=verlauf] .g-sw:nth-child(4){--r:var(--c1)!important}[data-guss=verlauf] .g-sw:nth-child(5){--l:var(--c1)!important}}

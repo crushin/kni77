@@ -165,8 +165,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape')menue.open=false});
 const farbe=[...document.querySelectorAll('#schrift button')],setzeFarbe=a=>{document.body.dataset.schrift=a;farbe.forEach(b=>b.setAttribute('aria-pressed',b.value===a))};farbe.forEach(b=>b.onclick=()=>setzeFarbe(b.value));setzeFarbe('petrol');
 
 // Aus einem Guss: Vorschlaege fuer die Abschnitte unter der Titelseite. Umschalter nur mit ?guss (oder dem alten ?zwei) in der Adresse
-{const F=[['','Bisher'],['klar','Klar'],['horizont','Horizont'],['tiefe','Tiefe']],k=document.getElementById('zwei'),b=document.body,q=new URLSearchParams(location.search);b.dataset.zwei='licht';
+{const F=[['','Bisher'],['verlauf','Farbverlauf'],['schliff','Schliff'],['seide','Seide']],k=document.getElementById('zwei'),b=document.body,q=new URLSearchParams(location.search);b.dataset.zwei='licht';
 for(const e of document.querySelectorAll('.g-ct2,.g-sw')){const c=e.getAttribute('style').match(/#\w{6}/g),z=e.closest('li');z.style.setProperty('--c1',c[0]);z.style.setProperty('--c2',c[1])}
+const sw=[...document.querySelectorAll('li.g-sw')],farbe=e=>e.style.getPropertyValue('--c1');sw.forEach((e,i)=>{e.style.setProperty('--n',i);const m=x=>`color-mix(in oklab,${farbe(e)},${farbe(x||e)})`;e.style.setProperty('--l',m(sw[i-1]));e.style.setProperty('--r',m(sw[i+1]))});
+// Schliff: Licht folgt der Maus, am Handy dem Scrollen
+const fl=[...document.querySelectorAll('.g-ct2,.g-sw')];let bel=0;const licht=(x,y)=>{for(const e of fl){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const k=e.matches('.g-ct2'),B=k?r.width*1.86:r.height*.92,X=r.left+(k?r.width:r.width/2)-B/2,Y=r.top+r.height*(k?.5:.46)-B/2,g=q=>Math.max(0,Math.min(100,q/B*100)).toFixed(1)+'%';e.style.setProperty('--lx',g(x-X));e.style.setProperty('--ly',g(y-Y))}};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||b.dataset.guss!=='schliff'||bel)return;bel=requestAnimationFrame(()=>{bel=0;licht(e.clientX,e.clientY)})},{passive:true});
+if(matchMedia('(hover:none)').matches)addEventListener('scroll',()=>{if(b.dataset.guss!=='schliff'||bel)return;bel=requestAnimationFrame(()=>{bel=0;licht(innerWidth*(.5+.45*Math.sin(scrollY/170)),innerHeight*.4)})},{passive:true});
 let n=0;const setze=m=>{const s=[...document.querySelectorAll('main>section,footer')].find(e=>e.getBoundingClientRect().bottom>innerHeight*.4),v=s.getBoundingClientRect(),t=Math.max(0,-v.top/v.height);
 n=(m+F.length)%F.length;b.dataset.guss=F[n][0];b.classList.toggle('guss',n>0);k.querySelector('span').textContent='Inhalt: '+F[n][1];if(v.top<innerHeight*.4){const w=s.getBoundingClientRect();scrollBy({top:w.top+(v.top<0?t*w.height:-v.top),behavior:'instant'})}};
 if(q.has('guss')||q.has('zwei')){b.classList.add('zwei');setze(Math.max(1,F.findIndex(f=>f[0]&&f[0]===q.get('guss'))));const [l,r]=k.querySelectorAll('button');l.onclick=()=>setze(n-1);r.onclick=()=>setze(n+1)}}
